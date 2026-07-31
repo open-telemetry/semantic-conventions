@@ -176,6 +176,7 @@ words:
   - Undeprecate
   - bfcache
   - IPFIX
+<<<<<<< HEAD
   - dccp
   - eigrp
   - ethertype
@@ -193,6 +194,8 @@ words:
   - roce
   - sctp
   - vrrp
+  - apeirora
+  - Apeiro
 ignoreWords:
   - gitea
   - rego
