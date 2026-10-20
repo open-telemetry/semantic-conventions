@@ -12,7 +12,8 @@
 
 | Type | Stability | Description |
 | --- | --- | --- |
-| [`faas.instance`](/docs/registry/faas/entities.md#faasinstance) | ![Development](https://img.shields.io/badge/-development-blue) | A serverless instance. |
+| [`faas`](/docs/registry/faas/entities.md#faas) | ![Development](https://img.shields.io/badge/-development-blue) | A serverless function definition. |
+| [`faas.instance`](/docs/registry/faas/entities.md#faasinstance) | ![Development](https://img.shields.io/badge/-development-blue) | A serverless function instance. |
 
 ## Attributes
 
@@ -25,27 +26,37 @@ Attributes defined in the `faas` namespace. Application developers are encourage
 | <a id="faas.document.name">`faas.document.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The document name/table subjected to the operation. For example, in Cloud Storage or S3 is the name of the file, and in Cosmos DB the table name. | `myFile.txt`; `myTableName` |
 | <a id="faas.document.operation">`faas.document.operation`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Describes the type of the operation that was performed on the data. | `insert`; `edit`; `delete` [(see more)](#faas.document.operation-values) |
 | <a id="faas.document.time">`faas.document.time`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | A string containing the time when the data was accessed in the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format expressed in [UTC](https://www.w3.org/TR/NOTE-datetime). | `2020-01-23T13:47:06Z` |
+| <a id="faas.id">`faas.id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The unique identifier of the function definition [[1]](#note-1) | |
 | <a id="faas.instance.id">`faas.instance.id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The execution environment ID as a string, that will be potentially reused for other invocations to the same function/function version. - **AWS Lambda:** Use the (full) log stream name. | `2021/06/28/[$LATEST]2f399eb14537447da05ab2a2e39309de` |
 | <a id="faas.invocation.cold_start">`faas.invocation.cold_start`</a> | ![Development](https://img.shields.io/badge/-development-blue) | boolean | Whether this invocation is the first execution of the function in a fresh/new instance (aka cold start). | |
 | <a id="faas.invocation.id">`faas.invocation.id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The invocation ID of the current function invocation. | `af9d5aa4-a685-4c5f-a22b-444f80b3cc28` |
 | <a id="faas.invocation.start_time">`faas.invocation.start_time`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | A string containing the function invocation time in the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format expressed in [UTC](https://www.w3.org/TR/NOTE-datetime). | `2020-01-23T13:47:06Z` |
-| <a id="faas.invoked_name">`faas.invoked_name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the invoked function. [[1]](#note-1) | `my-function` |
-| <a id="faas.invoked_provider">`faas.invoked_provider`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The cloud provider of the invoked function. [[2]](#note-2) | `alibaba_cloud`; `aws`; `azure` [(see more)](#faas.invoked_provider-values) |
-| <a id="faas.invoked_region">`faas.invoked_region`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The cloud region of the invoked function. [[3]](#note-3) | `eu-central-1` |
-| <a id="faas.max_memory">`faas.max_memory`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The amount of memory available to the serverless function converted to Bytes. [[4]](#note-4) | `134217728` |
-| <a id="faas.name">`faas.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the single function that this runtime instance executes. [[5]](#note-5) | `my-function`; `myazurefunctionapp/some-function-name` |
+| <a id="faas.invoked_name">`faas.invoked_name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the invoked function. [[2]](#note-2) | `my-function` |
+| <a id="faas.invoked_provider">`faas.invoked_provider`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The cloud provider of the invoked function. [[3]](#note-3) | `alibaba_cloud`; `aws`; `azure` [(see more)](#faas.invoked_provider-values) |
+| <a id="faas.invoked_region">`faas.invoked_region`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The cloud region of the invoked function. [[4]](#note-4) | `eu-central-1` |
+| <a id="faas.max_memory">`faas.max_memory`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The amount of memory available to the serverless function converted to Bytes. [[5]](#note-5) | `134217728` |
+| <a id="faas.name">`faas.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the single function that this runtime instance executes. [[6]](#note-6) | `my-function`; `myazurefunctionapp/some-function-name` |
 | <a id="faas.trigger">`faas.trigger`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Type of the trigger which caused this function invocation. | `datasource`; `http`; `pubsub` [(see more)](#faas.trigger-values) |
-| <a id="faas.version">`faas.version`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The immutable version of the function being executed. [[6]](#note-6) | `26`; `pinkfroid-00002` |
+| <a id="faas.version">`faas.version`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The immutable version of the function being executed. [[7]](#note-7) | `26`; `pinkfroid-00002` |
 
-<a id="note-1"></a>**[1] `faas.invoked_name`:** SHOULD be equal to the `faas.name` resource attribute of the invoked function.
+<a id="note-1"></a>**[1] `faas.id`:** For some cloud providers, the ID can be extracted from the value used for the cloud.resource_id.
+The following well-known definitions MUST be used if you set this attribute and they apply:
 
-<a id="note-2"></a>**[2] `faas.invoked_provider`:** SHOULD be equal to the `cloud.provider` resource attribute of the invoked function.
+- **AWS Lambda:** The resource-id within the [ARN](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html).
+- **GCP:** The SERVICE_ID within the [URI of the resource](https://cloud.google.com/iam/docs/full-resource-names).
+- **Azure:** The function within the [Fully Qualified Resource ID](https://learn.microsoft.com/rest/api/resources/resources/get-by-id).
 
-<a id="note-3"></a>**[3] `faas.invoked_region`:** SHOULD be equal to the `cloud.region` resource attribute of the invoked function.
+In cases were the FaaS platform doesn't provide access to a unique ID, the name should be used as a fallback.
 
-<a id="note-4"></a>**[4] `faas.max_memory`:** It's recommended to set this attribute since e.g. too little memory can easily stop a Java AWS Lambda function from working correctly. On AWS Lambda, the environment variable `AWS_LAMBDA_FUNCTION_MEMORY_SIZE` provides this information (which must be multiplied by 1,048,576).
+<a id="note-2"></a>**[2] `faas.invoked_name`:** SHOULD be equal to the `faas.name` resource attribute of the invoked function.
 
-<a id="note-5"></a>**[5] `faas.name`:** This is the name of the function as configured/deployed on the FaaS
+<a id="note-3"></a>**[3] `faas.invoked_provider`:** SHOULD be equal to the `cloud.provider` resource attribute of the invoked function.
+
+<a id="note-4"></a>**[4] `faas.invoked_region`:** SHOULD be equal to the `cloud.region` resource attribute of the invoked function.
+
+<a id="note-5"></a>**[5] `faas.max_memory`:** It's recommended to set this attribute since e.g. too little memory can easily stop a Java AWS Lambda function from working correctly. On AWS Lambda, the environment variable `AWS_LAMBDA_FUNCTION_MEMORY_SIZE` provides this information (which must be multiplied by 1,048,576).
+
+<a id="note-6"></a>**[6] `faas.name`:** This is the name of the function as configured/deployed on the FaaS
 platform and is usually different from the name of the callback
 function (which may be stored in the
 [`code.namespace`/`code.function.name`](/docs/general/attributes.md#source-code-attributes)
@@ -62,7 +73,7 @@ definition of function name MUST be used for this attribute
   app can host multiple functions that would usually share
   a TracerProvider (see also the `cloud.resource_id` attribute).
 
-<a id="note-6"></a>**[6] `faas.version`:** Depending on the cloud provider and platform, use:
+<a id="note-7"></a>**[7] `faas.version`:** Depending on the cloud provider and platform, use:
 
 - **AWS Lambda:** The [function version](https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html)
   (an integer represented as a decimal string).
@@ -112,7 +123,4 @@ definition of function name MUST be used for this attribute
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="faas.coldstart">`faas.coldstart`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `faas.invocation.cold_start`. | boolean | Whether this invocation is the first execution of the function in a fresh/new instance (aka cold start). | |
 | <a id="faas.instance">`faas.instance`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `faas.instance.id`. | string | The execution environment ID as a string, that will be potentially reused for other invocations to the same function/function version. - **AWS Lambda:** Use the (full) log stream name. | `2021/06/28/[$LATEST]2f399eb14537447da05ab2a2e39309de` |
-| <a id="faas.invocation_id">`faas.invocation_id`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `faas.invocation.id`. | string | The invocation ID of the current function invocation. | `af9d5aa4-a685-4c5f-a22b-444f80b3cc28` |
-| <a id="faas.time">`faas.time`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `faas.invocation.start_time`. | string | A string containing the function invocation time in the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format expressed in [UTC](https://www.w3.org/TR/NOTE-datetime). | `2020-01-23T13:47:06Z` |

@@ -1,20 +1,29 @@
 groups:
+  - id: entity.faas
+    type: entity
+    stability: development
+    name: faas
+    brief: >
+      A serverless function definition.
+    attributes:
+      - ref: faas.id
+        role: identifying
+        requirement_level: required
+      - ref: faas.name
+        role: descriptive
+      - ref: faas.version
+        role: identifying
+      - ref: faas.max_memory
+        role: descriptive
   - id: entity.faas.instance
     type: entity
     stability: development
     name: faas.instance
     brief: >
-      A serverless instance.
+      A serverless function instance.
     attributes:
-      - ref: faas.name
-        role: descriptive
-        requirement_level: required
-      - ref: faas.version
-        role: descriptive
       - ref: faas.instance.id
         role: identifying
         requirement_level: required
-      - ref: faas.max_memory
-        role: descriptive
       - ref: cloud.resource_id
         role: descriptive
