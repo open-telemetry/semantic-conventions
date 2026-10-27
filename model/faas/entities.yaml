@@ -13,8 +13,6 @@ groups:
         role: descriptive
       - ref: faas.version
         role: identifying
-      - ref: faas.max_memory
-        role: descriptive
   - id: entity.faas.instance
     type: entity
     stability: development
@@ -26,4 +24,6 @@ groups:
         role: identifying
         requirement_level: required
       - ref: cloud.resource_id
+        role: descriptive
+      - ref: faas.max_memory
         role: descriptive
