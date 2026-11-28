@@ -103,6 +103,9 @@ metrics:
       Do not report both a total and any of its component queues, or combine counts from
       different queueing layers.
 
+      When `network.io.direction` is `receive`, count packets that have already arrived
+      and are waiting for processing at the measured interface queueing layer.
+
       Report current occupancy, not the cumulative number of packets queued. When polling
       occupancy, use an Asynchronous UpDownCounter. If a complete packet count is unavailable,
       omit the measurement rather than estimating from bytes or reporting zero.
