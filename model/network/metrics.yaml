@@ -8,8 +8,8 @@ attribute_groups:
         requirement_level: opt_in
         note: >
           Identifies the monitored device, not the collector. Use this data point attribute
-          only when the monitored device's ID cannot be reported on the resource.
-          Omit this attribute if the monitored device's ID is unavailable.
+          only when the monitored device's ID is known but cannot be reported on the resource.
+          Do not report the ID in both places. A data point `host.id` does not identify a `host` entity.
       - ref: network.interface.name
         requirement_level: required
       - ref: network.io.direction
