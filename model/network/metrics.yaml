@@ -24,7 +24,19 @@ metrics:
     stability: development
     requirement_level: recommended
     brief: The number of bytes received and transmitted by a network interface.
-    note: Count bytes at the observed interface layer, including framing bytes where applicable.
+    note: |
+      Count bytes at the observed interface layer, including framing bytes where applicable.
+
+      For Ethernet, follow [RFC 3635](https://www.rfc-editor.org/rfc/rfc3635.html#section-3.2.5):
+      count all bytes in valid MAC frames sent or received, including the MAC header and
+      frame check sequence (FCS). Exclude preambles, start frame delimiters, and extension
+      octets. Include bytes from valid MAC control frames and from valid received frames
+      that are not delivered to a higher layer.
+
+      Only use source counters that match this definition or can be normalized to it. If the
+      FCS is the only difference, add four bytes per frame using a frame count that covers
+      the same set of frames as the byte counter. Omit measurements from counters that
+      cannot be mapped reliably to this definition.
     instrument: counter
     unit: 'By'
     entity_associations:
