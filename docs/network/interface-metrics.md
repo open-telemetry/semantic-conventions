@@ -147,9 +147,16 @@ For transmit queue occupancy, set `network.io.direction` to `transmit`.
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `network.interface.queue.size` | UpDownCounter | `{packet}` | The current number of packets queued on a network interface. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/entities/host.md#host) |
+| `network.interface.queue.size` | UpDownCounter | `{packet}` | The current number of packets queued on a network interface in each direction. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/entities/host.md#host) |
 
-**[1]:** Report the current occupancy, not the cumulative number of packets queued. When polling occupancy, use an Asynchronous UpDownCounter. If the source does not expose occupancy, omit the measurement instead of reporting zero.
+**[1]:** Report one packet occupancy total per interface and direction at a single queueing layer.
+Use the source's total or sum a complete set of non-overlapping queues at that layer.
+Do not report both a total and any of its component queues, or combine counts from
+different queueing layers.
+
+Report current occupancy, not the cumulative number of packets queued. When polling
+occupancy, use an Asynchronous UpDownCounter. If a complete packet count is unavailable,
+omit the measurement rather than estimating from bytes or reporting zero.
 
 **Attributes:**
 
