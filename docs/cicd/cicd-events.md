@@ -109,9 +109,9 @@ The lifecycle events supplement the span, they don't replace it:
   (TraceId, SpanId and TraceFlags).
 - The lifecycle events SHOULD only be emitted for sampled spans, so that the
   events and the span are sampled consistently.
-- A producer SHOULD set the span's start and end timestamps explicitly and use
-  the same values as the timestamps of `started` and `ended`, because the trace
-  API can't read them back.
+- A producer that creates the span SHOULD set the span's start and end
+  timestamps explicitly and use the same values as the timestamps of `started`
+  and `ended`, because the trace API can't read them back.
 - A producer SHOULD emit `progress` when the span changes, and a `progress`
   event without attributes (a heartbeat) when it emitted no lifecycle event for
   the span during the heartbeat interval, so that consumers know the span is
@@ -242,15 +242,16 @@ which end time and status an abandoned span gets is an
 No lifecycle event carries the span's events, links or dropped attribute, event
 and link counts, so a span rebuilt from the lifecycle events doesn't have them.
 
-The trace API can't read a span back, so instrumentation that emits the
-lifecycle events through it puts only what it set or remembered on `ended`.
-Attributes that other code set on the span, for example the application or
-other instrumentation, and attributes dropped by span limits, are missing. A
-producer built as an SDK `SpanProcessor` sees the span when it starts and when
-it ends, so it can carry these attributes on `started` and `ended`, but not the
-changes in between. The span processor operations for span changes proposed in
+The trace API can't read a span back, so instrumentation that creates the span
+through it puts only what it set or remembered on `ended`. Attributes that other
+code set on the span, for example the application or other instrumentation, are
+missing, and `ended` can carry attributes, or full values, that span limits
+dropped or truncated on the span. A producer built as an SDK `SpanProcessor` can
+read the span at any time, so it can carry these attributes on every lifecycle
+event, but it isn't notified of changes, so they reach consumers only with its
+next heartbeat. The span processor operations for span changes proposed in
 [spec#5002](https://github.com/open-telemetry/opentelemetry-specification/issues/5002)
-would close that gap.
+would let it emit `progress` when the span changes.
 
 Building a span from `ended` alone gives the same span as merging all of its
 events, with two exceptions: `ended` can lack the parent origin, which is only
