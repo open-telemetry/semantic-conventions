@@ -137,8 +137,8 @@ A CI/CD controller can restart while a pipeline run is running. So that it can
 take over the span's lifecycle events, the producer saves the following when the
 span starts, in storage that survives a restart, and keeps it up to date while
 the span runs: the span context (trace ID, span ID, trace flags and
-TraceState), the span's name, parent span ID and start time, and the attributes
-that `ended` requires. It stores the start time with the same precision as the
+TraceState), the span's name, parent span ID, parent origin and start time, and
+the attributes that `ended` requires. It stores the start time with the same precision as the
 `started` timestamp, so that `cicd.span.start_time` on `ended` matches it. After
 a restart, the new process reads this back and emits `progress` and `ended`
 itself.
@@ -159,9 +159,9 @@ kept from earlier events.
 
 A consumer builds a span by merging all lifecycle events that share a trace ID
 and span ID. The span's fields are carried as follows. "Required" means the
-event MUST carry the field, "if …" that it carries it when the condition holds,
-"always" that the event itself gives it, and "-" that the event doesn't carry
-it.
+event MUST carry the field, "recommended" that it SHOULD carry it, "if …" that
+it carries it when the condition holds, "always" that the event itself gives
+it, and "-" that the event doesn't carry it.
 
 | Span field | Carried by | `started` | `progress` | `ended` |
 | --- | --- | --- | --- | --- |
@@ -169,16 +169,18 @@ it.
 | Span type and kind | the event name (the kind comes from the span definition) | always | always | always |
 | Name | `cicd.span.name` | required | if changed | required |
 | Parent span ID | `cicd.span.parent.id` | if the span has a parent | - | if the span has a parent and the producer knows it |
+| Parent origin (`IsParentRemote`) | `otel.span.parent.origin` | recommended | - | recommended |
 | TraceState | `cicd.span.trace_state` | if not empty | - | if not empty |
 | Start time | the event timestamp (`started`), `cicd.span.start_time` (`ended`) | required | - | required |
 | End time | the event timestamp | - | - | required |
 | Status | `otel.status_code`, `otel.status_description` | - | - | if set |
 | Span attributes | the other event attributes, with the same keys and values as on the span | some | the changed ones | all it knows |
 
-The `cicd.span.*`, `otel.status_code` and `otel.status_description` attributes
-set the span fields above; they are not added as span attributes. Neither is
-`cicd.pipeline.run.state`: it reports the live state of a pipeline run on
-`progress` events, and it isn't added to the rebuilt span.
+The `cicd.span.*`, `otel.span.parent.origin`, `otel.status_code` and
+`otel.status_description` attributes set the span fields above; they are not
+added as span attributes. Neither is `cicd.pipeline.run.state`: it reports the
+live state of a pipeline run on `started` and `progress` events, and it isn't
+added to the rebuilt span.
 
 1. **Fixed fields** are set when the span starts and can't change: trace ID,
    span ID, trace flags, parent span ID (`cicd.span.parent.id`), span type
@@ -230,9 +232,18 @@ which end time and status an abandoned span gets is an
 
 ### What a rebuilt span lacks
 
-No lifecycle event carries the span's events, links, `IsParentRemote` or dropped
-attribute, event and link counts, so a span rebuilt from the lifecycle events
-doesn't have them.
+No lifecycle event carries the span's events, links or dropped attribute, event
+and link counts, so a span rebuilt from the lifecycle events doesn't have them.
+
+The trace API can't read a span back, so instrumentation that emits the
+lifecycle events through it puts only what it set or remembered on `ended`.
+Attributes that other code set on the span, for example the application or
+other instrumentation, and attributes dropped by span limits, are missing. A
+producer built as an SDK `SpanProcessor` sees the span when it starts and when
+it ends, so it can carry these attributes on `started` and `ended`, but not the
+changes in between. The span processor operations for span changes proposed in
+[spec#5002](https://github.com/open-telemetry/opentelemetry-specification/issues/5002)
+would close that gap.
 
 Building a span from `ended` alone gives the same span as merging all of its
 events, with one exception: after a takeover, `ended` can lack attributes and
@@ -244,7 +255,8 @@ Because the span is still exported as usual, a deployment that also rebuilds
 spans from the lifecycle events gets each of these spans twice. Deployments that
 rebuild spans from the lifecycle events SHOULD drop the normally exported span of
 the same span type, unless they need the span fields that no lifecycle event
-carries (see [What a rebuilt span lacks](#what-a-rebuilt-span-lacks)). Only drop
+carries, or attributes set by other code (see
+[What a rebuilt span lacks](#what-a-rebuilt-span-lacks)). Only drop
 spans for which lifecycle events are emitted, for example by selecting the
 instrumentation scope of the instrumentation that emits them, so that spans from
 other instrumentation aren't lost. The trace SDK specification has no built-in
@@ -262,6 +274,11 @@ on the trace ID or the span ID.
 
 Deployments that don't rebuild spans keep the exported span, and can use the
 lifecycle events as the live status of running pipeline runs and task runs.
+
+A minimum severity above INFO, for example in the Logs SDK configuration, keeps
+only the `ended` events of failed spans: `started`, `progress` and the `ended`
+events of successful spans are dropped. Deployments that rebuild spans or show
+live status keep these events at INFO.
 
 ## Pipeline run events
 
