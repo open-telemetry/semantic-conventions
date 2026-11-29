@@ -346,9 +346,9 @@ span's. Its timestamp is the time the event was emitted. It SHOULD be
 later than the timestamp of the previous lifecycle event for the same
 span.
 
-It is emitted while the span runs: periodically as a heartbeat, when the
-span changes, or both. The event SHOULD only be emitted for sampled
-spans. Instrumentations SHOULD set the severity to INFO (severity number
+It SHOULD be emitted when the span changes, and as a heartbeat without
+attributes when no lifecycle event was emitted for the span during the
+heartbeat interval. The event SHOULD only be emitted for sampled spans. Instrumentations SHOULD set the severity to INFO (severity number
 9) when recording this event.
 
 The event SHOULD carry only what changed since the previous lifecycle
@@ -408,7 +408,9 @@ The event name MUST be `cicd.server.pipeline.run.ended`.
 Reports that a CI/CD pipeline run span has ended, and carries its final name, attributes and status.
 
 The event's trace context (TraceId, SpanId and TraceFlags) MUST be the
-span's. Its timestamp MUST be the span's end time.
+span's. Its timestamp MUST be the span's end time. Once `started` was
+emitted for the span, the producer that ends the span MUST emit this
+event, also after a takeover.
 
 The event SHOULD only be emitted for sampled spans. Instrumentations
 SHOULD set the severity to ERROR (severity number 17) if
@@ -420,8 +422,8 @@ span status is `Error`.
 
 The event MUST carry every span attribute that the producer knows, with
 the same keys and values as on the span, so that a consumer can build the
-span from this event alone, except for what only earlier events carried
-after a takeover (see
+span from this event alone, except that after a takeover it can lack what
+only earlier events carried (see
 [What a rebuilt span lacks](/docs/cicd/cicd-events.md#what-a-rebuilt-span-lacks)).
 A producer that doesn't hold the SDK span (for example,
 a CI/CD controller that restarted while the pipeline run was running) MUST
@@ -620,9 +622,9 @@ span's. Its timestamp is the time the event was emitted. It SHOULD be
 later than the timestamp of the previous lifecycle event for the same
 span.
 
-It is emitted while the span runs: periodically as a heartbeat, when the
-span changes, or both. The event SHOULD only be emitted for sampled
-spans. Instrumentations SHOULD set the severity to INFO (severity number
+It SHOULD be emitted when the span changes, and as a heartbeat without
+attributes when no lifecycle event was emitted for the span during the
+heartbeat interval. The event SHOULD only be emitted for sampled spans. Instrumentations SHOULD set the severity to INFO (severity number
 9) when recording this event.
 
 The event SHOULD carry only what changed since the previous lifecycle
@@ -665,7 +667,9 @@ The event name MUST be `cicd.pipeline.task.ended`.
 Reports that a CI/CD pipeline task run span has ended, and carries its final name, attributes and status.
 
 The event's trace context (TraceId, SpanId and TraceFlags) MUST be the
-span's. Its timestamp MUST be the span's end time.
+span's. Its timestamp MUST be the span's end time. Once `started` was
+emitted for the span, the producer that ends the span MUST emit this
+event, also after a takeover.
 
 The event SHOULD only be emitted for sampled spans. Instrumentations
 SHOULD set the severity to ERROR (severity number 17) if
@@ -677,8 +681,8 @@ span status is `Error`.
 
 The event MUST carry every span attribute that the producer knows, with
 the same keys and values as on the span, so that a consumer can build the
-span from this event alone, except for what only earlier events carried
-after a takeover (see
+span from this event alone, except that after a takeover it can lack what
+only earlier events carried (see
 [What a rebuilt span lacks](/docs/cicd/cicd-events.md#what-a-rebuilt-span-lacks)).
 A producer that doesn't hold the SDK span (for example,
 a CI/CD controller that restarted while the task run was running) MUST
