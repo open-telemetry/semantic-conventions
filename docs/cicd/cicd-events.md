@@ -69,7 +69,7 @@ lifecycle events for them:
 The events are [log records with an event name](/docs/general/events.md). A log
 record carries only the trace ID, span ID and trace flags of a span, so the
 other span fields travel as attributes: `cicd.span.name`, `cicd.span.parent.id`,
-`cicd.span.trace_state` and `cicd.span.start_time`.
+`cicd.span.trace_state`, `cicd.span.start_time` and `otel.span.parent.origin`.
 
 Example: a pipeline run where the controller restarts while the run is executing.
 
@@ -146,8 +146,11 @@ itself.
 
 After a takeover, the producer sets `cicd.span.parent.id` on `ended` only to the
 parent span ID that the span started with, and leaves it out if it didn't store
-it. Consumers then keep the parent from `started`, because a missing key never
-removes a value (see [Merge rules](#merge-rules)).
+it. `otel.span.parent.origin` MUST be `none` exactly when the span has no
+parent; after a takeover, the producer sets it only to the origin that the span
+started with, and leaves it out otherwise. Consumers then keep the parent and
+its origin from `started`, because a missing key never removes a value (see
+[Merge rules](#merge-rules)).
 
 Once a producer emitted `started` for a span, the producer that ends the span
 MUST emit `ended`, also after a takeover. `ended` carries every span attribute
@@ -184,9 +187,10 @@ live state of a pipeline run on `started` and `progress` events, and it isn't
 added to the rebuilt span.
 
 1. **Fixed fields** are set when the span starts and can't change: trace ID,
-   span ID, trace flags, parent span ID (`cicd.span.parent.id`), span type
-   (given by the event name), span kind (from the span definition), start time
-   and TraceState (`cicd.span.trace_state`). Every event that carries one of
+   span ID, trace flags, parent span ID (`cicd.span.parent.id`), parent origin
+   (`otel.span.parent.origin`), span type (given by the event name), span kind
+   (from the span definition), start time and TraceState
+   (`cicd.span.trace_state`). Every event that carries one of
    them MUST carry the same value. If any of them except the trace ID and span
    ID, which identify the span, differ anyway, the consumer merges them like
    changeable fields (rule 2) and SHOULD report the inconsistency, for example
@@ -223,8 +227,8 @@ The table shows what rules 1 to 4 mean for an `ended` event:
 A consumer MAY wait for a grace period after `ended` arrives before it emits
 the span, so that events delayed in transit, for example by an export retry,
 are still merged. Events that arrive after the span was emitted are dropped. If
-the span was emitted after `ended`, they can only lose attributes, or the parent
-span ID, that `ended` didn't carry (rule 4).
+the span was emitted after `ended`, they can only lose attributes, the parent
+span ID or the parent origin, that `ended` didn't carry (rule 4).
 
 If `ended` doesn't arrive, for example because the producer stopped and no
 takeover followed, a consumer can stop waiting and emit the span without it, as
@@ -249,8 +253,9 @@ changes in between. The span processor operations for span changes proposed in
 would close that gap.
 
 Building a span from `ended` alone gives the same span as merging all of its
-events, with one exception: after a takeover, `ended` can lack attributes and
-the parent span ID that only earlier events carried.
+events, with two exceptions: `ended` can lack the parent origin, which is only
+recommended, and after a takeover it can lack attributes and the parent span ID
+that only earlier events carried.
 
 ### Export and duplicates
 
@@ -473,7 +478,9 @@ other attributes that were set before it took over. Consumers keep those
 from earlier lifecycle events of the same span. Even if the parent span
 was re-created after the restart, such a producer MUST NOT set
 `cicd.span.parent.id` to any other value than the parent span ID the span
-started with.
+started with. `otel.span.parent.origin` MUST be `none` exactly when the
+span has no parent; such a producer sets it only to the origin that the
+span started with, and leaves it out otherwise.
 
 The pipeline run's identity comes from the Resource (the `cicd.pipeline`
 and `cicd.pipeline.run` [entities](/docs/resource/cicd.md)), as it does
@@ -732,7 +739,9 @@ other attributes that were set before it took over. Consumers keep those
 from earlier lifecycle events of the same span. Even if the parent span
 was re-created after the restart, such a producer MUST NOT set
 `cicd.span.parent.id` to any other value than the parent span ID the span
-started with.
+started with. `otel.span.parent.origin` MUST be `none` exactly when the
+span has no parent; such a producer sets it only to the origin that the
+span started with, and leaves it out otherwise.
 
 The pipeline run's identity comes from the Resource (the `cicd.pipeline`
 and `cicd.pipeline.run` [entities](/docs/resource/cicd.md)), as it does

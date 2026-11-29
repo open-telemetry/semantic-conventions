@@ -120,7 +120,9 @@ events:
       from earlier lifecycle events of the same span. Even if the parent span
       was re-created after the restart, such a producer MUST NOT set
       `cicd.span.parent.id` to any other value than the parent span ID the span
-      started with.
+      started with. `otel.span.parent.origin` MUST be `none` exactly when the
+      span has no parent; such a producer sets it only to the origin that the
+      span started with, and leaves it out otherwise.
 
       The pipeline run's identity comes from the Resource (the `cicd.pipeline`
       and `cicd.pipeline.run` [entities](/docs/resource/cicd.md)), as it does
@@ -255,7 +257,9 @@ events:
       from earlier lifecycle events of the same span. Even if the parent span
       was re-created after the restart, such a producer MUST NOT set
       `cicd.span.parent.id` to any other value than the parent span ID the span
-      started with.
+      started with. `otel.span.parent.origin` MUST be `none` exactly when the
+      span has no parent; such a producer sets it only to the origin that the
+      span started with, and leaves it out otherwise.
 
       The pipeline run's identity comes from the Resource (the `cicd.pipeline`
       and `cicd.pipeline.run` [entities](/docs/resource/cicd.md)), as it does
