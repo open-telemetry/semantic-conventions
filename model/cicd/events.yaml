@@ -27,6 +27,9 @@ events:
       Besides the attributes listed below, the event MAY carry the span's other
       attributes, with the same keys and values as on the span.
 
+      `cicd.pipeline.run.state` reports the initial live state of the pipeline
+      run; it isn't a span attribute.
+
       The pipeline run's identity comes from the Resource (the `cicd.pipeline`
       and `cicd.pipeline.run` [entities](/docs/resource/cicd.md)), as it does
       for the span.
@@ -38,8 +41,12 @@ events:
       - ref: cicd.span.parent.id
         requirement_level:
           conditionally_required: If the span has a parent.
+      - ref: otel.span.parent.origin
+        requirement_level: recommended
       - ref: cicd.pipeline.action.name
         requirement_level: opt_in
+      - ref: cicd.pipeline.run.state
+        requirement_level: recommended
 
   - name: cicd.server.pipeline.run.progress
     stability: development
@@ -124,6 +131,8 @@ events:
       - ref: cicd.span.parent.id
         requirement_level:
           conditionally_required: If the span has a parent and the producer knows the parent span ID the span started with.
+      - ref: otel.span.parent.origin
+        requirement_level: recommended
       - ref: cicd.span.start_time
         requirement_level: required
       - ref: cicd.pipeline.result
@@ -168,6 +177,8 @@ events:
       - ref: cicd.span.parent.id
         requirement_level:
           conditionally_required: If the span has a parent.
+      - ref: otel.span.parent.origin
+        requirement_level: recommended
       - ref: cicd.pipeline.task.name
         requirement_level: required
       - ref: cicd.pipeline.task.run.id
@@ -253,6 +264,8 @@ events:
       - ref: cicd.span.parent.id
         requirement_level:
           conditionally_required: If the span has a parent and the producer knows the parent span ID the span started with.
+      - ref: otel.span.parent.origin
+        requirement_level: recommended
       - ref: cicd.span.start_time
         requirement_level: required
       - ref: cicd.pipeline.task.name
