@@ -62,8 +62,9 @@ events:
 
       It SHOULD be emitted when the span changes, and as a heartbeat without
       attributes when no lifecycle event was emitted for the span during the
-      heartbeat interval. The event SHOULD only be emitted for sampled spans. Instrumentations SHOULD set the severity to INFO (severity number
-      9) when recording this event.
+      heartbeat interval. The event SHOULD only be emitted for sampled spans.
+      Instrumentations SHOULD set the severity to INFO (severity number 9) when
+      recording this event.
 
       The event SHOULD carry only what changed since the previous lifecycle
       event for the same span, including span attributes not listed below, and
@@ -204,8 +205,9 @@ events:
 
       It SHOULD be emitted when the span changes, and as a heartbeat without
       attributes when no lifecycle event was emitted for the span during the
-      heartbeat interval. The event SHOULD only be emitted for sampled spans. Instrumentations SHOULD set the severity to INFO (severity number
-      9) when recording this event.
+      heartbeat interval. The event SHOULD only be emitted for sampled spans.
+      Instrumentations SHOULD set the severity to INFO (severity number 9) when
+      recording this event.
 
       The event SHOULD carry only what changed since the previous lifecycle
       event for the same span, including span attributes not listed below, and

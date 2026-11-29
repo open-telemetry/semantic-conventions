@@ -139,10 +139,10 @@ take over the span's lifecycle events, the producer saves the following when the
 span starts, in storage that survives a restart, and keeps it up to date while
 the span runs: the span context (trace ID, span ID, trace flags and
 TraceState), the span's name, parent span ID, parent origin and start time, and
-the attributes that `ended` requires. It stores the start time with the same precision as the
-`started` timestamp, so that `cicd.span.start_time` on `ended` matches it. After
-a restart, the new process reads this back and emits `progress` and `ended`
-itself.
+the attributes that `ended` requires. It stores the start time with the same
+precision as the `started` timestamp, so that `cicd.span.start_time` on `ended`
+matches it. After a restart, the new process reads this back and emits
+`progress` and `ended` itself.
 
 After a takeover, the producer sets `cicd.span.parent.id` on `ended` only to the
 parent span ID that the span started with, and leaves it out if it didn't store
@@ -395,8 +395,9 @@ span.
 
 It SHOULD be emitted when the span changes, and as a heartbeat without
 attributes when no lifecycle event was emitted for the span during the
-heartbeat interval. The event SHOULD only be emitted for sampled spans. Instrumentations SHOULD set the severity to INFO (severity number
-9) when recording this event.
+heartbeat interval. The event SHOULD only be emitted for sampled spans.
+Instrumentations SHOULD set the severity to INFO (severity number 9) when
+recording this event.
 
 The event SHOULD carry only what changed since the previous lifecycle
 event for the same span, including span attributes not listed below, and
@@ -673,8 +674,9 @@ span.
 
 It SHOULD be emitted when the span changes, and as a heartbeat without
 attributes when no lifecycle event was emitted for the span during the
-heartbeat interval. The event SHOULD only be emitted for sampled spans. Instrumentations SHOULD set the severity to INFO (severity number
-9) when recording this event.
+heartbeat interval. The event SHOULD only be emitted for sampled spans.
+Instrumentations SHOULD set the severity to INFO (severity number 9) when
+recording this event.
 
 The event SHOULD carry only what changed since the previous lifecycle
 event for the same span, including span attributes not listed below, and
