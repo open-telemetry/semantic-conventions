@@ -108,8 +108,24 @@ The lifecycle events supplement the span, they don't replace it:
   (TraceId, SpanId and TraceFlags).
 - The lifecycle events SHOULD only be emitted for sampled spans, so that the
   events and the span are sampled consistently.
-- A `progress` event's timestamp SHOULD be later than that of the previous
-  lifecycle event for the same span.
+- A producer SHOULD set the span's start and end timestamps explicitly and use
+  the same values as the timestamps of `started` and `ended`, because the trace
+  API can't read them back.
+- A producer SHOULD emit `progress` when the span changes, and a `progress`
+  event without attributes (a heartbeat) when it emitted no lifecycle event for
+  the span during the heartbeat interval, so that consumers know the span is
+  still alive. A `progress` event's timestamp SHOULD be later than that of the
+  previous lifecycle event for the same span, and SHOULD NOT be later than the
+  span's end time.
+- A producer SHOULD emit `ended` once per span and no lifecycle event for the
+  span after it. A producer that took over and can't tell whether `ended` was
+  already emitted MAY emit it again.
+
+The heartbeat interval, and the time after which a consumer treats a span as
+abandoned, aren't defined by these conventions; they're up to the
+instrumentation and the consumer. They SHOULD be configured so that the time
+after which a consumer treats a span as abandoned is longer than the heartbeat
+interval.
 
 The span type is given by the event name, and the span kind is the one its span
 definition specifies: `SERVER` for pipeline runs and `INTERNAL` for pipeline
@@ -179,9 +195,12 @@ set the span fields above; they are not added as span attributes. Neither is
    its choice (rule 5). `ended` settles every key it carries (rule 4).
 3. **Nothing is removed.** A key missing from an event means "unchanged or
    unknown", never "removed".
-4. **`ended` is final.** Its values win over those of any earlier event,
-   regardless of the order in which the events arrive. The span's status and end
-   time come only from `ended`.
+4. **`ended` is final.** Its values win over those of every `started` and
+   `progress` event, whatever their timestamps and the order in which the events
+   arrive. The span's status and end time come only from `ended`. The first
+   `ended` event that a consumer receives for a span is final: further `ended`
+   events for the span that differ from it are ignored, and the consumer SHOULD
+   report them.
 5. **Merging is idempotent.** Receiving the same event twice, for example after
    an export retry, doesn't change the result.
 
@@ -204,8 +223,10 @@ span ID, that `ended` didn't carry (rule 4).
 
 If `ended` doesn't arrive, for example because the producer stopped and no
 takeover followed, a consumer can stop waiting and emit the span without it, as
-an abandoned span. A late `ended` is then lost too. How long to wait, and how
-an abandoned span ends, are [open questions](#open-questions).
+an abandoned span. A late `ended` is then lost too. How long to wait is up to
+the consumer's configuration (see [Emitting the events](#emitting-the-events));
+which end time and status an abandoned span gets is an
+[open question](#open-questions).
 
 ### What a rebuilt span lacks
 
