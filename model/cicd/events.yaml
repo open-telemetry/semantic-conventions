@@ -6,9 +6,6 @@ attribute_groups:
     attributes:
       - ref: cicd.span.name
         requirement_level: required
-      - ref: cicd.span.parent.id
-        requirement_level:
-          conditionally_required: If the span has a parent and the producer knows the parent span ID the span started with.
       - ref: cicd.span.trace_state
         requirement_level:
           conditionally_required: If the span's TraceState is not empty.
@@ -38,6 +35,9 @@ events:
       consumers combine the lifecycle events of a span.
     attributes:
       - ref_group: cicd.span.lifecycle
+      - ref: cicd.span.parent.id
+        requirement_level:
+          conditionally_required: If the span has a parent.
       - ref: cicd.pipeline.action.name
         requirement_level: opt_in
 
@@ -121,6 +121,9 @@ events:
       consumers combine the lifecycle events of a span.
     attributes:
       - ref_group: cicd.span.lifecycle
+      - ref: cicd.span.parent.id
+        requirement_level:
+          conditionally_required: If the span has a parent and the producer knows the parent span ID the span started with.
       - ref: cicd.span.start_time
         requirement_level: required
       - ref: cicd.pipeline.result
@@ -130,7 +133,7 @@ events:
           conditionally_required: if the pipeline result is `failure` or `error`
       - ref: cicd.pipeline.action.name
         requirement_level:
-          conditionally_required: If set on the span.
+          conditionally_required: If set on the span and known to the producer.
       - ref: otel.status_code
         requirement_level:
           conditionally_required: If the span status is not `UNSET`.
@@ -162,6 +165,9 @@ events:
       consumers combine the lifecycle events of a span.
     attributes:
       - ref_group: cicd.span.lifecycle
+      - ref: cicd.span.parent.id
+        requirement_level:
+          conditionally_required: If the span has a parent.
       - ref: cicd.pipeline.task.name
         requirement_level: required
       - ref: cicd.pipeline.task.run.id
@@ -244,6 +250,9 @@ events:
       consumers combine the lifecycle events of a span.
     attributes:
       - ref_group: cicd.span.lifecycle
+      - ref: cicd.span.parent.id
+        requirement_level:
+          conditionally_required: If the span has a parent and the producer knows the parent span ID the span started with.
       - ref: cicd.span.start_time
         requirement_level: required
       - ref: cicd.pipeline.task.name
