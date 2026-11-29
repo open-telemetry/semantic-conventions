@@ -203,18 +203,20 @@ added to the rebuilt span.
    arrive. The span's status and end time come only from `ended`. The first
    `ended` event that a consumer receives for a span is final: further `ended`
    events for the span that differ from it are ignored, and the consumer SHOULD
-   report them.
+   report them. An `ended` event differs if it has a different timestamp or a
+   different value for a key; keys it lacks don't count.
 5. **Merging is idempotent.** Receiving the same event twice, for example after
    an export retry, doesn't change the result.
 
 The table shows what rules 1 to 4 mean for an `ended` event:
 
-| `ended` compared to earlier events | Result |
+| `ended` compared to `started` and `progress` events | Result |
 | --- | --- |
 | carries more attributes | they are added |
 | carries fewer attributes | the earlier ones are kept |
 | carries a different value | the value from `ended` is used |
 | carries a different fixed field | the value from `ended` is used, and the consumer SHOULD report the inconsistency |
+| differs from an `ended` already received | it is ignored, and the consumer SHOULD report it |
 
 ### Late and missing events
 
