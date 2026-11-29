@@ -84,7 +84,8 @@ t9  cicd.server.pipeline.run.ended     trace=T span=S cicd.span.name="RUN build"
 ```
 
 The example assumes that the instrumentation sets the span status to `Error` for
-a timeout; which results do is an open question.
+a timeout; which results do is still open, see
+[#4429](https://github.com/open-telemetry/semantic-conventions/issues/4429).
 
 A consumer that received all events can show the pipeline run as executing from
 `t2` on, and builds a span from `t0` to `t9` with the attributes of the `ended`
@@ -837,12 +838,11 @@ These lifecycle events are a prototype for the
 [span lifecycle events](https://github.com/open-telemetry/semantic-conventions/issues/2133)
 discussion. Still open:
 
-- How span events, links and `IsParentRemote` are carried, and whether the
-  event's instrumentation scope is the span's.
+- How span events and links are carried, and whether the event's
+  instrumentation scope is the span's.
 - Which Resource a rebuilt span gets when `ended` comes from a different process
   than `started`, for example after a restart.
-- How long a consumer waits for `ended` before it treats a span as abandoned,
-  and which end time and status an abandoned span gets.
+- Which end time and status an abandoned span gets.
 - How long the grace period after `ended` is, and whether `started` should
   announce the heartbeat interval.
 - What a consumer does with a pipeline run span that was re-created after a
@@ -852,7 +852,14 @@ discussion. Still open:
   [timestamps from different processes don't establish an order](https://opentelemetry.io/docs/specs/otel/trace/data-model/#field-starttimestamp).
   Whether lifecycle events need a sequence number.
 - Which `cicd.pipeline.result` and `cicd.pipeline.task.run.result` values set
-  the span status to `Error`: the CI/CD span definitions don't say yet.
+  the span status to `Error`: the CI/CD span definitions don't say yet, see
+  [#4429](https://github.com/open-telemetry/semantic-conventions/issues/4429).
+- Whether `progress` should repeat identifying attributes, so that a consumer
+  that joins while a span runs can label it.
+- Whether a producer should use span processor operations for span changes, as
+  proposed in
+  [spec#5002](https://github.com/open-telemetry/opentelemetry-specification/issues/5002),
+  to emit `progress` for changes made by any code.
 - Whether `ended` is still needed when the span itself is also exported.
 
 [DocumentStatus]: https://opentelemetry.io/docs/specs/otel/document-status/
