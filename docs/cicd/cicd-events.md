@@ -214,10 +214,12 @@ added to the rebuilt span.
    unknown", never "removed".
 4. **`ended` is final.** Its values win over those of every `started` and
    `progress` event, whatever their timestamps and the order in which the events
-   arrive. The span's status and end time come only from `ended`. The first
-   `ended` event that a consumer receives for a span is final: further `ended`
-   events for the span that differ from it are ignored, and the consumer SHOULD
-   report them. An `ended` event differs if it has a different timestamp, or a
+   arrive. The span's status and end time come only from `ended`, except for an
+   abandoned span (see [Late and missing events](#late-and-missing-events)). The
+   first `ended` event that a consumer receives for a span is final: further
+   `ended` events for the span that differ from it are ignored, and the consumer
+   SHOULD report them. An `ended` event differs if it has a different timestamp,
+   or a
    different value for a key that the kept `ended` values carry: those of the
    first `ended` and the keys that later ones added. When comparing, the status
    counts as carried even without `otel.status_code`, as `UNSET`. A later
@@ -275,8 +277,10 @@ and export delays.
 
 A consumer SHOULD end an abandoned span at the time it declared it abandoned,
 and set its status to `Error` with a description that says no `ended` arrived,
-for example `abandoned: no ended event within 30m`. It SHOULD NOT add
-`error.type`. A late `ended` for an abandoned span is lost.
+for example `abandoned: no ended event within 30m`. An abandoned span has no
+`cicd.pipeline.result` or `cicd.pipeline.task.run.result`, so the condition for
+`error.type` doesn't hold, and the consumer SHOULD NOT add it. A late `ended`
+for an abandoned span is lost.
 
 A pipeline run span that a restarted controller re-creates has a new span ID,
 so it's a separate span. The original span is abandoned, and its earlier
@@ -301,7 +305,9 @@ would let it emit `progress` when the span changes.
 Building a span from `ended` alone gives the same span as merging all of its
 events, with two exceptions: `ended` can lack the parent origin, which is only
 recommended, and after a takeover it can lack attributes and the parent span ID
-that only earlier events carried.
+that only earlier events carried. An abandoned span also lacks its result
+(`cicd.pipeline.result` or `cicd.pipeline.task.run.result`), which the span
+definitions require.
 
 ### Export and duplicates
 
