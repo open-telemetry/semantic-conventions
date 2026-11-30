@@ -307,8 +307,10 @@ carries, or attributes set by other code (see
 [What a rebuilt span lacks](#what-a-rebuilt-span-lacks)). Only drop
 spans for which lifecycle events are emitted, for example by selecting the
 instrumentation scope of the instrumentation that emits them, so that spans from
-other instrumentation aren't lost. The trace SDK specification has no built-in
-span filter, so this is a configuration choice, for example:
+other instrumentation aren't lost. Rebuilt spans carry the same instrumentation
+scope, so the filter has to sit in the pipeline that receives the exported
+spans, not after the component that rebuilds spans. The trace SDK specification
+has no built-in span filter, so this is a configuration choice, for example:
 
 - a custom `SpanProcessor` in the SDK that doesn't forward `OnEnd` to the
   exporting span processor for these spans;
@@ -318,7 +320,9 @@ span filter, so this is a configuration choice, for example:
 To rebuild a span with everything its earlier events carried, a consumer needs
 all of its lifecycle events. Deployments that run several consumer instances
 route all events of a span to the same instance, for example by load-balancing
-on the trace ID or the span ID.
+on the trace ID or the span ID. A consumer that keeps state and retries its
+export can deliver a rebuilt span more than once, with the same trace ID and
+span ID, so backends need to tolerate such duplicates.
 
 Deployments that don't rebuild spans keep the exported span, and can use the
 lifecycle events as the live status of running pipeline runs and task runs.
@@ -891,16 +895,8 @@ These lifecycle events are a prototype for the
 [span lifecycle events](https://github.com/open-telemetry/semantic-conventions/issues/2133)
 discussion. Still open:
 
-- How span events and links are carried, and whether the event's
-  instrumentation scope is the span's.
-- Which Resource a rebuilt span gets when `ended` comes from a different process
-  than `started`, for example after a restart.
-- Which end time and status an abandoned span gets.
-- How long the grace period after `ended` is, and whether `started` should
-  announce the heartbeat interval.
-- What a consumer does with a pipeline run span that was re-created after a
-  restart: its earlier pipeline task run spans keep the original run span as
-  their parent.
+- How span events and links are carried.
+- Whether `started` should announce the heartbeat interval.
 - Rule 2 compares timestamps from different processes after a takeover, but
   [timestamps from different processes don't establish an order](https://opentelemetry.io/docs/specs/otel/trace/data-model/#field-starttimestamp).
   Whether lifecycle events need a sequence number.
