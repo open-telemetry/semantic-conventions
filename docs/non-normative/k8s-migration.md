@@ -464,7 +464,6 @@ The changes in these metrics are the following:
 | ---------------------------------------------------------------------------------- | --- |
 | `k8s.volume.available` gauge | `k8s.pod.volume.available` updowncounter |
 | `k8s.volume.capacity` gauge | `k8s.pod.volume.capacity` updowncounter |
-| `k8s.pod.volume.usage` updowncounter | `k8s.pod.volume.usage` updowncounter |
 | `k8s.volume.inodes` gauge (unit `1`) | `k8s.pod.volume.inode.count` updowncounter (unit `{inode}`) |
 | `k8s.volume.inodes.free` gauge (unit `1`) | `k8s.pod.volume.inode.free` updowncounter (unit `{inode}`) |
 | `k8s.volume.inodes.used` gauge (unit `1`) | `k8s.pod.volume.inode.used` updowncounter (unit `{inode}`) |
