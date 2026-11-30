@@ -214,8 +214,10 @@ added to the rebuilt span.
    `ended` event that a consumer receives for a span is final: further `ended`
    events for the span that differ from it are ignored, and the consumer SHOULD
    report them. An `ended` event differs if it has a different timestamp, or a
-   different value for a key that both carry. A later `ended` that doesn't
-   differ adds the keys that the first one lacked.
+   different value for a key that the kept `ended` values carry: those of the
+   first `ended` and the keys that later ones added. When comparing, the status
+   counts as carried even without `otel.status_code`, as `UNSET`. A later
+   `ended` that doesn't differ adds the keys that those lack.
 5. **Merging is idempotent.** Receiving the same event twice, for example after
    an export retry, doesn't change the result.
 
