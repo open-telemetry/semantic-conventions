@@ -105,8 +105,12 @@ The lifecycle events supplement the span, they don't replace it:
 
 - Instrumentation creates the span as usual. The sampler decides about the span,
   the SDK assigns its IDs, and its children use it as their parent.
-- The lifecycle events are emitted in addition, with the span's trace context
-  (TraceId, SpanId and TraceFlags).
+- The lifecycle events are emitted in addition. Each event's trace context
+  (TraceId, SpanId and TraceFlags) MUST be the span's own; a consumer uses it to
+  find the span.
+- Every lifecycle event MUST set its Timestamp. Consumers order events by it
+  (see [Merge rules](#merge-rules)), and an event without one can't be merged
+  idempotently after a retry.
 - The lifecycle events SHOULD only be emitted for sampled spans, so that the
   events and the span are sampled consistently.
 - A producer that creates the span SHOULD set the span's start and end
@@ -162,7 +166,8 @@ kept from earlier events.
 ### Merge rules
 
 A consumer builds a span by merging all lifecycle events that share a trace ID
-and span ID. The span's fields are carried as follows. "Required" means the
+and span ID. A consumer drops events without a trace context and SHOULD report
+them. The span's fields are carried as follows. "Required" means the
 event MUST carry the field, "recommended" that it SHOULD carry it, "if …" that
 it carries it when the condition holds, "always" that the event itself gives
 it, and "-" that the event doesn't carry it.
@@ -389,9 +394,9 @@ The event name MUST be `cicd.server.pipeline.run.progress`.
 Reports that a CI/CD pipeline run span is still running, and what changed since the previous lifecycle event for the same span.
 
 The event's trace context (TraceId, SpanId and TraceFlags) MUST be the
-span's. Its timestamp is the time the event was emitted. It SHOULD be
-later than the timestamp of the previous lifecycle event for the same
-span.
+span's. Its timestamp MUST be set to the time the event was emitted. It
+SHOULD be later than the timestamp of the previous lifecycle event for
+the same span.
 
 It SHOULD be emitted when the span changes, and as a heartbeat without
 attributes when no lifecycle event was emitted for the span during the
@@ -668,9 +673,9 @@ The event name MUST be `cicd.pipeline.task.progress`.
 Reports that a CI/CD pipeline task run span is still running, and what changed since the previous lifecycle event for the same span.
 
 The event's trace context (TraceId, SpanId and TraceFlags) MUST be the
-span's. Its timestamp is the time the event was emitted. It SHOULD be
-later than the timestamp of the previous lifecycle event for the same
-span.
+span's. Its timestamp MUST be set to the time the event was emitted. It
+SHOULD be later than the timestamp of the previous lifecycle event for
+the same span.
 
 It SHOULD be emitted when the span changes, and as a heartbeat without
 attributes when no lifecycle event was emitted for the span during the

@@ -56,9 +56,9 @@ events:
       since the previous lifecycle event for the same span.
     note: |
       The event's trace context (TraceId, SpanId and TraceFlags) MUST be the
-      span's. Its timestamp is the time the event was emitted. It SHOULD be
-      later than the timestamp of the previous lifecycle event for the same
-      span.
+      span's. Its timestamp MUST be set to the time the event was emitted. It
+      SHOULD be later than the timestamp of the previous lifecycle event for
+      the same span.
 
       It SHOULD be emitted when the span changes, and as a heartbeat without
       attributes when no lifecycle event was emitted for the span during the
@@ -199,9 +199,9 @@ events:
       changed since the previous lifecycle event for the same span.
     note: |
       The event's trace context (TraceId, SpanId and TraceFlags) MUST be the
-      span's. Its timestamp is the time the event was emitted. It SHOULD be
-      later than the timestamp of the previous lifecycle event for the same
-      span.
+      span's. Its timestamp MUST be set to the time the event was emitted. It
+      SHOULD be later than the timestamp of the previous lifecycle event for
+      the same span.
 
       It SHOULD be emitted when the span changes, and as a heartbeat without
       attributes when no lifecycle event was emitted for the span during the
