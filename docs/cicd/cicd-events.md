@@ -230,6 +230,18 @@ The table shows what rules 1 to 4 mean for an `ended` event:
 | differs from an `ended` already received | it is ignored, and the consumer SHOULD report it |
 | adds keys to an `ended` already received, without differing | the new keys are added |
 
+A rebuilt span gets the Resource and instrumentation scope of the first `ended`
+event the consumer received for it, like its other fields (rule 4); without
+`ended`, those of the event with the latest timestamp. After a takeover, that's
+the Resource of the process that ended the span.
+
+If no event gives the start time, because neither `started` nor `ended` arrived,
+the consumer uses the earliest event timestamp and SHOULD report it. A consumer
+ignores a `cicd.span.*` or `otel.span.parent.origin` attribute with an invalid
+value, for example a `cicd.span.parent.id` that isn't 16 hexadecimal characters,
+SHOULD report it, and merges the rest of the event. A start time after the end
+time SHOULD be reported; the consumer keeps both.
+
 ### Late and missing events
 
 A consumer MAY wait for a grace period after `ended` arrives before it emits
