@@ -111,6 +111,10 @@ The lifecycle events supplement the span, they don't replace it:
 - Every lifecycle event MUST set its Timestamp. Consumers order events by it
   (see [Merge rules](#merge-rules)), and an event without one can't be merged
   idempotently after a retry.
+- The producer SHOULD emit the lifecycle events with the span's instrumentation
+  scope. A rebuilt span takes its scope from the events, and deployments select
+  the exported spans to drop by that scope (see
+  [Export and duplicates](#export-and-duplicates)).
 - The lifecycle events SHOULD only be emitted for sampled spans, so that the
   events and the span are sampled consistently.
 - A producer that creates the span SHOULD set the span's start and end
