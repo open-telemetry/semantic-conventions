@@ -246,6 +246,7 @@ definitions are kept here to point users to the new owner.
 | `device.*` | [OpenTelemetry Client-Side semantic conventions](https://github.com/open-telemetry/semantic-conventions-client-side) |
 | `app.*` | [OpenTelemetry Client-Side semantic conventions](https://github.com/open-telemetry/semantic-conventions-client-side) |
 | `session.*` | [OpenTelemetry Client-Side semantic conventions](https://github.com/open-telemetry/semantic-conventions-client-side) |
+| `browser.*` | [OpenTelemetry Client-Side semantic conventions](https://github.com/open-telemetry/semantic-conventions-client-side) |
 
 This rule is enforced for this repository by the `namespace_ownership` policy
 in [`policies/`](/policies/README.md).

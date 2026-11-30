@@ -4,7 +4,7 @@ linkTitle: Events
 
 # Semantic conventions for browser events
 
-**Status**: [Development][DocumentStatus]
+**Status**: [Deprecated][DocumentStatus]
 
 > [!NOTE]
 > These browser conventions have moved to the

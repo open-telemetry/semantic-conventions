@@ -3,9 +3,9 @@
 
 # Browser
 
-## Browser Attributes
+## Browser Attributes (Moved)
 
-The web browser attributes
+Browser attributes have moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 
 **Attributes:**
 

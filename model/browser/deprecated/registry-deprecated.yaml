@@ -4,13 +4,11 @@ groups:
       reason: uncategorized
       note: >
         Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
-    annotations:
-      dependency_resolution:
-        exclude: true
     type: attribute_group
-    display_name: Browser Attributes
+    display_name: Browser Attributes (Moved)
     brief: >
-      The web browser attributes
+      Browser attributes have moved to the
+      [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
     attributes:
       - id: browser.brands
         deprecated:

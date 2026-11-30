@@ -4,7 +4,7 @@ linkTitle: Browser
 
 # Semantic conventions for Browser
 
-**Status**: [Development][DocumentStatus]
+**Status**: [Deprecated][DocumentStatus]
 
 > [!NOTE]
 > These browser conventions have moved to the
