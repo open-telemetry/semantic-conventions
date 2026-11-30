@@ -246,16 +246,35 @@ time SHOULD be reported; the consumer keeps both.
 
 A consumer MAY wait for a grace period after `ended` arrives before it emits
 the span, so that events delayed in transit, for example by an export retry,
-are still merged. Events that arrive after the span was emitted are dropped. If
-the span was emitted after `ended`, they can only lose attributes, the parent
-span ID or the parent origin, that `ended` didn't carry (rule 4).
+are still merged. The grace period is up to the consumer's configuration.
+
+Events that arrive after the span was emitted are dropped, and the consumer
+SHOULD report them. If the span was emitted after `ended`, they can only lose
+attributes, the parent span ID or the parent origin, that `ended` didn't carry
+(rule 4). A consumer SHOULD remember the trace ID and span ID of each span it
+emitted for long enough that a late event can't start a second span for it,
+and SHOULD extend that time with each late event it drops, so that a producer
+that keeps sending heartbeats can't split the span either.
 
 If `ended` doesn't arrive, for example because the producer stopped and no
 takeover followed, a consumer can stop waiting and emit the span without it, as
-an abandoned span. A late `ended` is then lost too. How long to wait is up to
-the consumer's configuration (see [Emitting the events](#emitting-the-events));
-which end time and status an abandoned span gets is an
-[open question](#open-questions).
+an abandoned span. How long to wait is up to the consumer's configuration (see
+[Emitting the events](#emitting-the-events)). The consumer measures that time
+on its own clock, from the last lifecycle event it received for the span,
+because producers' clocks can differ. That clock keeps running while the
+consumer is down: after an outage longer than the abandonment time, it emits
+every open span as abandoned, and their real `ended` events are dropped as
+late. The abandonment time SHOULD therefore be well above the expected outages
+and export delays.
+
+A consumer SHOULD end an abandoned span at the time it declared it abandoned,
+and set its status to `Error` with a description that says no `ended` arrived,
+for example `abandoned: no ended event within 30m`. It SHOULD NOT add
+`error.type`. A late `ended` for an abandoned span is lost.
+
+A pipeline run span that a restarted controller re-creates has a new span ID,
+so it's a separate span. The original span is abandoned, and its earlier
+pipeline task run spans keep it as their parent.
 
 ### What a rebuilt span lacks
 
