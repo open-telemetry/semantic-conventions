@@ -202,9 +202,10 @@ added to the rebuilt span.
    in its own logs.
 2. **Changeable fields** are the span name (`cicd.span.name`) and the span
    attributes. They are merged per key: the value from the event with the later
-   timestamp wins. If two events with the same timestamp disagree on a key, a
-   consumer MAY use either value, but receiving an event again doesn't change
-   its choice (rule 5). `ended` settles every key it carries (rule 4).
+   timestamp wins. If two events with the same timestamp disagree on a key, the
+   consumer keeps the value it received first, so receiving an event again
+   doesn't change the result (rule 5). `ended` settles every key it carries
+   (rule 4).
 3. **Nothing is removed.** A key missing from an event means "unchanged or
    unknown", never "removed".
 4. **`ended` is final.** Its values win over those of every `started` and
@@ -212,8 +213,9 @@ added to the rebuilt span.
    arrive. The span's status and end time come only from `ended`. The first
    `ended` event that a consumer receives for a span is final: further `ended`
    events for the span that differ from it are ignored, and the consumer SHOULD
-   report them. An `ended` event differs if it has a different timestamp or a
-   different value for a key; keys it lacks don't count.
+   report them. An `ended` event differs if it has a different timestamp, or a
+   different value for a key that both carry. A later `ended` that doesn't
+   differ adds the keys that the first one lacked.
 5. **Merging is idempotent.** Receiving the same event twice, for example after
    an export retry, doesn't change the result.
 
@@ -226,6 +228,7 @@ The table shows what rules 1 to 4 mean for an `ended` event:
 | carries a different value | the value from `ended` is used |
 | carries a different fixed field | the value from `ended` is used, and the consumer SHOULD report the inconsistency |
 | differs from an `ended` already received | it is ignored, and the consumer SHOULD report it |
+| adds keys to an `ended` already received, without differing | the new keys are added |
 
 ### Late and missing events
 
