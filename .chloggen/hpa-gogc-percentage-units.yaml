@@ -1,0 +1,4 @@
+change_type: bug_fix
+component: k8s
+note: Clarify that `k8s.hpa.metric.target.cpu.average_utilization` is recorded as a fraction, dividing the HPA `averageUtilization` percentage by 100.
+issues: [4431]
