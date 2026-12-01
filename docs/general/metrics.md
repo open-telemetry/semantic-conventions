@@ -124,7 +124,7 @@ The semantic metric conventions specification is written to use the names of the
 like `Counter` or `UpDownCounter`. However, compliant implementations MAY use the asynchronous equivalent instead,
 like `Asynchronous Counter` or `Asynchronous UpDownCounter`.
 Whether implementations choose the synchronous type or the asynchronous equivalent is considered to be an
-implementation detail. Both choices are compliant with this specification.
+implementation detail, unless the metric's definition recommends otherwise. Both choices are compliant with this specification.
 
 ### Duration histogram bucket boundaries
 
