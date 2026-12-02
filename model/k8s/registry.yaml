@@ -613,7 +613,7 @@ groups:
               stability: development
             - id: ephemeral
               value: 'ephemeral'
-              brief: "An [ephemeral](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/) volume"
+              brief: "An [ephemeral](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes) volume"
               stability: development
             - id: projected
               value: 'projected'
