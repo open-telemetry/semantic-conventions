@@ -6,7 +6,7 @@
 FROM otel/weaver:v0.28.0@sha256:5857bb81d8cc7ed608cdcae37c4b459eb020f21dd4acade35f7933cd6762fbcc AS weaver
 
 # OPA is used to test policies enforced by weaver.
-FROM openpolicyagent/opa:1.22.4@sha256:ff50f50332ff9e722ffafe2658c195ced1f9b6d4f3064000c2ecfa8cdf7acccf AS opa
+FROM openpolicyagent/opa:1.23.0@sha256:e9feba5a5a7c563f8f2f99a14561f0eb828a49b952ef1f4be1a7a8260c7341c0 AS opa
 
 # Lychee is used for checking links in documentation.
 FROM lycheeverse/lychee:sha-0a96dc2@sha256:2d397eb32e4add073deb5af328f7d644538cd62c007892c57b57551b073b6a12 AS lychee

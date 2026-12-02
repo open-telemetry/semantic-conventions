@@ -30,7 +30,6 @@ This document defines standard attributes for resources. These attributes are ty
 ## TODOs
 
 * Add more compute units: AppEngine unit, etc.
-* Add Web Browser.
 * Decide if lower case strings only.
 * Consider to add optional/required for each attribute and combination of attributes
   (e.g when supplying a K8s resource all K8s may be required).
@@ -183,7 +182,7 @@ Attributes defining a running environment (e.g. Operating System, Cloud, Data Ce
   - [Kubernetes](k8s/README.md)
   - [Openshift](k8s/openshift.md)
   - [CloudFoundry](./cloudfoundry.md)
-- [Browser](./browser.md)
+- [Browser](./browser.md) (Deprecated; moved to the [client-side repository](https://github.com/open-telemetry/semantic-conventions-client-side))
 
 ## Version attributes
 
