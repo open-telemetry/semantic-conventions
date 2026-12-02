@@ -1,6 +1,6 @@
 change_type: enhancement
 component: otel
 note: >
-  Require `queue_full` drops on `otel.sdk.processor.{span,log}.processed` to be reflected no later than the next collection without depending on background workers, export, flush, or shutdown.
+  Require `queue_full` drops (and `already_shutdown` drops, when reported) on `otel.sdk.processor.{span,log}.processed` to be reflected no later than the next collection without depending on background workers, export, flush, or shutdown.
 issues: [3954]
 subtext:
