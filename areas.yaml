@@ -77,8 +77,11 @@ areas:
     labels:
       - area:browser
     status:
-      - accepting_contributions
-      - active
+      - not_accepting_changes
+    notes: >-
+      Browser conventions have moved to the
+      [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
+      Only deprecated definitions remain here.
 
   - name: "Semantic Conventions: Client Instrumentation"
     owner:
