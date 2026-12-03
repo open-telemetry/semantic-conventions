@@ -56,3 +56,25 @@ signal_names = [
     "rpc.call.client",
     "rpc.call.server"
 ]
+
+# With weaver > v0.28.0, V1 entities without identity resolve to attribute groups
+# in the v1.45.0 baseline (open-telemetry/weaver#1885). Remove once the next release is the baseline.
+[[policy.finding_filters]]
+exclude = ["compatibility_attribute_group_removed"]
+signal_type = "attribute_group"
+signal_names = [
+    "entity.aws.eks",
+    "entity.browser",
+    "entity.cloud",
+    "entity.device",
+    "entity.faas",
+    "entity.heroku"
+]
+
+# db.query.text is opt-in on DB metrics (#1159) but marked unbounded.
+# TODO: https://github.com/open-telemetry/semantic-conventions/issues/4439
+[[policy.finding_filters]]
+exclude = ["unbounded_attribute_metric"]
+signal_type = "metric"
+signal_names = ["db.client.operation.duration", "db.client.response.returned_rows"]
+context = { attribute_key = "db.query.text" }
