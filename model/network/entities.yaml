@@ -3,18 +3,31 @@ groups:
     type: entity
     name: network.interface
     stability: development
-    brief: A physical or virtual network interface on a host or network device.
+    brief: A named physical or virtual network interface on a monitored host.
     attributes:
-      - ref: network.interface.id
+      - ref: host.id
         role: identifying
         requirement_level: required
-      - ref: network.interface.name
-        role: descriptive
-        requirement_level: required
         note: >
-          Use the name assigned by the device, as it appears in its interface commands.
-          A device may use a port number as its interface name.
-          This value can change without changing the entity identity.
+          Identifies the monitored host that owns the interface, not the collector
+          or other observer reporting telemetry. Host identity MUST be determined
+          according to the definition of `host.id`.
+      - ref: network.interface.name
+        role: identifying
+        requirement_level: required
+        note: |
+          Use the non-empty name assigned by the monitored host, as it appears in its
+          interface commands. A host may use a port number as its interface name.
+
+          The pair of `host.id` and `network.interface.name` MUST distinguish the interface
+          from all others wherever their telemetry is combined, including interfaces in
+          different network namespaces on the same host. Independent observers of the
+          same interface MUST use the same values for both attributes. If an observer
+          cannot reliably obtain both values or the pair is not unique, it MUST NOT
+          report the `network.interface` entity.
+
+          The identity represents a named interface. Renaming it changes its identity,
+          and reusing a name on the same host reuses that identity.
         examples: ['eth0', 'ge-0/0/8.0', 'GigabitEthernet1/0/7']
       - ref: network.interface.index
         role: descriptive

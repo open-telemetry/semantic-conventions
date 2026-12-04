@@ -9,31 +9,34 @@
 
 **type:** `network.interface`
 
-**Description:** A physical or virtual network interface on a host or network device.
+**Description:** A named physical or virtual network interface on a monitored host.
 
 **Attributes:**
 
 | Role | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Identity | [`network.interface.id`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | A persistent identifier for the network interface. [1] | `interface-7c329a3e`; `interface-8e17c064` |
-| Description | [`network.interface.name`](/docs/registry/attributes/network.md) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Required` | string | The network interface name. [2] | `eth0`; `ge-0/0/8.0`; `GigabitEthernet1/0/7` |
+| Identity | [`host.id`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | Unique host ID, determined by the first matching source in the priority order. [1] | `fdbf79e8af94cb7f9e8df36789187052` |
+| Identity | [`network.interface.name`](/docs/registry/attributes/network.md) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Required` | string | The network interface name. [2] | `eth0`; `ge-0/0/8.0`; `GigabitEthernet1/0/7` |
 | Description | [`network.interface.index`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The device-assigned index of the network interface. [3] | `1`; `2147483647` |
 | Description | [`network.interface.type`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The IANA interface type of the network interface. [4] | `ethernetCsmacd`; `softwareLoopback`; `ieee80211` |
 | Description | [`network.interface.alias`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The user-assigned alias for the network interface. [5] | `WAN to HQ` |
 | Description | [`network.interface.description`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | A system-generated description of the network interface. [6] | `Nortel Ethernet Routing Switch 2550T Module - Port 3` |
 | Description | [`network.interface.mtu`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The maximum transmission unit (MTU) of the network interface, in bytes. [7] | `1500`; `9000` |
 
-**[1] `network.interface.id`:** Use a non-empty ID from a source that independent observers can access, such as
-a shared inventory. The ID MUST distinguish interfaces across devices and interface
-namespaces wherever their telemetry is combined. Independent observers of the same
-interface MUST use the same ID. The ID MUST remain unchanged for the lifetime of
-the interface, including when it is renamed. A local name or index alone is not
-sufficient.
+**[1] `host.id`:** Identifies the monitored host that owns the interface, not the collector or other observer reporting telemetry. Host identity MUST be determined according to the definition of `host.id`.
 
-An observer that cannot reliably obtain this ID MUST NOT report the
-`network.interface` entity.
+**[2] `network.interface.name`:** Use the non-empty name assigned by the monitored host, as it appears in its
+interface commands. A host may use a port number as its interface name.
 
-**[2] `network.interface.name`:** Use the name assigned by the device, as it appears in its interface commands. A device may use a port number as its interface name. This value can change without changing the entity identity.
+The pair of `host.id` and `network.interface.name` MUST distinguish the interface
+from all others wherever their telemetry is combined, including interfaces in
+different network namespaces on the same host. Independent observers of the
+same interface MUST use the same values for both attributes. If an observer
+cannot reliably obtain both values or the pair is not unique, it MUST NOT
+report the `network.interface` entity.
+
+The identity represents a named interface. Renaming it changes its identity,
+and reusing a name on the same host reuses that identity.
 
 **[3] `network.interface.index`:** Represent the positive numeric index as a decimal string. The index is scoped to the system or interface namespace that assigned it and may be reassigned after reinitialization.
 
