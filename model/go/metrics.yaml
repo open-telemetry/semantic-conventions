@@ -145,7 +145,8 @@ groups:
         metric_value_type: double
     brief: "Heap size target percentage configured by the user, otherwise 100."
     note: >
-      The value range is [0.0,100.0].
+      The value is the percentage as configured, not a fraction, and can exceed 100.
+      For example, `GOGC=200` is recorded as `200`.
       Computed from `/gc/gogc:percent`.
     instrument: updowncounter
     unit: "%"

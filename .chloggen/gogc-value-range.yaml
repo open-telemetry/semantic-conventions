@@ -1,0 +1,4 @@
+change_type: bug_fix
+component: go
+note: Remove the incorrect [0.0,100.0] value range from `go.config.gogc`, which records the configured percentage and can exceed 100.
+issues: [4431]
