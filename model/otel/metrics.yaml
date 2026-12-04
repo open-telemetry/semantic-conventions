@@ -36,6 +36,7 @@ groups:
     annotations:
       code_generation:
         metric_value_type: int
+        metric_instrument_async: true
     stability: development
     brief: "The number of spans in the queue of a given instance of an SDK span processor."
     note: |
@@ -52,6 +53,7 @@ groups:
     annotations:
       code_generation:
         metric_value_type: int
+        metric_instrument_async: true
     stability: development
     brief: "The maximum number of spans the queue of a given instance of an SDK span processor can hold."
     note: |
@@ -171,6 +173,7 @@ groups:
     annotations:
       code_generation:
         metric_value_type: int
+        metric_instrument_async: true
     stability: development
     brief: "The number of log records in the queue of a given instance of an SDK log processor."
     note: |
@@ -187,6 +190,7 @@ groups:
     annotations:
       code_generation:
         metric_value_type: int
+        metric_instrument_async: true
     stability: development
     brief: "The maximum number of log records the queue of a given instance of an SDK log processor can hold."
     note: |
