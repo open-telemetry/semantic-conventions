@@ -64,6 +64,8 @@ and one for disabling the old schema called `semconv.k8s.disableLegacy`. Then:
   - [K8s Node condition metrics](#k8s-node-condition-metrics)
   - [K8s Filesystem metrics](#k8s-filesystem-metrics)
   - [K8s Pod Volume metrics](#k8s-pod-volume-metrics)
+  - [K8s Pod CPU metrics](#k8s-pod-cpu-metrics)
+  - [K8s Pod memory limit and request metrics](#k8s-pod-memory-limit-and-request-metrics)
   - [K8s Pod Memory metrics](#k8s-pod-memory-metrics)
   - [Container memory metrics](#container-memory-metrics)
   - [K8s Node memory metrics](#k8s-node-memory-metrics)
@@ -332,6 +334,7 @@ available)
 - [#3558](https://github.com/open-telemetry/semantic-conventions/issues/3558) (CPU and memory resize: desired/current split)
 - [#3559](https://github.com/open-telemetry/semantic-conventions/pull/3559) (CPU metrics)
 - [#3646](https://github.com/open-telemetry/semantic-conventions/pull/3646) (Memory metrics)
+- [#4133](https://github.com/open-telemetry/semantic-conventions/issues/4133) (Memory utilization metrics)
 
 The changes in their metrics are the following:
 
@@ -351,10 +354,20 @@ The changes in their metrics are the following:
 | `k8s.container.ready` (type: `gauge`) | `k8s.container.ready` (type: `updowncounter`) |
 | `k8s.container.cpu_limit_utilization` (type: `gauge`) | `k8s.container.cpu.limit.utilization` (type: `gauge`) |
 | `k8s.container.cpu_request_utilization` (type: `gauge`) | `k8s.container.cpu.request.utilization` (type: `gauge`) |
+| `k8s.container.memory_limit_utilization` (type: `gauge`) | `k8s.container.memory.limit.utilization` (type: `gauge`) |
+| `k8s.container.memory_request_utilization` (type: `gauge`) | `k8s.container.memory.request.utilization` (type: `gauge`) |
 
 <!-- prettier-ignore-end -->
 
 **Note:** For CPU and memory limit and request, SemConv splits each into `desired` (from spec) and `current` (from container status) to support [K8s container resource resize](https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/).
+
+**Note:** The Collector's [kubeletstats](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/kubeletstatsreceiver/documentation.md)
+receiver computes the container memory utilization ratios from memory usage, which includes reclaimable page
+cache and can make a container appear close to its limit when it is not under memory pressure (see
+[opentelemetry-collector-contrib#40444](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/40444)).
+SemConv instead uses the container memory working set (`container.memory.working_set`) as the numerator. On Linux,
+the working set excludes `inactive_file` from memory usage, and the kubelet uses the working set when ranking Pods for
+eviction under memory pressure (see `k8s.pod.memory.working_set`).
 
 ### K8s ResourceQuota metrics
 
@@ -439,7 +452,7 @@ The changes in their metrics are the following:
 ### K8s Pod Volume metrics
 
 The K8s Pod volume metrics implemented by the Collector and specifically the
-[k8scluster](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.119.0/receiver/k8sclusterreceiver/documentation.md)
+[kubeletstats](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.165.1/receiver/kubeletstatsreceiver/documentation.md)
 receiver were introduced as semantic conventions in
 [#2319](https://github.com/open-telemetry/semantic-conventions/pull/2319).
 
@@ -449,13 +462,112 @@ The changes in these metrics are the following:
 
 | Old (Collector) ![changed](https://img.shields.io/badge/changed-orange?style=flat) | New |
 | ---------------------------------------------------------------------------------- | --- |
-| `k8s.volume.available` | `k8s.pod.volume.available` |
-| `k8s.volume.capacity` | `k8s.pod.volume.capacity` |
-| `k8s.volume.inodes` | `k8s.pod.volume.inode.count` |
-| `k8s.volume.inodes.free` | `k8s.pod.volume.inode.free` |
-| `k8s.volume.inodes.used` | `k8s.pod.volume.inode.used` |
+| `k8s.volume.available` gauge | `k8s.pod.volume.available` updowncounter |
+| `k8s.volume.capacity` gauge | `k8s.pod.volume.capacity` updowncounter |
+| `k8s.volume.inodes` gauge (unit `1`) | `k8s.pod.volume.inode.count` updowncounter (unit `{inode}`) |
+| `k8s.volume.inodes.free` gauge (unit `1`) | `k8s.pod.volume.inode.free` updowncounter (unit `{inode}`) |
+| `k8s.volume.inodes.used` gauge (unit `1`) | `k8s.pod.volume.inode.used` updowncounter (unit `{inode}`) |
 
 <!-- prettier-ignore-end -->
+
+The Collector records the volume attributes as resource attributes, so each
+volume is reported as a separate resource. In the semantic conventions, the
+metrics are associated with the `k8s.pod` entity and the volume attributes are
+recorded as metric attributes. The changes in these attributes are the following:
+
+<!-- prettier-ignore-start -->
+
+| Old (Collector) ![changed](https://img.shields.io/badge/changed-orange?style=flat) | New |
+| ---------------------------------------------------------------------------------- | --- |
+| `k8s.volume.name` (resource attribute) | `k8s.pod.volume.name` (metric attribute) |
+| `k8s.volume.type` (resource attribute) | `k8s.pod.volume.type` (metric attribute) |
+| `k8s.persistentvolumeclaim.name` (resource attribute) | `k8s.persistentvolumeclaim.name` (metric attribute) |
+
+<!-- prettier-ignore-end -->
+
+For volumes backed by a PersistentVolumeClaim, when the receiver has Kubernetes
+API access (`k8s_api_config`), the Collector replaces the value of
+`k8s.volume.type` with the source of the bound PersistentVolume if that source
+is `local`, `awsElasticBlockStore`, `gcePersistentDisk` or `glusterfs`. For
+other sources, such as `csi`, the value stays `persistentVolumeClaim`.
+`k8s.pod.volume.type` always records the volume source declared in the Pod spec,
+which is `persistentVolumeClaim` for these volumes. The source of the
+PersistentVolume is recorded in the opt-in `k8s.persistentvolume.type` attribute
+instead. The `local` value of `k8s.pod.volume.type` is deprecated for this reason.
+
+The Collector only records `k8s.volume.type` and `k8s.persistentvolumeclaim.name`
+when `k8s.volume.type` is listed in the receiver's `extra_metadata_labels`
+setting. The semantic conventions make `k8s.pod.volume.type` recommended and
+`k8s.persistentvolumeclaim.name` conditionally required.
+
+The opt-in `k8s.persistentvolume.name` attribute is new and has no Collector
+equivalent.
+
+### K8s Pod CPU metrics
+
+The K8s Pod CPU utilization metrics implemented by the Collector and specifically the
+[kubeletstats](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/kubeletstatsreceiver/documentation.md)
+receiver were introduced as semantic conventions in:
+
+- [#4064](https://github.com/open-telemetry/semantic-conventions/issues/4064) (Pod level CPU limit and request metrics)
+- [opentelemetry-collector-contrib#42485](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/42485)
+
+The changes in their metrics are the following:
+
+<!-- prettier-ignore-start -->
+
+| Old (Collector) ![changed](https://img.shields.io/badge/changed-orange?style=flat) | New (SemConv) |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `k8s.pod.cpu_limit_utilization` (type: `gauge`) | `k8s.pod.cpu.limit.utilization` (type: `gauge`) |
+| `k8s.pod.cpu_request_utilization` (type: `gauge`) | `k8s.pod.cpu.request.utilization` (type: `gauge`) |
+
+<!-- prettier-ignore-end -->
+
+**Note:** The Collector computes these ratios against the sum of the Pod's container limits/requests and
+does not emit the metric if any container is missing one. SemConv instead defines the denominator as the
+Pod level value, as reported by
+[PodStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#podstatus-v1-core).
+
+**Note:** SemConv additionally defines `k8s.pod.cpu.limit.desired`, `k8s.pod.cpu.limit.current`,
+`k8s.pod.cpu.request.desired` and `k8s.pod.cpu.request.current`, which have no Collector equivalent today.
+As for containers, limit and request are split into `desired` (from `spec.resources`) and `current` (from
+`status.resources`) to support
+[Pod level resources](https://kubernetes.io/docs/tasks/configure-pod-container/assign-pod-level-resources/)
+and [Pod level resource resize](https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/).
+
+### K8s Pod memory limit and request metrics
+
+The K8s Pod memory utilization metrics implemented by the Collector and specifically the
+[kubeletstats](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/kubeletstatsreceiver/documentation.md)
+receiver were introduced as semantic conventions in:
+
+- [#4133](https://github.com/open-telemetry/semantic-conventions/issues/4133) (Pod level memory limit and request metrics)
+
+The changes in their metrics are the following:
+
+<!-- prettier-ignore-start -->
+
+| Old (Collector) ![changed](https://img.shields.io/badge/changed-orange?style=flat) | New (SemConv) |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `k8s.pod.memory_limit_utilization` (type: `gauge`) | `k8s.pod.memory.limit.utilization` (type: `gauge`) |
+| `k8s.pod.memory_request_utilization` (type: `gauge`) | `k8s.pod.memory.request.utilization` (type: `gauge`) |
+
+<!-- prettier-ignore-end -->
+
+**Note:** The Collector computes these ratios from the Pod's memory usage against the sum of the Pod's
+container limits/requests, and does not emit the metric if any container is missing one. SemConv instead
+uses the Pod memory working set (`k8s.pod.memory.working_set`) as the numerator, since the working set excludes
+`inactive_file` from memory usage and is used by the kubelet when ranking Pods for eviction under memory pressure (see
+[opentelemetry-collector-contrib#40444](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/40444)),
+and defines the denominator as the Pod level value, as reported by
+[PodStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#podstatus-v1-core).
+
+**Note:** SemConv additionally defines `k8s.pod.memory.limit.desired`, `k8s.pod.memory.limit.current`,
+`k8s.pod.memory.request.desired` and `k8s.pod.memory.request.current`, which have no Collector equivalent today.
+As for containers, limit and request are split into `desired` (from `spec.resources`) and `current` (from
+`status.resources`) to support
+[Pod level resources](https://kubernetes.io/docs/tasks/configure-pod-container/assign-pod-level-resources/)
+and [Pod level resource resize](https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/).
 
 ### K8s Pod Memory metrics
 
@@ -504,10 +616,10 @@ The changes in these metrics are the following:
 
 <!-- prettier-ignore-start -->
 
-| Old (Collector) ![changed](https://img.shields.io/badge/changed-orange?style=flat) | New                                                                         |
-| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `k8s.node.memory.page_faults`                                                      | `k8s.node.paging.faults` with attribute `system.paging.type` set to `minor` |
-| `k8s.node.memory.major_page_faults`                                                | `k8s.node.paging.faults` with attribute `system.paging.type` set to `major` |
+| Old (Collector) ![changed](https://img.shields.io/badge/changed-orange?style=flat) | New                                                                               |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `k8s.node.memory.page_faults`                                                      | `k8s.node.paging.faults` with attribute `system.paging.fault.type` set to `minor` |
+| `k8s.node.memory.major_page_faults`                                                | `k8s.node.paging.faults` with attribute `system.paging.fault.type` set to `major` |
 
 <!-- prettier-ignore-end -->
 

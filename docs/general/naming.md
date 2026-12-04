@@ -18,20 +18,25 @@ aliases: [attribute-naming]
 - [Recommendations for application developers](#recommendations-for-application-developers)
 - [Attributes](#attributes)
   - [otel.\* namespace](#otel-namespace)
+  - [Namespaces owned by other registries](#namespaces-owned-by-other-registries)
   - [Attribute name pluralization guidelines](#attribute-name-pluralization-guidelines)
   - [Signal-specific attributes](#signal-specific-attributes)
+  - [Attributes referencing external content](#attributes-referencing-external-content)
 - [Metrics](#metrics)
   - [Naming rules for counters and UpDownCounters](#naming-rules-for-counters-and-updowncounters)
     - [Pluralization](#pluralization)
+    - [Prefer pluralization for Counters](#prefer-pluralization-for-counters)
     - [Do not pluralize UpDownCounter names](#do-not-pluralize-updowncounter-names)
     - [Do not use `total`](#do-not-use-total)
   - [Instrument naming](#instrument-naming)
   - [Client and server metrics](#client-and-server-metrics)
+- [Span types](#span-types)
 - [System-specific naming](#system-specific-naming)
   - [System (project/product/provider) name attribute](#system-projectproductprovider-name-attribute)
   - [Choosing a system name](#choosing-a-system-name)
   - [System-specific attributes](#system-specific-attributes)
   - [System-specific metrics](#system-specific-metrics)
+  - [System-specific span types](#system-specific-span-types)
   - [Known exceptions](#known-exceptions)
 
 <!-- END doctoc -->
@@ -41,7 +46,7 @@ aliases: [attribute-naming]
 ## General naming considerations
 
 _This section applies to attribute names (also
-known as the "attribute keys"), as well as Metric and Event names. For brevity
+known as the "attribute keys"), metric names, event names, and span types. For brevity,
 within this section when we use the term "name" without an adjective it is
 implied to mean all of these._
 
@@ -71,17 +76,39 @@ Names SHOULD follow these rules:
   `*{object}.{property}` pattern. Avoid using underscore (`*{object}_{property}`)
   if this object could have other properties.
 
-- For each multi-word dot-delimited component of the name separate the
-  words by underscores (i.e. use snake_case). For example
-  `http.response.status_code` denotes the status code in the HTTP namespace.
-
-  Known exceptions include
-  [K8s API names](../non-normative/naming-known-exceptions.md) where a single
-  word is used for consistency with the instrumented API.
-
-  Use underscore only when using dot (namespacing) does not make sense or changes
+- Use underscore only when using dot (namespacing) does not make sense or changes
   the semantic meaning of the name. For example, use `rate_limiting`
   instead of `rate.limiting`.
+
+- For each multi-word component of a dot-delimited name, separate
+  the words by underscores (i.e. use snake_case). For example,
+  `http.response.status_code` denotes the status code in the HTTP namespace.
+
+  An established concatenated form in the relevant ecosystem SHOULD take
+  precedence over separating words with underscores.
+
+  For project, product, and protocol names, first look for that concatenated
+  form in the domain hosting the official website. For example, `jsonrpc.org`
+  supports `jsonrpc` rather than `json_rpc`, and
+  `cloudfoundry.org` supports `cloudfoundry` rather than `cloud_foundry`.
+
+  If the domain does not provide evidence, look for established concatenated
+  forms in official CLI commands or public API resource and service names.
+  For example:
+
+  - `secretsmanager`, matching the AWS CLI command
+    [`aws secretsmanager`](https://docs.aws.amazon.com/cli/latest/reference/secretsmanager/).
+  - `replicaset` and `resourcequota`, matching
+    [Kubernetes resource names](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/)
+    used in commands such as `kubectl get replicaset`.
+
+  Language-specific spelling, such as individual API field or SDK
+  symbol, is not, by itself, evidence for concatenation.
+
+  Established technical terminology can also justify concatenation, such as
+  [`filesystem`](https://man7.org/linux/man-pages/man5/filesystems.5.html)
+  and [`mountpoint`](https://man7.org/linux/man-pages/man1/mountpoint.1.html)
+  in UNIX. Where no established concatenated form exists, use underscores.
 
 - Be precise. Attribute, event, metric, and other names should be descriptive and
   unambiguous.
@@ -115,9 +142,11 @@ to multiple products or concepts.
 ## Name reuse prohibition
 
 Two attributes, two metrics, or two events MUST NOT share the same name.
-Different entities (attribute and metric, metric and event) MAY share the same name.
+Two span definitions MUST NOT share the same span type; span refinements are not
+separate span definitions.
+Definitions of different kinds MAY share the same identifier.
 
-Attributes, metrics, and events SHOULD NOT be removed from semantic
+Attributes, metrics, events, and spans SHOULD NOT be removed from semantic
 conventions regardless of their maturity level. When the convention is renamed or
 no longer recommended, it SHOULD be deprecated.
 
@@ -199,6 +228,29 @@ and protocols.
 Any additions to the `otel.*` namespace MUST be approved as part of
 OpenTelemetry specification.
 
+### Namespaces owned by other registries
+
+The following namespaces are owned by another semantic conventions registry.
+New attributes, metrics, events, spans, and entities in these namespaces MUST
+be defined in the owning registry, not in this repository. Existing deprecated
+definitions are kept here to point users to the new owner.
+
+| Namespace | Owning registry |
+| --- | --- |
+| `gen_ai.*` | [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai) |
+| `mcp.*` | [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai) |
+| `openai.*` | [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai) |
+| `a2a.*` | [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai) |
+| `zos.*` | [OpenTelemetry Mainframe semantic conventions](https://github.com/open-telemetry/semantic-conventions-mainframe) |
+| `enduser.*` | [OpenTelemetry Client-Side semantic conventions](https://github.com/open-telemetry/semantic-conventions-client-side) |
+| `device.*` | [OpenTelemetry Client-Side semantic conventions](https://github.com/open-telemetry/semantic-conventions-client-side) |
+| `app.*` | [OpenTelemetry Client-Side semantic conventions](https://github.com/open-telemetry/semantic-conventions-client-side) |
+| `session.*` | [OpenTelemetry Client-Side semantic conventions](https://github.com/open-telemetry/semantic-conventions-client-side) |
+| `browser.*` | [OpenTelemetry Client-Side semantic conventions](https://github.com/open-telemetry/semantic-conventions-client-side) |
+
+This rule is enforced for this repository by the `namespace_ownership` policy
+in [`policies/`](/policies/README.md).
+
 ### Attribute name pluralization guidelines
 
 - When an attribute represents a single entity, the attribute name SHOULD be
@@ -238,6 +290,27 @@ Examples:
 Metric `http.server.request.duration` uses attributes from the registry such as
 `server.port`, `error.type`.
 
+### Attributes referencing external content
+
+**Status**: [Development][DocumentStatus]
+
+When attribute values contain large, binary, or sensitive data, telemetry
+pipelines or instrumentations may offload them to external storage and replace
+the attribute with a reference.
+
+- Reference attributes SHOULD use the `_ref` suffix appended to the base attribute name (for example, `http.request.body.content_ref`).
+- Reference attributes MUST have a corresponding base attribute (without `_ref`) defined in the registry.
+- The attribute value type MUST be `string` and SHOULD be an [absolute URI](https://datatracker.ietf.org/doc/html/rfc3986#section-4.3)
+  for the offloaded content.
+
+It is RECOMMENDED to define `_ref` attributes in semantic conventions when
+there is known instrumentation or pipeline support for offloading specific attributes.
+
+> [!NOTE]
+> How the referenced content is stored, secured, transferred, or retrieved is out of
+> scope for OpenTelemetry semantic conventions. Telemetry pipelines and consumers
+> should not assume the content is always immediately uploaded or retrievable.
+
 ## Metrics
 
 **Status**: [Development][DocumentStatus]
@@ -246,29 +319,35 @@ Metric `http.server.request.duration` uses attributes from the registry such as
 
 #### Pluralization
 
-Metric namespaces SHOULD NOT be pluralized.
+Pluralization applies only to the last segment of a metric name. Everything before
+it is the namespace and SHOULD NOT be pluralized. For example, in
+`system.disk.operations`, `system.disk` is the namespace and `operations` is
+pluralized.
 
-Metric names SHOULD NOT be pluralized, unless the value being recorded
-represents discrete instances of a
-[countable quantity](https://wikipedia.org/wiki/Count_noun).
-Generally, the name SHOULD be pluralized only if the unit of the metric in
-question is a non-unit (like `{fault}` or `{operation}`).
+The last segment SHOULD only be pluralized when the value represents discrete
+instances of a [countable quantity](https://wikipedia.org/wiki/Count_noun),
+which generally means the unit is an annotation like `{fault}` or
+`{operation}`. UpDownCounters are an exception, see
+[Do not pluralize UpDownCounter names](#do-not-pluralize-updowncounter-names).
 
 Examples:
 
 - `system.filesystem.utilization`, `http.server.request.duration`, and `system.cpu.time`
-  should not be pluralized, even if many data points are recorded.
+  are not counts and stay singular, even if many data points are recorded.
 - `system.paging.faults`, `system.disk.operations`, and `system.network.packets`
-  should be pluralized, even if only a single data point is recorded.
+  are pluralized, even if only a single data point is recorded.
+
+#### Prefer pluralization for Counters
+
+Counters of countable quantities SHOULD prefer pluralization, for example
+`system.disk.operations` instead of `system.disk.operation.count`. They MAY use
+`.count` or another suffix when it reads more clearly.
 
 #### Do not pluralize UpDownCounter names
 
-UpDownCounter names SHOULD NOT be pluralized.
-
-For example if we have a namespace `system.process` which contains all metrics related
-to the processes then to represent the count of the processes we can have a metric named
-`system.process.count` instead of `system.processes`. Similarly, `cicd.pipeline.run.active` is preferred
-over the `cicd.pipeline.active_runs`.
+UpDownCounter names SHOULD NOT be pluralized. Use `.count` or another suffix
+instead, for example `system.process.count` instead of `system.processes`, or
+`cicd.pipeline.run.active` instead of `cicd.pipeline.active_runs`.
 
 #### Do not use `total`
 
@@ -351,6 +430,32 @@ Examples:
 - `kestrel.connection.duration` - here, `kestrel` is the name of the web server,
   so no additional indication is necessary.
 
+## Span types
+
+**Status**: [Development][DocumentStatus]
+
+A span type groups spans that follow the same semantic convention definition.
+
+Span types SHOULD follow the `{area}.[{kind}.]{operation}` pattern:
+
+- `area` identifies the domain, such as `http`, `db`, or `messaging`, or the
+  [system name](#system-specific-span-types) for system-specific operations,
+  such as `azure.servicebus`.
+- `kind` matches the kind in the span definition in lowercase: `client`, `server`,
+  `producer`, or `consumer`. For `INTERNAL` spans, omit this segment and use `{area}.{operation}`.
+- `operation` is the suffix identifying the instrumented operation within the domain.
+
+Examples include `http.client.request`, `db.client.operation`,
+`messaging.producer.send`, and `cicd.pipeline.task` for an internal span representing
+task execution in a CI/CD pipeline.
+
+A span type and the names of metric instruments describing the same operation at
+the same scope and level of detail SHOULD share a prefix, such as
+`http.client.request` and `http.client.request.duration`.
+
+System-specific refinements of a span retain its type. For example, a PostgreSQL
+refinement of `db.client.operation` uses that type rather than defining a new one.
+
 ## System-specific naming
 
 **Status**: [Development][DocumentStatus]
@@ -370,10 +475,11 @@ For example, database conventions include the `db.system.name` attribute.
 
 ### Choosing a system name
 
-When adding new a system to the semantic conventions, follow these principles in descending order of priority:
+When adding a new system to the semantic conventions, follow these principles in descending order of priority:
 
 1. The system name SHOULD adhere to the general attribute naming guidelines outlined in this document,
-   as it will be used as a namespace in [system-specific attribute names](#system-specific-attributes).
+   as it will be used as a namespace in [system-specific attribute names](#system-specific-attributes),
+   [metric instrument names](#system-specific-metrics), and [span types](#system-specific-span-types).
 
 2. The system name SHOULD unambiguously identify this specific product or project.
 
@@ -430,14 +536,34 @@ attribute MUST match system specific metric namespace.
 For example, both the `azure.cosmosdb.client.operation.request_charge` metric and the `db.system.name=azure.cosmosdb`
 attribute use the same system name (`azure.cosmosdb`).
 
+### System-specific span types
+
+When a span describes a system-specific operation, its type SHOULD use the system
+name as `area` in the [span type naming pattern](#span-types):
+`{system_name}.[{kind}.]{operation}`.
+
+For example, `azure.servicebus.client.operation` and
+`azure.eventhubs.client.operation` describe client operations specific to those systems.
+
+For system-specific span types, the value of the
+[`*.system.name`](#system-projectproductprovider-name-attribute) (or similar)
+attribute MUST match the system namespace in the span type.
+For example, `azure.servicebus.client.operation` uses
+`messaging.system.name=azure.servicebus`.
+
+Refinements of a shared span definition retain its type. For example, Service Bus
+producer send spans use `messaging.producer.send` with `messaging.system.name=azure.servicebus`.
+
 ### Known exceptions
 
 - Operational system and process-related attributes and metrics [follow a
   pattern](/docs/system/system-metrics.md#systemmemoryos---os-specific-system-memory-metrics)
   of `system.{os}` and `process.{os}`. <!-- TODO: document why-->
 
-- [RPC](/docs/rpc/README.md) and [messaging](/docs/messaging/README.md) semantic
-  conventions don't follow the system-specific naming guidance yet, and will be
-  updated one-by-one.
+- Some span types and metric names describing the same operation don't share a
+  prefix yet, for example `messaging.producer.send` and
+  `messaging.client.operation.duration`. See
+  [#4291](https://github.com/open-telemetry/semantic-conventions/issues/4291) and
+  [#4292](https://github.com/open-telemetry/semantic-conventions/issues/4292).
 
 [DocumentStatus]: https://opentelemetry.io/docs/specs/otel/document-status/

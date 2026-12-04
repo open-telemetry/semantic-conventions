@@ -26,12 +26,10 @@ body:
         # DO NOT manually edit it.
         # Start semconv area list
         - area:android
-        - area:app
         - area:artifact
         - area:aspnetcore
         - area:aws
         - area:azure
-        - area:browser
         - area:cassandra
         - area:cicd
         - area:client
@@ -45,12 +43,10 @@ body:
         - area:db
         - area:deployment
         - area:destination
-        - area:device
         - area:disk
         - area:dns
         - area:dotnet
         - area:elasticsearch
-        - area:enduser
         - area:error
         - area:exception
         - area:faas
@@ -68,6 +64,7 @@ body:
         - area:jsonrpc
         - area:jvm
         - area:k8s
+        - area:kafka
         - area:log
         - area:mainframe
         - area:messaging
@@ -84,11 +81,12 @@ body:
         - area:pprof
         - area:process
         - area:profile
+        - area:rabbitmq
+        - area:rocketmq
         - area:rpc
         - area:security-rule
         - area:server
         - area:service
-        - area:session
         - area:signalr
         - area:source
         - area:system
@@ -102,7 +100,6 @@ body:
         - area:v8js
         - area:vcs
         - area:webengine
-        - area:zos
         # End semconv area list
   - type: textarea
     attributes:

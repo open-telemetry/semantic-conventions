@@ -15,14 +15,21 @@ aliases: [/docs/specs/semconv/general/how-to-define-semantic-conventions]
     - [Defining attributes](#defining-attributes)
     - [Defining enum attribute members](#defining-enum-attribute-members)
     - [Defining spans](#defining-spans)
+      - [Span type](#span-type)
       - [What operation does this span represent](#what-operation-does-this-span-represent)
       - [Naming pattern](#naming-pattern)
       - [Status](#status)
       - [Kind](#kind)
       - [Attributes](#attributes)
     - [Defining metrics](#defining-metrics)
+      - [What does this metric measure](#what-does-this-metric-measure)
+      - [Instrument](#instrument)
+      - [Unit](#unit)
+      - [Metric name](#metric-name)
+      - [Metric attributes](#metric-attributes)
     - [Defining entities](#defining-entities)
     - [Defining events](#defining-events)
+- [Modifying conventions](#modifying-conventions)
 - [Stabilizing existing conventions](#stabilizing-existing-conventions)
   - [Migration plan](#migration-plan)
 
@@ -119,8 +126,19 @@ When defining a new attribute:
 
 - Define new attributes with `development` stability.
 - Provide realistic examples
-- Avoid defining attributes with potentially unbounded values, such as strings longer than
-  1 KB or arrays with more than 1,000 elements. Such values should be recorded in the log or event body instead. <!-- This may change, check out https://github.com/open-telemetry/semantic-conventions/issues/1651 to monitor the progress -->
+- Attributes should generally have bounded values (for example, strings under 1 KB or small arrays).
+  When captured data is unbounded by nature (such as queries, payloads, or raw records):
+  - Mark the attribute in the registry with:
+
+    ```yaml
+    annotations:
+      value:
+        unbounded_size: true
+    ```
+
+    This annotation renders a warning advising applications to configure SDK attribute limits and instrumentations to enforce safety size limits.
+  - Unbounded attributes MUST NOT be `required` on any signal or attribute group.
+  - Consider defining a corresponding reference attribute (see [attributes referencing external content](/docs/general/naming.md#attributes-referencing-external-content)).
 
 Consider the scope of the attribute and how it may evolve in the future:
 
@@ -166,8 +184,13 @@ all known CPU modes. Metrics like `system.cpu.time` depend on having all modes
 defined. Authors should document all known values upfront, though new values
 may be added later to support new operating systems or CPU architectures.
 
-**Open enums** like `error.type` allow conventions and instrumentations to define
-their own applicable values.
+**Open enums** like `error.type`, `cloud.provider`, and `cloud.platform`
+allow conventions and instrumentations to define their own applicable values
+without adding them to semantic conventions first. Values used by only one
+implementation can be documented with that implementation. When proposing a
+well-known value here, look for another independent implementation that uses
+the same value and link to both in the proposal. This helps reviewers assess
+whether the value is useful beyond one implementation.
 
 **System identifier enums** specify a system, project, provider, product, or protocol.
 For example, `db.system.name` contains database names like `mongodb` or `mysql`.
@@ -229,9 +252,24 @@ When not to define spans:
 > `http.client.request.exception` event are recorded alongside the corresponding
 > HTTP client span.
 
-A span definition should describe the [operation it represents](#what-operation-does-this-span-represent),
+A span definition, identified by its type, should describe the
+[operation it represents](#what-operation-does-this-span-represent),
 the [naming pattern](#naming-pattern), considerations for setting span [status](#status),
 the [span kind](#kind), and the list of applicable [attributes](#attributes).
+
+##### Span type
+
+Choose a span type following the [span type conventions](/docs/general/naming.md#span-types).
+
+Use one type for spans that follow the same definition, even when their names
+differ. Define the span name format following the [naming pattern guidance](#naming-pattern).
+
+Define a new span type for a distinct operation. Use a span refinement when
+specializing an existing operation for a system or library. Refinements inherit
+the span type through their `ref`; their IDs do not define new span types.
+
+See Weaver's [v2 syntax for spans and refinements](https://github.com/open-telemetry/weaver/blob/main/schemas/semconv-syntax.v2.md#spans-definition)
+for YAML authoring details.
 
 ##### What operation does this span represent
 
@@ -304,9 +342,14 @@ Define which additional properties this span needs to be useful:
   domain-specific error code, include that as a separate attribute as well.
   Document which error codes constitute an error.
 
-- Include `server.address` and `server.port` on client spans.
+- Include `server.address` and `server.port` on client spans. They represent the logical server
+  name and port; semantic conventions that refer to these attributes SHOULD specify what they mean
+  in their context.
 
 - Include applicable `network.*` attributes on spans that describe network calls.
+  See [Choosing network address and port attributes](/docs/network/choosing-network-attributes.md)
+  for help picking among `client.*` / `server.*`, `source.*` / `destination.*`, and
+  `network.local.*` / `network.peer.*`.
 
 - Include some form of operation name to describe the action being performed.
 
@@ -331,7 +374,129 @@ Define which additional properties this span needs to be useful:
 
 #### Defining metrics
 
-TBD
+Metrics describe aggregated behavior: how many operations happened, how long they
+took, how much of a resource is used. Define metrics for the questions users need to
+answer on dashboards and alerts without inspecting individual operations.
+
+Good candidates for metrics include:
+
+- The duration of an operation that is also described by a span.
+  For example, `http.client.request.duration` accompanies the HTTP client span.
+- The current amount, limit, or utilization of a resource, such as memory, connections
+  in a pool, or messages in a queue.
+- Counts of discrete occurrences that are relevant in aggregate, such as page faults or
+  dropped packets.
+
+When not to define metrics:
+
+- If the value can be derived from another metric. For example, the number of
+  requests can be derived from the count of a `*.duration` histogram, so a separate
+  request counter is not necessary. A derived metric can still be defined as a
+  convenience, but it should be `opt-in`, like `system.cpu.utilization`, which is
+  derived from `system.cpu.time`.
+- If the metric is only meaningful with high-cardinality attributes, such as
+  a user, request, or object identifier. Consider spans or events instead.
+- If there is an existing metric that measures a very similar thing. Reuse it,
+  possibly with additional attributes.
+
+A metric definition covers [what it measures](#what-does-this-metric-measure), the
+[instrument](#instrument), [unit](#unit), [name](#metric-name),
+[attributes](#metric-attributes), and
+[requirement level](/docs/general/signal-requirement-level.md). Make metrics that are
+expensive, sensitive, or not essential for most applications `opt-in`.
+
+See also the [general metrics guidelines](/docs/general/metrics.md).
+
+##### What does this metric measure
+
+- Describe when and how the value is recorded. For example, state when the duration
+  measurement starts and ends, which event increments a counter, how failed or
+  cancelled operations are counted, or whether the value is reported by the
+  instrumented system or computed by the instrumentation.
+- If the metric accompanies a span, measure the same operation the span represents,
+  so that span and metric data can be correlated.
+- If the metric represents a client call, specify whether it captures the logical call
+  or individual attempts.
+- Define separate metrics for distinct operations or measurements, the same way
+  you'd define separate spans. Don't combine operations that aren't meaningful to
+  aggregate together, or different kinds of measurements, into one metric.
+  Attributes that apply only to some operations can be conditionally required.
+
+##### Instrument
+
+Pick the instrument based on how the value behaves and how it will be aggregated:
+
+- **Histogram** - for distributions of individual measurements, such as operation
+  durations or payload sizes. Consider recommending
+  [`ExplicitBucketBoundaries`](https://opentelemetry.io/docs/specs/otel/metrics/api/#instrument-advisory-parameters)
+  suitable for the expected value range, see
+  [Duration histogram bucket boundaries](/docs/general/metrics.md#duration-histogram-bucket-boundaries).
+- **Counter** - for monotonically increasing values, such as the number of bytes
+  sent or the total CPU time.
+- **UpDownCounter** - for additive values that can increase and decrease, such as the
+  number of active requests, the number of items in a queue, or the memory in use,
+  where summing values across instances is meaningful.
+- **Gauge** - for non-additive values sampled at a point in time, such as a temperature
+  or a utilization ratio, where summing values across instances is not meaningful.
+  Prefer UpDownCounter whenever the value is additive, see
+  [Asynchronous Gauge](https://opentelemetry.io/docs/specs/otel/metrics/api/#asynchronous-gauge).
+
+To represent which state from a closed set something is in, follow the
+[status metrics](status-metrics.md) pattern.
+
+See [Instrument types](/docs/general/metrics.md#instrument-types) and
+[Consistent UpDownCounter timeseries](/docs/general/metrics.md#consistent-updowncounter-timeseries)
+for additional requirements.
+
+##### Unit
+
+Follow the [instrument units](/docs/general/metrics.md#instrument-units) guidance.
+
+##### Metric name
+
+Follow the [naming guidelines](/docs/general/naming.md), in particular the
+[metric naming rules](/docs/general/naming.md#metrics) and the
+[well-known instrument names](/docs/general/naming.md#instrument-naming).
+
+Name the metric after the domain it describes, usually the namespace of its
+domain-specific attributes. For example, `http.server.request.duration` uses `http.*`
+even though it also has `server.port` and `error.type`. Put attributes that apply to a
+single metric under that metric's namespace, see
+[signal-specific attributes](/docs/general/naming.md#signal-specific-attributes).
+
+##### Metric attributes
+
+Each attribute can multiply the number of timeseries a metric produces by up to the
+number of distinct values it can take. Only include attributes that are useful for grouping
+or filtering in aggregate.
+A query that doesn't filter or group by any attribute should still return meaningful
+data. For example, a token usage histogram with an input/output attribute, or a
+metric whose attribute separates usage from limit, should be split into separate
+metrics. Attribute values should partition the total: don't report a total series
+alongside series for its subsets (for example, `state=all` next to `state=used` and
+`state=free`), or summing across the attribute double-counts.
+See the [general metrics guidelines](/docs/general/metrics.md#general-guidelines).
+
+- Attributes should have low cardinality. Record high-cardinality identifiers and
+  unbounded values, such as user, session or request IDs, full URLs, raw paths, or
+  free-form messages, on spans or events instead.
+- Reuse [registry](/docs/registry/attributes/README.md) attributes with the same
+  meaning they have on spans and other signals.
+- Specify a [requirement level](/docs/general/attribute-requirement-level.md) for each
+  attribute. Attributes that may have high cardinality, including attacker-controlled
+  values such as request headers, [must be `opt-in`](/docs/general/attribute-requirement-level.md#requirement-levels).
+  Expensive or sensitive attributes should be `opt-in` too. Explain the risk in the
+  attribute's `note`, as [HTTP metrics](/docs/http/http-metrics.md) do for `server.address`.
+- For metrics that describe operations that can fail, follow
+  [Recording errors on metrics](/docs/general/recording-errors.md#recording-errors-on-metrics).
+
+Relation to span attributes:
+
+When a metric and a span describe the same operation, metric attributes should be a
+subset of span attributes, so users can find spans matching a metric's dimensions.
+Not every span attribute belongs on the metric: leave out ones that are
+high-cardinality, expensive, or sensitive. If a metric attribute describes the
+operation, add it to the span too, unless there's a deliberate reason not to.
 
 #### Defining entities
 
@@ -341,17 +506,30 @@ Follow the [Entity Modeling Guide](resource-and-entities.md).
 
 Follow the [Semantic conventions for events](/docs/general/events.md).
 
+## Modifying conventions
+
+Check the proposed change against the [stability guarantees][stability].
+Reuse existing attributes when their meaning matches, and
+[prototype](#prototyping) non-trivial changes in the relevant instrumentations.
+
+If a change requires users to migrate, include a [migration plan](#migration-plan).
+See [Discuss the change](/CONTRIBUTING.md#discuss-the-change) for the issue and
+pull request workflow. [Check new convention](/CONTRIBUTING.md#3-check-new-convention)
+explains how to use the `deprecated` field and run `make check-policies`.
+
 ## Stabilizing existing conventions
 
 - All conventions MUST be defined in YAML before they can be declared stable
 - Conventions that are not used by instrumentations MUST NOT be declared stable
 
-TODO:
-
-- migration plan
-
 ### Migration plan
 
-TODO
+When changing a convention that instrumentations or consumers already use,
+explain how they can move to the new convention. Name each deprecated
+definition and its replacement and show what changes in the emitted telemetry.
+Describe the migration in the issue and in the
+[changelog entry](/CONTRIBUTING.md#5-changelog) so users can find it when the
+change is released.
 
 [DocumentStatus]: https://opentelemetry.io/docs/specs/otel/document-status/
+[stability]: https://opentelemetry.io/docs/specs/otel/versioning-and-stability/#semantic-conventions-stability

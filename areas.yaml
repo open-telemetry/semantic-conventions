@@ -77,8 +77,11 @@ areas:
     labels:
       - area:browser
     status:
-      - accepting_contributions
-      - active
+      - not_accepting_changes
+    notes: >-
+      Browser conventions have moved to the
+      [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
+      Only deprecated definitions remain here.
 
   - name: "Semantic Conventions: Client Instrumentation"
     owner:
@@ -117,6 +120,9 @@ areas:
     board: "https://github.com/orgs/open-telemetry/projects/20"
     labels:
       - area:messaging
+      - area:kafka
+      - area:rabbitmq
+      - area:rocketmq
     status:
       - inactive
       - needs_staffing
@@ -152,14 +158,15 @@ areas:
 
   - name: "Semantic Conventions: FaaS"
     owner:
-      - name: "specs-semconv-maintainers" # TODO: Missing team user for faas?
-        github: specs-semconv-maintainers
+      - name: "lambda-extension-approvers"
+        github: lambda-extension-approvers
     project: "https://github.com/open-telemetry/community/blob/main/projects/completed-projects/faas.md"
     board: "N/A"
     labels:
       - area:faas
     status:
-      - inactive
+      - accepting_contributions
+      - active
 
   - name: "Semantic Conventions: JVM"
     owner:
@@ -213,8 +220,8 @@ areas:
 
   - name: "Semantic Conventions: Mainframe"
     owner:
-      - name: "sig-mainframe-approvers"
-        github: sig-mainframe-approvers
+      - name: "semconv-mainframe-approvers"
+        github: semconv-mainframe-approvers
     project: "https://github.com/open-telemetry/community/blob/main/projects/mainframe.md"
     board: "N/A"
     labels:
@@ -254,7 +261,7 @@ areas:
     notes: "SIG is driven by members of the .NET runtime team. Contributions are welcomed but must be aligned with the .NET runtime features/roadmap"
 
   - name: "Semantic Conventions: RPC"
-    project: "https://github.com/open-telemetry/community/blob/main/projects/rpc-semconv.md"
+    project: "https://github.com/open-telemetry/community/blob/main/projects/completed-projects/rpc-semconv.md"
     board: "https://github.com/orgs/open-telemetry/projects/161"
     owner:
       - name: "semconv-rpc-approvers"
@@ -263,8 +270,7 @@ areas:
       - area:rpc
       - area:jsonrpc
     status:
-      - accepting_contributions
-      - active
+      - inactive
 
   - name: "Semantic Conventions: Service and Deployment"
     owner:
