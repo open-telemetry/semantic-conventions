@@ -1,0 +1,7 @@
+change_type: enhancement
+component: otel
+note: >
+  Add `metric_instrument_async: true` code-generation annotation to
+  `otel.sdk.processor.{span,log}.queue.size` and `queue.capacity`.
+issues: [3954]
+subtext:
