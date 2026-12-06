@@ -62,9 +62,9 @@ linkTitle: Process
 
 ### Selecting process command attributes
 
-When providing command information, prefer [`process.command_args`](../registry/attributes/process.md). Use [`process.command_line`](../registry/attributes/process.md) only
+When providing command information, prefer [`process.command_args`](../registry/process/README.md). Use [`process.command_line`](../registry/process/README.md) only
 on systems where the native format is a single string. If command arguments cannot be collected due to sanitization or privacy concerns, use
-[`process.command`](../registry/attributes/process.md) with [`process.args_count`](../registry/attributes/process.md) instead.
+[`process.command`](../registry/process/README.md) with [`process.args_count`](../registry/process/README.md) instead.
 
 ## Process runtimes
 

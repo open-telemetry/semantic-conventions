@@ -31,9 +31,9 @@ Network communication is described by several families of attributes: `client.*`
 `source.*` / `destination.*`, and `network.local.*` / `network.peer.*`. Their definitions live in
 the attribute registry:
 
-- [`client.*`](/docs/registry/attributes/client.md) and [`server.*`](/docs/registry/attributes/server.md)
-- [`source.*`](/docs/registry/attributes/source.md) and [`destination.*`](/docs/registry/attributes/destination.md)
-- [`network.*`](/docs/registry/attributes/network.md)
+- [`client.*`](/docs/registry/client/README.md) and [`server.*`](/docs/registry/server/README.md)
+- [`source.*`](/docs/registry/source/README.md) and [`destination.*`](/docs/registry/destination/README.md)
+- [`network.*`](/docs/registry/network/README.md)
 
 For help choosing among these families, see
 [Choosing network address and port attributes](/docs/network/choosing-network-attributes.md).
@@ -113,7 +113,7 @@ These attributes may be used for any operation to store information about a thre
 Often a span is closely tied to a certain unit of code that is logically responsible for handling
 the operation that the span describes (usually the method that starts the span).
 For an HTTP server span, this would be the function that handles the incoming request, for example.
-The [code attributes](https://opentelemetry.io/docs/specs/semconv/registry/attributes/code/) allow to report this unit of code
+The [code attributes](/docs/registry/code/README.md) allow to report this unit of code
 and therefore to provide more context.
 
 [DocumentStatus]: https://opentelemetry.io/docs/specs/otel/document-status/

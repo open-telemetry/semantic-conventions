@@ -6,10 +6,19 @@ cascade:
   path_base_for_github_subdir: tmp/semconv/docs/
   github_project_repo: *repo
 redirects:
-  - { from: 'attributes-registry/*', to: 'registry/attributes/:splat' }
+  - { from: 'attributes-registry/hardware', to: 'registry/hw' }
+  - { from: 'attributes-registry/oracledb', to: 'registry/oracle' }
+  - { from: 'attributes-registry/*', to: 'registry/:splat' }
   - { from: 'database/*', to: 'db/:splat' }
-  - { from: 'general/logs', to: 'registry/attributes/log' }
-  - { from: 'general/logs-general', to: 'registry/attributes/log' }
+  - { from: 'general/logs', to: 'registry/log' }
+  - { from: 'general/logs-general', to: 'registry/log' }
+  # Registry pages moved from `registry/attributes/<page>` and `registry/entities/<namespace>`
+  # to `registry/<namespace>/` and `registry/<namespace>/entities`.
+  - { from: 'registry/attributes', to: 'registry' }
+  - { from: 'registry/attributes/hardware', to: 'registry/hw' }
+  - { from: 'registry/attributes/oracledb', to: 'registry/oracle' }
+  - { from: 'registry/attributes/*', to: 'registry/:splat' }
+  - { from: 'registry/entities/*', to: 'registry/:splat/entities' }
 cSpell:ignore: semconv
 auto_gen: below
 linkTitle: Semantic conventions
@@ -43,7 +52,7 @@ Semantic Conventions are defined for the following areas:
 Semantic Conventions by signals:
 
 * [Events](general/events.md): Semantic Conventions for event data.
-* [Logs](registry/attributes/log.md): Semantic Conventions for logs data.
+* [Logs](registry/log/README.md): Semantic Conventions for logs data.
 * [Metrics](general/metrics.md): Semantic Conventions for metrics.
 * [Profiles](general/profiles.md): Semantic Conventions for profiles.
 * [Resource](resource/README.md): Semantic Conventions for resources.

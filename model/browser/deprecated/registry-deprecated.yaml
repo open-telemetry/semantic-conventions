@@ -48,7 +48,7 @@ groups:
           The list of possible values is defined in the
           [W3C User-Agent Client Hints specification](https://wicg.github.io/ua-client-hints/#sec-ch-ua-platform).
           Note that some (but not all) of these values can overlap with values
-          in the [`os.type` and `os.name` attributes](./os.md).
+          in the [`os.type` and `os.name` attributes](/docs/registry/os/README.md).
           However, for consistency, the values in the `browser.platform` attribute
           should capture the exact value that the user agent provides.
         examples: ['Windows', 'macOS', 'Android']

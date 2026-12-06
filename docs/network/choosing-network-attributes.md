@@ -51,9 +51,9 @@ point, and the directly connected socket.
 
 | Attribute pair | Question answered | Layer | Address form | Typical source |
 | --- | --- | --- | --- | --- |
-| [`client.*`](/docs/registry/attributes/client.md) / [`server.*`](/docs/registry/attributes/server.md) | Who initiated vs. accepted the connection? (protocol roles) | Application (L7) | Logical / de-proxied when available (e.g. `X-Forwarded-For`, `Forwarded`, PROXY protocol) | Protocol or instrumentation library |
-| [`source.*`](/docs/registry/attributes/source.md) / [`destination.*`](/docs/registry/attributes/destination.md) | Who sent vs. received this exchange? (direction) | Flow / packet (L4), or any exchange with no clear client/server role (L7) | As observed at the point of instrumentation | Packet headers or socket addresses |
-| [`network.local.*`](/docs/registry/attributes/network.md) / [`network.peer.*`](/docs/registry/attributes/network.md) | Which end is mine vs. the directly connected peer? (vantage) | Direct connection / socket | Physical socket endpoints | `getsockname` / `getpeername` |
+| [`client.*`](/docs/registry/client/README.md) / [`server.*`](/docs/registry/server/README.md) | Who initiated vs. accepted the connection? (protocol roles) | Application (L7) | Logical / de-proxied when available (e.g. `X-Forwarded-For`, `Forwarded`, PROXY protocol) | Protocol or instrumentation library |
+| [`source.*`](/docs/registry/source/README.md) / [`destination.*`](/docs/registry/destination/README.md) | Who sent vs. received this exchange? (direction) | Flow / packet (L4), or any exchange with no clear client/server role (L7) | As observed at the point of instrumentation | Packet headers or socket addresses |
+| [`network.local.*`](/docs/registry/network/README.md) / [`network.peer.*`](/docs/registry/network/README.md) | Which end is mine vs. the directly connected peer? (vantage) | Direct connection / socket | Physical socket endpoints | `getsockname` / `getpeername` |
 
 ## Decision guide
 
@@ -97,7 +97,7 @@ connection land on?". When instrumenting the server, that flips: `network.peer.a
 directly connected client or proxy, and `client.address` is the logical client. Folding the concrete
 peer into the logical role, in either direction, loses node-level diagnosis under load balancers,
 connection pools, and replicas. See the
-[`network.*` registry](/docs/registry/attributes/network.md) for socket-level details.
+[`network.*` registry](/docs/registry/network/README.md) for socket-level details.
 
 | Instrumentation perspective | Remote endpoint (logical vs. concrete) | Local endpoint (logical vs. concrete) |
 | --- | --- | --- |
@@ -345,10 +345,10 @@ Naming each host that receives a copy is out of scope
 ## Attribute reference
 
 The address and port attribute families are summarized below. Full definitions live in the registry:
-[`client`](/docs/registry/attributes/client.md), [`server`](/docs/registry/attributes/server.md),
-[`source`](/docs/registry/attributes/source.md),
-[`destination`](/docs/registry/attributes/destination.md), and
-[`network`](/docs/registry/attributes/network.md).
+[`client`](/docs/registry/client/README.md), [`server`](/docs/registry/server/README.md),
+[`source`](/docs/registry/source/README.md),
+[`destination`](/docs/registry/destination/README.md), and
+[`network`](/docs/registry/network/README.md).
 
 ### Server
 
