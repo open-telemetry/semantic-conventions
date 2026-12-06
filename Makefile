@@ -191,7 +191,7 @@ table-generation:
 		--mount 'type=bind,source=$(PWD)/docs,target=/home/weaver/target' \
 		$(WEAVER_CONTAINER) registry update-markdown \
 		--registry=/home/weaver/source \
-		--param registry_base_url=/docs/registry/ \
+		--param registry_base_url=/docs/registry \
 		--templates=/home/weaver/templates \
 		--target=markdown \
 		/home/weaver/target
@@ -201,18 +201,44 @@ table-generation:
 attribute-registry-generation: registry-generation
 
 
-# Generate registry markdown (attributes, etc.).
+# Markdown templates for the registry pages, from opentelemetry-weaver-packages.
+WEAVER_PACKAGES_DOCS_TEMPLATES=https://github.com/open-telemetry/opentelemetry-weaver-packages.git@d3d75ce03d8217c0e8fe9373c539d1173018a789[templates/docs]
+
+# Generate registry markdown (attribute and entity pages from weaver-packages,
+# plus cross-namespace index pages from templates/registry/index).
+# The output folder is wiped first so pages of removed namespaces don't linger.
 .PHONY: registry-generation
 registry-generation:
+	find docs/registry -mindepth 1 -delete
+	$(DOCKER_RUN) --rm \
+		$(DOCKER_USER_IS_HOST_USER_ARG) \
+		--env USER=weaver \
+		--env HOME=/home/weaver \
+		-v $(shell mktemp -d):/home/weaver/.weaver \
+		--mount 'type=bind,source=$(PWD)/model,target=/home/weaver/source,readonly' \
+		--mount 'type=bind,source=$(PWD)/.weaver.toml,target=/home/weaver/.weaver.toml,readonly' \
+		--mount 'type=bind,source=$(PWD)/templates/registry/registry-params.yaml,target=/home/weaver/registry-params.yaml,readonly' \
+		--mount 'type=bind,source=$(PWD)/docs,target=/home/weaver/target' \
+		$(WEAVER_CONTAINER) registry generate \
+		  --v2 \
+		  --registry=/home/weaver/source \
+		  --templates="$(WEAVER_PACKAGES_DOCS_TEMPLATES)" \
+		  --params=/home/weaver/registry-params.yaml \
+		  markdown \
+		  /home/weaver/target/registry/
 	$(DOCKER_RUN) --rm \
 		$(DOCKER_USER_IS_HOST_USER_ARG) \
 		--mount 'type=bind,source=$(PWD)/templates,target=/home/weaver/templates,readonly' \
 		--mount 'type=bind,source=$(PWD)/model,target=/home/weaver/source,readonly' \
+		--mount 'type=bind,source=$(PWD)/.weaver.toml,target=/home/weaver/.weaver.toml,readonly' \
+		--mount 'type=bind,source=$(PWD)/templates/registry/registry-params.yaml,target=/home/weaver/registry-params.yaml,readonly' \
 		--mount 'type=bind,source=$(PWD)/docs,target=/home/weaver/target' \
 		$(WEAVER_CONTAINER) registry generate \
+		  --v2 \
 		  --registry=/home/weaver/source \
 		  --templates=/home/weaver/templates \
-		  markdown \
+		  --params=/home/weaver/registry-params.yaml \
+		  index \
 		  /home/weaver/target/registry/
 
 # Check if current markdown tables differ from the ones that would be generated from YAML definitions (weaver).
@@ -226,7 +252,7 @@ table-check:
 		--mount 'type=bind,source=$(PWD)/docs,target=/home/weaver/target,readonly' \
 		$(WEAVER_CONTAINER) registry update-markdown \
 		--registry=/home/weaver/source \
-		--param registry_base_url=/docs/registry/ \
+		--param registry_base_url=/docs/registry \
 		--templates=/home/weaver/templates \
 		--target=markdown \
 		--dry-run=true \

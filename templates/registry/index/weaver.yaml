@@ -1,0 +1,24 @@
+# Cross-namespace index pages for the registry, generated next to the
+# opentelemetry-weaver-packages pages (see `make registry-generation`).
+params:
+  exclude_root_namespace: []
+
+templates:
+  - template: README.md.j2
+    filter: |-
+      {v2: true, exclude_deprecated: false, exclude_root_namespace: $exclude_root_namespace, ignore_code_generation_annotations: true} as $opts
+      | ([
+          (semconv_grouped_attributes($opts) | map(.root_namespace)),
+          (semconv_signal("entity"; $opts) | map(.root_namespace))
+        ] | add | unique)
+      | map({root_namespace: .})
+    application_mode: single
+    file_name: README.md
+
+  - template: entities.md.j2
+    filter: |-
+      semconv_signal("entity"; {v2: true, exclude_deprecated: false, exclude_root_namespace: $exclude_root_namespace, ignore_code_generation_annotations: true})
+      | group_by(.root_namespace)
+      | map({root_namespace: .[0].root_namespace, entities: (. | sort_by(.type))})
+    application_mode: single
+    file_name: entities.md

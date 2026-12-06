@@ -78,3 +78,62 @@ exclude = ["unbounded_attribute_metric"]
 signal_type = "metric"
 signal_names = ["db.client.operation.duration", "db.client.response.returned_rows"]
 context = { attribute_key = "db.query.text" }
+
+# Namespace titles for registry pages generated with opentelemetry-weaver-packages templates.
+[template]
+acronyms = [
+    "AI",
+    "AWS",
+    "CICD",
+    "CloudEvents",
+    "CloudFoundry",
+    "CLR",
+    "CPython",
+    "CPU",
+    "CSI",
+    "DB",
+    "DNS",
+    "DynamoDB",
+    "ECS",
+    "EKS",
+    "GCE",
+    "GCP",
+    "GraphQL",
+    "HTTP",
+    "iOS",
+    "JVM",
+    "MCP",
+    "NFS",
+    "NodeJS",
+    "OCI",
+    "OpenAI",
+    "OpenTracing",
+    "OracleDB",
+    "OS",
+    "OTel",
+    "ONC",
+    "RabbitMQ",
+    "RocketMQ",
+    "RPC",
+    "S3",
+    "SignalR",
+    "TLS",
+    "URL",
+    "VCS",
+    "zOS",
+    "JSONRPC",
+]
+
+[template.text_maps.namespace_mapping]
+cicd = "CI/CD"
+hw = "Hardware"
+aspnetcore = "ASP.NET Core"
+dotnet = ".NET"
+enduser = "End User"
+faas = "FaaS"
+jsonrpc = "JSON-RPC"
+openshift = "OpenShift"
+pprof = "pprof"
+v8js = "V8 JS"
+webengine = "Web Engine"
+zos = "z/OS"
