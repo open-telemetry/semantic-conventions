@@ -70,30 +70,30 @@ injected into the message(s) as the creation context. See
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`messaging.operation.name`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The system-specific name of the messaging operation. | `send`; `publish` |
-| [`messaging.system.name`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The messaging system as identified by the client instrumentation. [1] | `rocketmq` |
-| [`rocketmq.namespace`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | Namespace of RocketMQ resources, resources in different namespaces are individual. | `myNamespace` |
-| [`error.type`](/docs/registry/attributes/error.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` If and only if the messaging operation has failed. | string | Describes a class of error the operation ended with. [2] | `TOPIC_NOT_EXIST`; `SERVICE_NOT_AVAILABLE`; `SYSTEM_BUSY` |
-| [`messaging.batch.message_count`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [3] | int | The number of messages sent, received, or processed in the scope of the batching operation. [4] | `0`; `1`; `2` |
-| [`messaging.destination.name`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [5] | string | The message destination name [6] | `MyTopic` |
-| [`messaging.destination.template`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [7] | string | Low cardinality representation of the messaging destination name [8] | `/customers/{customerId}` |
-| [`messaging.operation.type`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` If applicable. | string | A string identifying the type of the messaging operation. [9] | `send` |
-| [`rocketmq.message.delay_time_level`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [10] | int | The delay time level for delay message, which determines the message delay time. | `3` |
-| [`rocketmq.message.delivery_timestamp`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [11] | int | The timestamp in milliseconds that the delay message is expected to be delivered to consumer. | `1665987217045` |
-| [`rocketmq.message.group`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` If the message type is FIFO. | string | It is essential for FIFO message. Messages that belong to the same message group are always processed one by one within the same consumer group. | `myMessageGroup` |
-| [`messaging.client.id`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | A unique identifier for the client that consumes or produces a message. | `client-5`; `myhost@8742@s8083jm` |
-| [`messaging.destination.partition.id`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` When applicable. | string | The identifier of the partition messages are sent to or received from, unique within the `messaging.destination.name`. | `1` |
-| [`messaging.message.conversation_id`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The conversation ID identifying the conversation to which the message belongs, represented as a string. Sometimes called "Correlation ID". | `MyConversationId` |
-| [`messaging.message.id`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` If span describes operation on a single message. | string | A value used by the messaging system as an identifier for the message, represented as a string. | `452a7c7c7c7048c2f887f61572b18fc2` |
-| [`network.peer.address`](/docs/registry/attributes/network.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` If applicable for this messaging system. | string | Peer address of the messaging intermediary node where the operation was performed. [12] | `10.1.2.80`; `/tmp/my.sock` |
-| [`network.peer.port`](/docs/registry/attributes/network.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` if and only if `network.peer.address` is set. | int | Peer port of the messaging intermediary node where the operation was performed. | `65123` |
-| [`rocketmq.message.keys`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string[] | Key(s) of message, another way to mark message besides message ID. | `["keyA", "keyB"]` |
-| [`rocketmq.message.tag`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The secondary classifier of message besides topic. | `tagA` |
-| [`rocketmq.message.type`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Type of message. | `normal`; `fifo`; `delay` [(see more)](#rocketmq-message-type-values) |
-| [`server.address`](/docs/registry/attributes/server.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Server domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name. [13] | `example.com`; `10.1.2.80`; `/tmp/my.sock` |
-| [`server.port`](/docs/registry/attributes/server.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Server port number. [14] | `80`; `8080`; `443` |
-| [`messaging.message.body.size`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body in bytes. Only applicable for spans describing single message operations. [15] | `1439` |
-| [`messaging.message.envelope.size`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body and metadata in bytes. [16] | `2738` |
+| [`messaging.operation.name`](/docs/registry/messaging/README.md#messaging.operation.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The system-specific name of the messaging operation. | `send`; `publish` |
+| [`messaging.system.name`](/docs/registry/messaging/README.md#messaging.system.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The messaging system as identified by the client instrumentation. [1] | `rocketmq` |
+| [`rocketmq.namespace`](/docs/registry/rocketmq/README.md#rocketmq.namespace) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | Namespace of RocketMQ resources, resources in different namespaces are individual. | `myNamespace` |
+| [`error.type`](/docs/registry/error/README.md#error.type) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` If and only if the messaging operation has failed. | string | Describes a class of error the operation ended with. [2] | `TOPIC_NOT_EXIST`; `SERVICE_NOT_AVAILABLE`; `SYSTEM_BUSY` |
+| [`messaging.batch.message_count`](/docs/registry/messaging/README.md#messaging.batch.message_count) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [3] | int | The number of messages sent, received, or processed in the scope of the batching operation. [4] | `0`; `1`; `2` |
+| [`messaging.destination.name`](/docs/registry/messaging/README.md#messaging.destination.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [5] | string | The message destination name [6] | `MyTopic` |
+| [`messaging.destination.template`](/docs/registry/messaging/README.md#messaging.destination.template) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [7] | string | Low cardinality representation of the messaging destination name [8] | `/customers/{customerId}` |
+| [`messaging.operation.type`](/docs/registry/messaging/README.md#messaging.operation.type) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` If applicable. | string | A string identifying the type of the messaging operation. [9] | `send` |
+| [`rocketmq.message.delay_time_level`](/docs/registry/rocketmq/README.md#rocketmq.message.delay_time_level) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [10] | int | The delay time level for delay message, which determines the message delay time. | `3` |
+| [`rocketmq.message.delivery_timestamp`](/docs/registry/rocketmq/README.md#rocketmq.message.delivery_timestamp) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [11] | int | The timestamp in milliseconds that the delay message is expected to be delivered to consumer. | `1665987217045` |
+| [`rocketmq.message.group`](/docs/registry/rocketmq/README.md#rocketmq.message.group) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` If the message type is FIFO. | string | It is essential for FIFO message. Messages that belong to the same message group are always processed one by one within the same consumer group. | `myMessageGroup` |
+| [`messaging.client.id`](/docs/registry/messaging/README.md#messaging.client.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | A unique identifier for the client that consumes or produces a message. | `client-5`; `myhost@8742@s8083jm` |
+| [`messaging.destination.partition.id`](/docs/registry/messaging/README.md#messaging.destination.partition.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` When applicable. | string | The identifier of the partition messages are sent to or received from, unique within the `messaging.destination.name`. | `1` |
+| [`messaging.message.conversation_id`](/docs/registry/messaging/README.md#messaging.message.conversation_id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The conversation ID identifying the conversation to which the message belongs, represented as a string. Sometimes called "Correlation ID". | `MyConversationId` |
+| [`messaging.message.id`](/docs/registry/messaging/README.md#messaging.message.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` If span describes operation on a single message. | string | A value used by the messaging system as an identifier for the message, represented as a string. | `452a7c7c7c7048c2f887f61572b18fc2` |
+| [`network.peer.address`](/docs/registry/network/README.md#network.peer.address) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` If applicable for this messaging system. | string | Peer address of the messaging intermediary node where the operation was performed. [12] | `10.1.2.80`; `/tmp/my.sock` |
+| [`network.peer.port`](/docs/registry/network/README.md#network.peer.port) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` if and only if `network.peer.address` is set. | int | Peer port of the messaging intermediary node where the operation was performed. | `65123` |
+| [`rocketmq.message.keys`](/docs/registry/rocketmq/README.md#rocketmq.message.keys) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string[] | Key(s) of message, another way to mark message besides message ID. | `["keyA", "keyB"]` |
+| [`rocketmq.message.tag`](/docs/registry/rocketmq/README.md#rocketmq.message.tag) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The secondary classifier of message besides topic. | `tagA` |
+| [`rocketmq.message.type`](/docs/registry/rocketmq/README.md#rocketmq.message.type) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Type of message. | `normal`; `fifo`; `delay` [(see more)](#rocketmq-message-type-values) |
+| [`server.address`](/docs/registry/server/README.md#server.address) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Server domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name. [13] | `example.com`; `10.1.2.80`; `/tmp/my.sock` |
+| [`server.port`](/docs/registry/server/README.md#server.port) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Server port number. [14] | `80`; `8080`; `443` |
+| [`messaging.message.body.size`](/docs/registry/messaging/README.md#messaging.message.body.size) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body in bytes. Only applicable for spans describing single message operations. [15] | `1439` |
+| [`messaging.message.envelope.size`](/docs/registry/messaging/README.md#messaging.message.envelope.size) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body and metadata in bytes. [16] | `2738` |
 
 **[1] `messaging.system.name`:** MUST be set to `"rocketmq"`.
 
@@ -159,14 +159,14 @@ size should be used.
 The following attributes can be important for making sampling decisions
 and SHOULD be provided **at span creation time** (if provided at all):
 
-* [`messaging.destination.name`](/docs/registry/attributes/messaging.md)
-* [`messaging.destination.partition.id`](/docs/registry/attributes/messaging.md)
-* [`messaging.destination.template`](/docs/registry/attributes/messaging.md)
-* [`messaging.operation.name`](/docs/registry/attributes/messaging.md)
-* [`messaging.operation.type`](/docs/registry/attributes/messaging.md)
-* [`messaging.system.name`](/docs/registry/attributes/messaging.md)
-* [`server.address`](/docs/registry/attributes/server.md)
-* [`server.port`](/docs/registry/attributes/server.md)
+* [`messaging.destination.name`](/docs/registry/messaging/README.md#messaging.destination.name)
+* [`messaging.destination.partition.id`](/docs/registry/messaging/README.md#messaging.destination.partition.id)
+* [`messaging.destination.template`](/docs/registry/messaging/README.md#messaging.destination.template)
+* [`messaging.operation.name`](/docs/registry/messaging/README.md#messaging.operation.name)
+* [`messaging.operation.type`](/docs/registry/messaging/README.md#messaging.operation.type)
+* [`messaging.system.name`](/docs/registry/messaging/README.md#messaging.system.name)
+* [`server.address`](/docs/registry/server/README.md#server.address)
+* [`server.port`](/docs/registry/server/README.md#server.port)
 
 ---
 
@@ -208,30 +208,30 @@ call methods of messaging SDKs to receive messages. See
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`messaging.consumer.group.name`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | RocketMQ [consumer group name](https://rocketmq.apache.org/docs/domainModel/08consumergroup/). | `my-group`; `indexer` |
-| [`messaging.operation.name`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The system-specific name of the messaging operation. | `receive`; `poll` |
-| [`messaging.system.name`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The messaging system as identified by the client instrumentation. [1] | `rocketmq` |
-| [`rocketmq.namespace`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | Namespace of RocketMQ resources, resources in different namespaces are individual. | `myNamespace` |
-| [`error.type`](/docs/registry/attributes/error.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` If and only if the messaging operation has failed. | string | Describes a class of error the operation ended with. [2] | `TOPIC_NOT_EXIST`; `SERVICE_NOT_AVAILABLE`; `SYSTEM_BUSY` |
-| [`messaging.batch.message_count`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [3] | int | The number of messages sent, received, or processed in the scope of the batching operation. [4] | `0`; `1`; `2` |
-| [`messaging.destination.name`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [5] | string | The message destination name [6] | `MyTopic` |
-| [`messaging.destination.template`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [7] | string | Low cardinality representation of the messaging destination name [8] | `/customers/{customerId}` |
-| [`messaging.operation.type`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` If applicable. | string | A string identifying the type of the messaging operation. [9] | `receive` |
-| [`rocketmq.message.group`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` If the message type is FIFO. | string | It is essential for FIFO message. Messages that belong to the same message group are always processed one by one within the same consumer group. | `myMessageGroup` |
-| [`messaging.client.id`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | A unique identifier for the client that consumes or produces a message. | `client-5`; `myhost@8742@s8083jm` |
-| [`messaging.destination.partition.id`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` When applicable. | string | The identifier of the partition messages are sent to or received from, unique within the `messaging.destination.name`. | `1` |
-| [`messaging.message.conversation_id`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The conversation ID identifying the conversation to which the message belongs, represented as a string. Sometimes called "Correlation ID". | `MyConversationId` |
-| [`messaging.message.id`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` If span describes operation on a single message. | string | A value used by the messaging system as an identifier for the message, represented as a string. | `452a7c7c7c7048c2f887f61572b18fc2` |
-| [`network.peer.address`](/docs/registry/attributes/network.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` If applicable for this messaging system. | string | Peer address of the messaging intermediary node where the operation was performed. [10] | `10.1.2.80`; `/tmp/my.sock` |
-| [`network.peer.port`](/docs/registry/attributes/network.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` if and only if `network.peer.address` is set. | int | Peer port of the messaging intermediary node where the operation was performed. | `65123` |
-| [`rocketmq.consumption_model`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Model of message consumption. This only applies to consumer spans. | `clustering`; `broadcasting` [(see more)](#rocketmq-consumption-model-values) |
-| [`rocketmq.message.keys`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string[] | Key(s) of message, another way to mark message besides message ID. | `["keyA", "keyB"]` |
-| [`rocketmq.message.tag`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The secondary classifier of message besides topic. | `tagA` |
-| [`rocketmq.message.type`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Type of message. | `normal`; `fifo`; `delay` [(see more)](#rocketmq-message-type-values) |
-| [`server.address`](/docs/registry/attributes/server.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Server domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name. [11] | `example.com`; `10.1.2.80`; `/tmp/my.sock` |
-| [`server.port`](/docs/registry/attributes/server.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Server port number. [12] | `80`; `8080`; `443` |
-| [`messaging.message.body.size`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body in bytes. Only applicable for spans describing single message operations. [13] | `1439` |
-| [`messaging.message.envelope.size`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body and metadata in bytes. [14] | `2738` |
+| [`messaging.consumer.group.name`](/docs/registry/messaging/README.md#messaging.consumer.group.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | RocketMQ [consumer group name](https://rocketmq.apache.org/docs/domainModel/08consumergroup/). | `my-group`; `indexer` |
+| [`messaging.operation.name`](/docs/registry/messaging/README.md#messaging.operation.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The system-specific name of the messaging operation. | `receive`; `poll` |
+| [`messaging.system.name`](/docs/registry/messaging/README.md#messaging.system.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The messaging system as identified by the client instrumentation. [1] | `rocketmq` |
+| [`rocketmq.namespace`](/docs/registry/rocketmq/README.md#rocketmq.namespace) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | Namespace of RocketMQ resources, resources in different namespaces are individual. | `myNamespace` |
+| [`error.type`](/docs/registry/error/README.md#error.type) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` If and only if the messaging operation has failed. | string | Describes a class of error the operation ended with. [2] | `TOPIC_NOT_EXIST`; `SERVICE_NOT_AVAILABLE`; `SYSTEM_BUSY` |
+| [`messaging.batch.message_count`](/docs/registry/messaging/README.md#messaging.batch.message_count) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [3] | int | The number of messages sent, received, or processed in the scope of the batching operation. [4] | `0`; `1`; `2` |
+| [`messaging.destination.name`](/docs/registry/messaging/README.md#messaging.destination.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [5] | string | The message destination name [6] | `MyTopic` |
+| [`messaging.destination.template`](/docs/registry/messaging/README.md#messaging.destination.template) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [7] | string | Low cardinality representation of the messaging destination name [8] | `/customers/{customerId}` |
+| [`messaging.operation.type`](/docs/registry/messaging/README.md#messaging.operation.type) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` If applicable. | string | A string identifying the type of the messaging operation. [9] | `receive` |
+| [`rocketmq.message.group`](/docs/registry/rocketmq/README.md#rocketmq.message.group) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` If the message type is FIFO. | string | It is essential for FIFO message. Messages that belong to the same message group are always processed one by one within the same consumer group. | `myMessageGroup` |
+| [`messaging.client.id`](/docs/registry/messaging/README.md#messaging.client.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | A unique identifier for the client that consumes or produces a message. | `client-5`; `myhost@8742@s8083jm` |
+| [`messaging.destination.partition.id`](/docs/registry/messaging/README.md#messaging.destination.partition.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` When applicable. | string | The identifier of the partition messages are sent to or received from, unique within the `messaging.destination.name`. | `1` |
+| [`messaging.message.conversation_id`](/docs/registry/messaging/README.md#messaging.message.conversation_id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The conversation ID identifying the conversation to which the message belongs, represented as a string. Sometimes called "Correlation ID". | `MyConversationId` |
+| [`messaging.message.id`](/docs/registry/messaging/README.md#messaging.message.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` If span describes operation on a single message. | string | A value used by the messaging system as an identifier for the message, represented as a string. | `452a7c7c7c7048c2f887f61572b18fc2` |
+| [`network.peer.address`](/docs/registry/network/README.md#network.peer.address) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` If applicable for this messaging system. | string | Peer address of the messaging intermediary node where the operation was performed. [10] | `10.1.2.80`; `/tmp/my.sock` |
+| [`network.peer.port`](/docs/registry/network/README.md#network.peer.port) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` if and only if `network.peer.address` is set. | int | Peer port of the messaging intermediary node where the operation was performed. | `65123` |
+| [`rocketmq.consumption_model`](/docs/registry/rocketmq/README.md#rocketmq.consumption_model) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Model of message consumption. This only applies to consumer spans. | `clustering`; `broadcasting` [(see more)](#rocketmq-consumption-model-values) |
+| [`rocketmq.message.keys`](/docs/registry/rocketmq/README.md#rocketmq.message.keys) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string[] | Key(s) of message, another way to mark message besides message ID. | `["keyA", "keyB"]` |
+| [`rocketmq.message.tag`](/docs/registry/rocketmq/README.md#rocketmq.message.tag) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The secondary classifier of message besides topic. | `tagA` |
+| [`rocketmq.message.type`](/docs/registry/rocketmq/README.md#rocketmq.message.type) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Type of message. | `normal`; `fifo`; `delay` [(see more)](#rocketmq-message-type-values) |
+| [`server.address`](/docs/registry/server/README.md#server.address) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Server domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name. [11] | `example.com`; `10.1.2.80`; `/tmp/my.sock` |
+| [`server.port`](/docs/registry/server/README.md#server.port) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Server port number. [12] | `80`; `8080`; `443` |
+| [`messaging.message.body.size`](/docs/registry/messaging/README.md#messaging.message.body.size) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body in bytes. Only applicable for spans describing single message operations. [13] | `1439` |
+| [`messaging.message.envelope.size`](/docs/registry/messaging/README.md#messaging.message.envelope.size) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body and metadata in bytes. [14] | `2738` |
 
 **[1] `messaging.system.name`:** MUST be set to `"rocketmq"`.
 
@@ -293,15 +293,15 @@ size should be used.
 The following attributes can be important for making sampling decisions
 and SHOULD be provided **at span creation time** (if provided at all):
 
-* [`messaging.consumer.group.name`](/docs/registry/attributes/messaging.md)
-* [`messaging.destination.name`](/docs/registry/attributes/messaging.md)
-* [`messaging.destination.partition.id`](/docs/registry/attributes/messaging.md)
-* [`messaging.destination.template`](/docs/registry/attributes/messaging.md)
-* [`messaging.operation.name`](/docs/registry/attributes/messaging.md)
-* [`messaging.operation.type`](/docs/registry/attributes/messaging.md)
-* [`messaging.system.name`](/docs/registry/attributes/messaging.md)
-* [`server.address`](/docs/registry/attributes/server.md)
-* [`server.port`](/docs/registry/attributes/server.md)
+* [`messaging.consumer.group.name`](/docs/registry/messaging/README.md#messaging.consumer.group.name)
+* [`messaging.destination.name`](/docs/registry/messaging/README.md#messaging.destination.name)
+* [`messaging.destination.partition.id`](/docs/registry/messaging/README.md#messaging.destination.partition.id)
+* [`messaging.destination.template`](/docs/registry/messaging/README.md#messaging.destination.template)
+* [`messaging.operation.name`](/docs/registry/messaging/README.md#messaging.operation.name)
+* [`messaging.operation.type`](/docs/registry/messaging/README.md#messaging.operation.type)
+* [`messaging.system.name`](/docs/registry/messaging/README.md#messaging.system.name)
+* [`server.address`](/docs/registry/server/README.md#server.address)
+* [`server.port`](/docs/registry/server/README.md#server.port)
 
 ---
 
@@ -358,28 +358,28 @@ message creation context is used as the parent, see
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`messaging.consumer.group.name`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | RocketMQ [consumer group name](https://rocketmq.apache.org/docs/domainModel/08consumergroup/). | `my-group`; `indexer` |
-| [`messaging.operation.name`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The system-specific name of the messaging operation. | `process`; `consume` |
-| [`messaging.system.name`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The messaging system as identified by the client instrumentation. [1] | `rocketmq` |
-| [`rocketmq.namespace`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | Namespace of RocketMQ resources, resources in different namespaces are individual. | `myNamespace` |
-| [`error.type`](/docs/registry/attributes/error.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` If and only if the messaging operation has failed. | string | Describes a class of error the operation ended with. [2] | `TOPIC_NOT_EXIST`; `SERVICE_NOT_AVAILABLE`; `SYSTEM_BUSY` |
-| [`messaging.batch.message_count`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [3] | int | The number of messages sent, received, or processed in the scope of the batching operation. [4] | `0`; `1`; `2` |
-| [`messaging.destination.name`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [5] | string | The message destination name [6] | `MyTopic` |
-| [`messaging.destination.template`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [7] | string | Low cardinality representation of the messaging destination name [8] | `/customers/{customerId}` |
-| [`messaging.operation.type`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` If applicable. | string | A string identifying the type of the messaging operation. [9] | `process` |
-| [`rocketmq.message.group`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` If the message type is FIFO. | string | It is essential for FIFO message. Messages that belong to the same message group are always processed one by one within the same consumer group. | `myMessageGroup` |
-| [`messaging.client.id`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | A unique identifier for the client that consumes or produces a message. | `client-5`; `myhost@8742@s8083jm` |
-| [`messaging.destination.partition.id`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` When applicable. | string | The identifier of the partition messages are sent to or received from, unique within the `messaging.destination.name`. | `1` |
-| [`messaging.message.conversation_id`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The conversation ID identifying the conversation to which the message belongs, represented as a string. Sometimes called "Correlation ID". | `MyConversationId` |
-| [`messaging.message.id`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` If span describes operation on a single message. | string | A value used by the messaging system as an identifier for the message, represented as a string. | `452a7c7c7c7048c2f887f61572b18fc2` |
-| [`rocketmq.consumption_model`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Model of message consumption. This only applies to consumer spans. | `clustering`; `broadcasting` [(see more)](#rocketmq-consumption-model-values) |
-| [`rocketmq.message.keys`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string[] | Key(s) of message, another way to mark message besides message ID. | `["keyA", "keyB"]` |
-| [`rocketmq.message.tag`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The secondary classifier of message besides topic. | `tagA` |
-| [`rocketmq.message.type`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Type of message. | `normal`; `fifo`; `delay` [(see more)](#rocketmq-message-type-values) |
-| [`server.address`](/docs/registry/attributes/server.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Server domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name. [10] | `example.com`; `10.1.2.80`; `/tmp/my.sock` |
-| [`server.port`](/docs/registry/attributes/server.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Server port number. [11] | `80`; `8080`; `443` |
-| [`messaging.message.body.size`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body in bytes. Only applicable for spans describing single message operations. [12] | `1439` |
-| [`messaging.message.envelope.size`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body and metadata in bytes. [13] | `2738` |
+| [`messaging.consumer.group.name`](/docs/registry/messaging/README.md#messaging.consumer.group.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | RocketMQ [consumer group name](https://rocketmq.apache.org/docs/domainModel/08consumergroup/). | `my-group`; `indexer` |
+| [`messaging.operation.name`](/docs/registry/messaging/README.md#messaging.operation.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The system-specific name of the messaging operation. | `process`; `consume` |
+| [`messaging.system.name`](/docs/registry/messaging/README.md#messaging.system.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The messaging system as identified by the client instrumentation. [1] | `rocketmq` |
+| [`rocketmq.namespace`](/docs/registry/rocketmq/README.md#rocketmq.namespace) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | Namespace of RocketMQ resources, resources in different namespaces are individual. | `myNamespace` |
+| [`error.type`](/docs/registry/error/README.md#error.type) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` If and only if the messaging operation has failed. | string | Describes a class of error the operation ended with. [2] | `TOPIC_NOT_EXIST`; `SERVICE_NOT_AVAILABLE`; `SYSTEM_BUSY` |
+| [`messaging.batch.message_count`](/docs/registry/messaging/README.md#messaging.batch.message_count) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [3] | int | The number of messages sent, received, or processed in the scope of the batching operation. [4] | `0`; `1`; `2` |
+| [`messaging.destination.name`](/docs/registry/messaging/README.md#messaging.destination.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [5] | string | The message destination name [6] | `MyTopic` |
+| [`messaging.destination.template`](/docs/registry/messaging/README.md#messaging.destination.template) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [7] | string | Low cardinality representation of the messaging destination name [8] | `/customers/{customerId}` |
+| [`messaging.operation.type`](/docs/registry/messaging/README.md#messaging.operation.type) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` If applicable. | string | A string identifying the type of the messaging operation. [9] | `process` |
+| [`rocketmq.message.group`](/docs/registry/rocketmq/README.md#rocketmq.message.group) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` If the message type is FIFO. | string | It is essential for FIFO message. Messages that belong to the same message group are always processed one by one within the same consumer group. | `myMessageGroup` |
+| [`messaging.client.id`](/docs/registry/messaging/README.md#messaging.client.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | A unique identifier for the client that consumes or produces a message. | `client-5`; `myhost@8742@s8083jm` |
+| [`messaging.destination.partition.id`](/docs/registry/messaging/README.md#messaging.destination.partition.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` When applicable. | string | The identifier of the partition messages are sent to or received from, unique within the `messaging.destination.name`. | `1` |
+| [`messaging.message.conversation_id`](/docs/registry/messaging/README.md#messaging.message.conversation_id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The conversation ID identifying the conversation to which the message belongs, represented as a string. Sometimes called "Correlation ID". | `MyConversationId` |
+| [`messaging.message.id`](/docs/registry/messaging/README.md#messaging.message.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` If span describes operation on a single message. | string | A value used by the messaging system as an identifier for the message, represented as a string. | `452a7c7c7c7048c2f887f61572b18fc2` |
+| [`rocketmq.consumption_model`](/docs/registry/rocketmq/README.md#rocketmq.consumption_model) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Model of message consumption. This only applies to consumer spans. | `clustering`; `broadcasting` [(see more)](#rocketmq-consumption-model-values) |
+| [`rocketmq.message.keys`](/docs/registry/rocketmq/README.md#rocketmq.message.keys) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string[] | Key(s) of message, another way to mark message besides message ID. | `["keyA", "keyB"]` |
+| [`rocketmq.message.tag`](/docs/registry/rocketmq/README.md#rocketmq.message.tag) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The secondary classifier of message besides topic. | `tagA` |
+| [`rocketmq.message.type`](/docs/registry/rocketmq/README.md#rocketmq.message.type) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Type of message. | `normal`; `fifo`; `delay` [(see more)](#rocketmq-message-type-values) |
+| [`server.address`](/docs/registry/server/README.md#server.address) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Server domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name. [10] | `example.com`; `10.1.2.80`; `/tmp/my.sock` |
+| [`server.port`](/docs/registry/server/README.md#server.port) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Server port number. [11] | `80`; `8080`; `443` |
+| [`messaging.message.body.size`](/docs/registry/messaging/README.md#messaging.message.body.size) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body in bytes. Only applicable for spans describing single message operations. [12] | `1439` |
+| [`messaging.message.envelope.size`](/docs/registry/messaging/README.md#messaging.message.envelope.size) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body and metadata in bytes. [13] | `2738` |
 
 **[1] `messaging.system.name`:** MUST be set to `"rocketmq"`.
 
@@ -437,15 +437,15 @@ size should be used.
 The following attributes can be important for making sampling decisions
 and SHOULD be provided **at span creation time** (if provided at all):
 
-* [`messaging.consumer.group.name`](/docs/registry/attributes/messaging.md)
-* [`messaging.destination.name`](/docs/registry/attributes/messaging.md)
-* [`messaging.destination.partition.id`](/docs/registry/attributes/messaging.md)
-* [`messaging.destination.template`](/docs/registry/attributes/messaging.md)
-* [`messaging.operation.name`](/docs/registry/attributes/messaging.md)
-* [`messaging.operation.type`](/docs/registry/attributes/messaging.md)
-* [`messaging.system.name`](/docs/registry/attributes/messaging.md)
-* [`server.address`](/docs/registry/attributes/server.md)
-* [`server.port`](/docs/registry/attributes/server.md)
+* [`messaging.consumer.group.name`](/docs/registry/messaging/README.md#messaging.consumer.group.name)
+* [`messaging.destination.name`](/docs/registry/messaging/README.md#messaging.destination.name)
+* [`messaging.destination.partition.id`](/docs/registry/messaging/README.md#messaging.destination.partition.id)
+* [`messaging.destination.template`](/docs/registry/messaging/README.md#messaging.destination.template)
+* [`messaging.operation.name`](/docs/registry/messaging/README.md#messaging.operation.name)
+* [`messaging.operation.type`](/docs/registry/messaging/README.md#messaging.operation.type)
+* [`messaging.system.name`](/docs/registry/messaging/README.md#messaging.system.name)
+* [`server.address`](/docs/registry/server/README.md#server.address)
+* [`server.port`](/docs/registry/server/README.md#server.port)
 
 ---
 
