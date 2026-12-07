@@ -371,11 +371,10 @@ Use them for interactions with a clear initiator and acceptor. This covers commo
 | [`server.port`](/docs/registry/attributes/server.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Server port number. [2] | `80`; `8080`; `443` |
 | [`server.as.number`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the server IP address. [3] | `64496`; `15169` |
 | [`server.as.organization`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The name of the organization associated with the autonomous system of the server IP address. [4] | `Example Networks Inc.`; `Google LLC` |
-| [`server.host.name`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The hostname associated with the logical server. [5] | `server.example.com`; `server` |
-| [`server.mac.address`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Server Media Access Control (MAC) address. [6] | `00-00-5E-00-53-23` |
-| [`server.prefix`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The IP prefix associated with the server IP address, in CIDR notation. [7] | `192.0.2.0/24`; `2001:db8::/32` |
-| [`server.service.name`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Logical name of the service acting as the server in a connection-based network interaction. [8] | `payments` |
-| [`server.service.namespace`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Logical namespace of the service acting as the server in a connection-based network interaction. [9] | `Shop` |
+| [`server.mac.address`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Server Media Access Control (MAC) address. [5] | `00-00-5E-00-53-23` |
+| [`server.prefix`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The IP prefix associated with the server IP address, in CIDR notation. [6] | `192.0.2.0/24`; `2001:db8::/32` |
+| [`server.service.name`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Logical name of the service acting as the server in a connection-based network interaction. [7] | `payments` |
+| [`server.service.namespace`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Logical namespace of the service acting as the server in a connection-based network interaction. [8] | `Shop` |
 
 **[1] `server.address`:** On the client side, `server.address` is the remote service name; on the server side, it is the local service name as seen externally by clients. These normally match - for example, for the URL `https://example.com/foo` it is `"example.com"` on both sides. When a client reaches the server through an intermediary such as a proxy, `server.address` SHOULD represent the server behind the intermediary, if available.
 
@@ -391,25 +390,7 @@ For a UNIX domain socket, `server.address` is the remote endpoint address on the
 
 **[4] `server.as.organization`:** This attribute SHOULD only be set when `server.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
 
-**[5] `server.host.name`:** The value MAY be a fully qualified domain name or a short hostname, as described in
-[RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html#section-2).
-It MAY be obtained from reverse DNS, configuration, or other endpoint metadata.
-Populating this attribute does not require an additional DNS lookup.
-
-This attribute MAY be set whether or not `server.address` is set. When
-`server.address` is set, both attributes MUST describe the same logical server.
-This attribute MUST NOT replace `server.address`.
-Do not use an intermediary's hostname as a substitute for the server's hostname.
-If the hostname is unknown, this attribute MUST NOT be set.
-Do not use an IP address as a fallback.
-
-A hostname does not, by itself, authenticate the endpoint.
-
-> [!WARNING]
->
-> This attribute may contain sensitive (PII) information.
-
-**[6] `server.mac.address`:** This attribute MUST identify a MAC address associated with the logical server
+**[5] `server.mac.address`:** This attribute MUST identify a MAC address associated with the logical server
 endpoint, including when that endpoint is behind intermediaries. If the server's
 MAC address is unknown, this attribute MUST NOT be set. The MAC address of a
 proxy, gateway, or next-hop router MUST NOT be used as a substitute.
@@ -421,7 +402,7 @@ as hyphen-separated octets in uppercase hexadecimal form from most to least sign
 >
 > This attribute may contain sensitive (PII) information.
 
-**[7] `server.prefix`:**
+**[6] `server.prefix`:**
 
 > [!WARNING]
 >
@@ -447,9 +428,9 @@ This attribute MUST NOT be set unless `server.address` is set to an IPv4 or
 IPv6 address. The address MUST use the same IP version as this prefix and
 be contained in it.
 
-**[8] `server.service.name`:** SHOULD be equal to the actual [`service.name`](/docs/resource/README.md#service) resource attribute of the logical server, if any. This identifies the server service whether the telemetry is recorded by the client, the server, or another observer.
+**[7] `server.service.name`:** SHOULD be equal to the actual [`service.name`](/docs/resource/README.md#service) resource attribute of the logical server, if any. This identifies the server service whether the telemetry is recorded by the client, the server, or another observer.
 
-**[9] `server.service.namespace`:** SHOULD be equal to the actual [`service.namespace`](/docs/resource/README.md#service) resource attribute of the logical server, if any. This identifies the server service's namespace whether the telemetry is recorded by the client, the server, or another observer. Together with `server.service.name`, this identifies the server service. An empty namespace is equivalent to an unspecified namespace.
+**[8] `server.service.namespace`:** SHOULD be equal to the actual [`service.namespace`](/docs/resource/README.md#service) resource attribute of the logical server, if any. This identifies the server service's namespace whether the telemetry is recorded by the client, the server, or another observer. Together with `server.service.name`, this identifies the server service. An empty namespace is equivalent to an unspecified namespace.
 
 <!-- prettier-ignore-end -->
 <!-- END AUTOGENERATED TEXT -->
@@ -476,11 +457,10 @@ Use them for interactions with a clear initiator and acceptor. This covers commo
 | [`client.port`](/docs/registry/attributes/client.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Client port number. [2] | `65123` |
 | [`client.as.number`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the client IP address. [3] | `64496`; `15169` |
 | [`client.as.organization`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The name of the organization associated with the autonomous system of the client IP address. [4] | `Example Networks Inc.`; `Google LLC` |
-| [`client.host.name`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The hostname associated with the logical client. [5] | `client.example.com`; `client` |
-| [`client.mac.address`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Client Media Access Control (MAC) address. [6] | `00-00-5E-00-53-23` |
-| [`client.prefix`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The IP prefix associated with the client IP address, in CIDR notation. [7] | `192.0.2.0/24`; `2001:db8::/32` |
-| [`client.service.name`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Logical name of the service acting as the client in a connection-based network interaction. [8] | `shoppingcart` |
-| [`client.service.namespace`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Logical namespace of the service acting as the client in a connection-based network interaction. [9] | `Shop` |
+| [`client.mac.address`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Client Media Access Control (MAC) address. [5] | `00-00-5E-00-53-23` |
+| [`client.prefix`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The IP prefix associated with the client IP address, in CIDR notation. [6] | `192.0.2.0/24`; `2001:db8::/32` |
+| [`client.service.name`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Logical name of the service acting as the client in a connection-based network interaction. [7] | `shoppingcart` |
+| [`client.service.namespace`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Logical namespace of the service acting as the client in a connection-based network interaction. [8] | `Shop` |
 
 **[1] `client.address`:** When observed from the server side, and when communicating through an intermediary, `client.address` SHOULD represent the client address behind any intermediaries, for example proxies, if it's available.
 
@@ -490,25 +470,7 @@ Use them for interactions with a clear initiator and acceptor. This covers commo
 
 **[4] `client.as.organization`:** This attribute SHOULD only be set when `client.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
 
-**[5] `client.host.name`:** The value MAY be a fully qualified domain name or a short hostname, as described in
-[RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html#section-2).
-It MAY be obtained from reverse DNS, configuration, or other endpoint metadata.
-Populating this attribute does not require an additional DNS lookup.
-
-This attribute MAY be set whether or not `client.address` is set. When
-`client.address` is set, both attributes MUST describe the same logical client.
-This attribute MUST NOT replace `client.address`.
-Do not use an intermediary's hostname as a substitute for the client's hostname.
-If the hostname is unknown, this attribute MUST NOT be set.
-Do not use an IP address as a fallback.
-
-A hostname does not, by itself, authenticate the endpoint.
-
-> [!WARNING]
->
-> This attribute may contain sensitive (PII) information.
-
-**[6] `client.mac.address`:** This attribute MUST identify a MAC address associated with the logical client
+**[5] `client.mac.address`:** This attribute MUST identify a MAC address associated with the logical client
 endpoint, including when that endpoint is behind intermediaries. If the client's
 MAC address is unknown, this attribute MUST NOT be set. The MAC address of a
 proxy, gateway, or next-hop router MUST NOT be used as a substitute.
@@ -520,7 +482,7 @@ as hyphen-separated octets in uppercase hexadecimal form from most to least sign
 >
 > This attribute may contain sensitive (PII) information.
 
-**[7] `client.prefix`:**
+**[6] `client.prefix`:**
 
 > [!WARNING]
 >
@@ -546,9 +508,9 @@ This attribute MUST NOT be set unless `client.address` is set to an IPv4 or
 IPv6 address. The address MUST use the same IP version as this prefix and
 be contained in it.
 
-**[8] `client.service.name`:** SHOULD be equal to the actual [`service.name`](/docs/resource/README.md#service) resource attribute of the logical client, if any. This identifies the client service whether the telemetry is recorded by the client, the server, or another observer.
+**[7] `client.service.name`:** SHOULD be equal to the actual [`service.name`](/docs/resource/README.md#service) resource attribute of the logical client, if any. This identifies the client service whether the telemetry is recorded by the client, the server, or another observer.
 
-**[9] `client.service.namespace`:** SHOULD be equal to the actual [`service.namespace`](/docs/resource/README.md#service) resource attribute of the logical client, if any. This identifies the client service's namespace whether the telemetry is recorded by the client, the server, or another observer. Together with `client.service.name`, this identifies the client service. An empty namespace is equivalent to an unspecified namespace.
+**[8] `client.service.namespace`:** SHOULD be equal to the actual [`service.namespace`](/docs/resource/README.md#service) resource attribute of the logical client, if any. This identifies the client service's namespace whether the telemetry is recorded by the client, the server, or another observer. Together with `client.service.name`, this identifies the client service. An empty namespace is equivalent to an unspecified namespace.
 
 <!-- prettier-ignore-end -->
 <!-- END AUTOGENERATED TEXT -->

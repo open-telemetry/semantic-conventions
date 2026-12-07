@@ -9,29 +9,6 @@ attributes:
       When observed from the server side, and when communicating through an intermediary, `client.address` SHOULD represent
       the client address behind any intermediaries, for example proxies, if it's available.
     examples: ['client.example.com', '10.1.2.80', '/tmp/my.sock']
-  - key: client.host.name
-    type: string
-    stability: development
-    brief: The hostname associated with the logical client.
-    note: |
-      The value MAY be a fully qualified domain name or a short hostname, as described in
-      [RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html#section-2).
-      It MAY be obtained from reverse DNS, configuration, or other endpoint metadata.
-      Populating this attribute does not require an additional DNS lookup.
-
-      This attribute MAY be set whether or not `client.address` is set. When
-      `client.address` is set, both attributes MUST describe the same logical client.
-      This attribute MUST NOT replace `client.address`.
-      Do not use an intermediary's hostname as a substitute for the client's hostname.
-      If the hostname is unknown, this attribute MUST NOT be set.
-      Do not use an IP address as a fallback.
-
-      A hostname does not, by itself, authenticate the endpoint.
-
-      > [!WARNING]
-      >
-      > This attribute may contain sensitive (PII) information.
-    examples: ['client.example.com', 'client']
   - key: client.prefix
     stability: development
     type: string

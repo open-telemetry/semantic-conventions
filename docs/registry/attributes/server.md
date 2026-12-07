@@ -12,12 +12,11 @@
 | <a id="server-address" href="#server-address">`server.address`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Server domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name. [1] | `example.com`; `10.1.2.80`; `/tmp/my.sock` |
 | <a id="server-as-number" href="#server-as-number">`server.as.number`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the server IP address. [2] | `64496`; `15169` |
 | <a id="server-as-organization" href="#server-as-organization">`server.as.organization`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the organization associated with the autonomous system of the server IP address. [3] | `Example Networks Inc.`; `Google LLC` |
-| <a id="server-host-name" href="#server-host-name">`server.host.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The hostname associated with the logical server. [4] | `server.example.com`; `server` |
-| <a id="server-mac-address" href="#server-mac-address">`server.mac.address`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Server Media Access Control (MAC) address. [5] | `00-00-5E-00-53-23` |
-| <a id="server-port" href="#server-port">`server.port`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | int | Server port number. [6] | `80`; `8080`; `443` |
-| <a id="server-prefix" href="#server-prefix">`server.prefix`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The IP prefix associated with the server IP address, in CIDR notation. [7] | `192.0.2.0/24`; `2001:db8::/32` |
-| <a id="server-service-name" href="#server-service-name">`server.service.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Logical name of the service acting as the server in a connection-based network interaction. [8] | `payments` |
-| <a id="server-service-namespace" href="#server-service-namespace">`server.service.namespace`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Logical namespace of the service acting as the server in a connection-based network interaction. [9] | `Shop` |
+| <a id="server-mac-address" href="#server-mac-address">`server.mac.address`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Server Media Access Control (MAC) address. [4] | `00-00-5E-00-53-23` |
+| <a id="server-port" href="#server-port">`server.port`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | int | Server port number. [5] | `80`; `8080`; `443` |
+| <a id="server-prefix" href="#server-prefix">`server.prefix`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The IP prefix associated with the server IP address, in CIDR notation. [6] | `192.0.2.0/24`; `2001:db8::/32` |
+| <a id="server-service-name" href="#server-service-name">`server.service.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Logical name of the service acting as the server in a connection-based network interaction. [7] | `payments` |
+| <a id="server-service-namespace" href="#server-service-namespace">`server.service.namespace`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Logical namespace of the service acting as the server in a connection-based network interaction. [8] | `Shop` |
 
 **[1] `server.address`:** When observed from the client side, and when communicating through an intermediary, `server.address` SHOULD represent the server address behind any intermediaries, for example proxies, if it's available.
 
@@ -25,25 +24,7 @@
 
 **[3] `server.as.organization`:** This attribute SHOULD only be set when `server.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
 
-**[4] `server.host.name`:** The value MAY be a fully qualified domain name or a short hostname, as described in
-[RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html#section-2).
-It MAY be obtained from reverse DNS, configuration, or other endpoint metadata.
-Populating this attribute does not require an additional DNS lookup.
-
-This attribute MAY be set whether or not `server.address` is set. When
-`server.address` is set, both attributes MUST describe the same logical server.
-This attribute MUST NOT replace `server.address`.
-Do not use an intermediary's hostname as a substitute for the server's hostname.
-If the hostname is unknown, this attribute MUST NOT be set.
-Do not use an IP address as a fallback.
-
-A hostname does not, by itself, authenticate the endpoint.
-
-> [!WARNING]
->
-> This attribute may contain sensitive (PII) information.
-
-**[5] `server.mac.address`:** This attribute MUST identify a MAC address associated with the logical server
+**[4] `server.mac.address`:** This attribute MUST identify a MAC address associated with the logical server
 endpoint, including when that endpoint is behind intermediaries. If the server's
 MAC address is unknown, this attribute MUST NOT be set. The MAC address of a
 proxy, gateway, or next-hop router MUST NOT be used as a substitute.
@@ -55,9 +36,9 @@ as hyphen-separated octets in uppercase hexadecimal form from most to least sign
 >
 > This attribute may contain sensitive (PII) information.
 
-**[6] `server.port`:** When observed from the client side, and when communicating through an intermediary, `server.port` SHOULD represent the server port behind any intermediaries, for example proxies, if it's available.
+**[5] `server.port`:** When observed from the client side, and when communicating through an intermediary, `server.port` SHOULD represent the server port behind any intermediaries, for example proxies, if it's available.
 
-**[7] `server.prefix`:**
+**[6] `server.prefix`:**
 
 > [!WARNING]
 >
@@ -83,6 +64,6 @@ This attribute MUST NOT be set unless `server.address` is set to an IPv4 or
 IPv6 address. The address MUST use the same IP version as this prefix and
 be contained in it.
 
-**[8] `server.service.name`:** SHOULD be equal to the actual [`service.name`](/docs/resource/README.md#service) resource attribute of the logical server, if any. This identifies the server service whether the telemetry is recorded by the client, the server, or another observer.
+**[7] `server.service.name`:** SHOULD be equal to the actual [`service.name`](/docs/resource/README.md#service) resource attribute of the logical server, if any. This identifies the server service whether the telemetry is recorded by the client, the server, or another observer.
 
-**[9] `server.service.namespace`:** SHOULD be equal to the actual [`service.namespace`](/docs/resource/README.md#service) resource attribute of the logical server, if any. This identifies the server service's namespace whether the telemetry is recorded by the client, the server, or another observer. Together with `server.service.name`, this identifies the server service. An empty namespace is equivalent to an unspecified namespace.
+**[8] `server.service.namespace`:** SHOULD be equal to the actual [`service.namespace`](/docs/resource/README.md#service) resource attribute of the logical server, if any. This identifies the server service's namespace whether the telemetry is recorded by the client, the server, or another observer. Together with `server.service.name`, this identifies the server service. An empty namespace is equivalent to an unspecified namespace.

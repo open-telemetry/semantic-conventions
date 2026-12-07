@@ -40,8 +40,6 @@ attribute_groups:
         requirement_level: opt_in
       - ref: server.as.organization
         requirement_level: opt_in
-      - ref: server.host.name
-        requirement_level: opt_in
       - ref: server.mac.address
         requirement_level: opt_in
       - ref: server.prefix

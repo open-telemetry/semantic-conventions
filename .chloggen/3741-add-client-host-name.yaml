@@ -1,4 +1,0 @@
-change_type: enhancement
-component: client
-note: Add the `client.host.name` attribute for the hostname associated with the logical client.
-issues: [3741]

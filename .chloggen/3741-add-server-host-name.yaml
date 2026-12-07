@@ -1,4 +1,0 @@
-change_type: enhancement
-component: server
-note: Add the `server.host.name` attribute for the hostname associated with the logical server.
-issues: [3741]
