@@ -1,0 +1,7 @@
+change_type: enhancement
+component: db
+note: "Add `ExplicitBucketBoundaries` advice for `db.client.connection.wait_time`, `db.client.connection.use_time` and `db.client.connection.create_time`."
+issues: [4354]
+subtext: |
+  `wait_time` starts at 0.1 ms because most waits for a pooled connection complete in under a millisecond.
+  `use_time` and `create_time` use the same boundaries as `db.client.operation.duration`.
