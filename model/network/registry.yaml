@@ -142,7 +142,7 @@ groups:
         type: string
         brief: Local address of the network connection - IP address or UNIX domain socket name.
         examples: ['10.1.2.80', '/tmp/my.sock']
-      - id: network.local.hostname
+      - id: network.local.host.name
         stability: development
         type: string
         brief: The hostname associated with the local endpoint of the network connection.
@@ -156,6 +156,7 @@ groups:
           `network.local.address` is set, both attributes MUST describe the same local endpoint.
           This attribute MUST NOT replace `network.local.address` or describe a different
           endpoint behind an intermediary. If the hostname is unknown, this attribute MUST NOT be set.
+          Do not use an IP address as a fallback.
 
           A hostname does not, by itself, authenticate the endpoint.
 
@@ -232,7 +233,7 @@ groups:
         type: string
         brief: Peer address of the network connection - IP address or UNIX domain socket name.
         examples: ['10.1.2.80', '/tmp/my.sock']
-      - id: network.peer.hostname
+      - id: network.peer.host.name
         stability: development
         type: string
         brief: The hostname associated with the peer endpoint of the network connection.
@@ -246,6 +247,7 @@ groups:
           `network.peer.address` is set, both attributes MUST describe the same peer endpoint.
           This attribute MUST NOT replace `network.peer.address` or describe a different
           endpoint behind an intermediary. If the hostname is unknown, this attribute MUST NOT be set.
+          Do not use an IP address as a fallback.
 
           A hostname does not, by itself, authenticate the endpoint.
 

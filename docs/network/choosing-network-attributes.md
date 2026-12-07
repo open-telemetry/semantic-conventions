@@ -371,10 +371,11 @@ Use them for interactions with a clear initiator and acceptor. This covers commo
 | [`server.port`](/docs/registry/attributes/server.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Server port number. [2] | `80`; `8080`; `443` |
 | [`server.as.number`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the server IP address. [3] | `64496`; `15169` |
 | [`server.as.organization`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The name of the organization associated with the autonomous system of the server IP address. [4] | `Example Networks Inc.`; `Google LLC` |
-| [`server.mac.address`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Server Media Access Control (MAC) address. [5] | `00-00-5E-00-53-23` |
-| [`server.prefix`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The IP prefix associated with the server IP address, in CIDR notation. [6] | `192.0.2.0/24`; `2001:db8::/32` |
-| [`server.service.name`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Logical name of the service acting as the server in a connection-based network interaction. [7] | `payments` |
-| [`server.service.namespace`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Logical namespace of the service acting as the server in a connection-based network interaction. [8] | `Shop` |
+| [`server.host.name`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The hostname associated with the logical server. [5] | `server.example.com`; `server` |
+| [`server.mac.address`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Server Media Access Control (MAC) address. [6] | `00-00-5E-00-53-23` |
+| [`server.prefix`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The IP prefix associated with the server IP address, in CIDR notation. [7] | `192.0.2.0/24`; `2001:db8::/32` |
+| [`server.service.name`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Logical name of the service acting as the server in a connection-based network interaction. [8] | `payments` |
+| [`server.service.namespace`](/docs/registry/attributes/server.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Logical namespace of the service acting as the server in a connection-based network interaction. [9] | `Shop` |
 
 **[1] `server.address`:** On the client side, `server.address` is the remote service name; on the server side, it is the local service name as seen externally by clients. These normally match - for example, for the URL `https://example.com/foo` it is `"example.com"` on both sides. When a client reaches the server through an intermediary such as a proxy, `server.address` SHOULD represent the server behind the intermediary, if available.
 
@@ -390,7 +391,25 @@ For a UNIX domain socket, `server.address` is the remote endpoint address on the
 
 **[4] `server.as.organization`:** This attribute SHOULD only be set when `server.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
 
-**[5] `server.mac.address`:** This attribute MUST identify a MAC address associated with the logical server
+**[5] `server.host.name`:** The value MAY be a fully qualified domain name or a short hostname, as described in
+[RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html#section-2).
+It MAY be obtained from reverse DNS, configuration, or other endpoint metadata.
+Populating this attribute does not require an additional DNS lookup.
+
+This attribute MAY be set whether or not `server.address` is set. When
+`server.address` is set, both attributes MUST describe the same logical server.
+This attribute MUST NOT replace `server.address`.
+Do not use an intermediary's hostname as a substitute for the server's hostname.
+If the hostname is unknown, this attribute MUST NOT be set.
+Do not use an IP address as a fallback.
+
+A hostname does not, by itself, authenticate the endpoint.
+
+> [!WARNING]
+>
+> This attribute may contain sensitive (PII) information.
+
+**[6] `server.mac.address`:** This attribute MUST identify a MAC address associated with the logical server
 endpoint, including when that endpoint is behind intermediaries. If the server's
 MAC address is unknown, this attribute MUST NOT be set. The MAC address of a
 proxy, gateway, or next-hop router MUST NOT be used as a substitute.
@@ -402,7 +421,7 @@ as hyphen-separated octets in uppercase hexadecimal form from most to least sign
 >
 > This attribute may contain sensitive (PII) information.
 
-**[6] `server.prefix`:**
+**[7] `server.prefix`:**
 
 > [!WARNING]
 >
@@ -428,9 +447,9 @@ This attribute MUST NOT be set unless `server.address` is set to an IPv4 or
 IPv6 address. The address MUST use the same IP version as this prefix and
 be contained in it.
 
-**[7] `server.service.name`:** SHOULD be equal to the actual [`service.name`](/docs/resource/README.md#service) resource attribute of the logical server, if any. This identifies the server service whether the telemetry is recorded by the client, the server, or another observer.
+**[8] `server.service.name`:** SHOULD be equal to the actual [`service.name`](/docs/resource/README.md#service) resource attribute of the logical server, if any. This identifies the server service whether the telemetry is recorded by the client, the server, or another observer.
 
-**[8] `server.service.namespace`:** SHOULD be equal to the actual [`service.namespace`](/docs/resource/README.md#service) resource attribute of the logical server, if any. This identifies the server service's namespace whether the telemetry is recorded by the client, the server, or another observer. Together with `server.service.name`, this identifies the server service. An empty namespace is equivalent to an unspecified namespace.
+**[9] `server.service.namespace`:** SHOULD be equal to the actual [`service.namespace`](/docs/resource/README.md#service) resource attribute of the logical server, if any. This identifies the server service's namespace whether the telemetry is recorded by the client, the server, or another observer. Together with `server.service.name`, this identifies the server service. An empty namespace is equivalent to an unspecified namespace.
 
 <!-- prettier-ignore-end -->
 <!-- END AUTOGENERATED TEXT -->
@@ -457,10 +476,11 @@ Use them for interactions with a clear initiator and acceptor. This covers commo
 | [`client.port`](/docs/registry/attributes/client.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Client port number. [2] | `65123` |
 | [`client.as.number`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the client IP address. [3] | `64496`; `15169` |
 | [`client.as.organization`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The name of the organization associated with the autonomous system of the client IP address. [4] | `Example Networks Inc.`; `Google LLC` |
-| [`client.mac.address`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Client Media Access Control (MAC) address. [5] | `00-00-5E-00-53-23` |
-| [`client.prefix`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The IP prefix associated with the client IP address, in CIDR notation. [6] | `192.0.2.0/24`; `2001:db8::/32` |
-| [`client.service.name`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Logical name of the service acting as the client in a connection-based network interaction. [7] | `shoppingcart` |
-| [`client.service.namespace`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Logical namespace of the service acting as the client in a connection-based network interaction. [8] | `Shop` |
+| [`client.host.name`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The hostname associated with the logical client. [5] | `client.example.com`; `client` |
+| [`client.mac.address`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Client Media Access Control (MAC) address. [6] | `00-00-5E-00-53-23` |
+| [`client.prefix`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The IP prefix associated with the client IP address, in CIDR notation. [7] | `192.0.2.0/24`; `2001:db8::/32` |
+| [`client.service.name`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Logical name of the service acting as the client in a connection-based network interaction. [8] | `shoppingcart` |
+| [`client.service.namespace`](/docs/registry/attributes/client.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Logical namespace of the service acting as the client in a connection-based network interaction. [9] | `Shop` |
 
 **[1] `client.address`:** When observed from the server side, and when communicating through an intermediary, `client.address` SHOULD represent the client address behind any intermediaries, for example proxies, if it's available.
 
@@ -470,7 +490,25 @@ Use them for interactions with a clear initiator and acceptor. This covers commo
 
 **[4] `client.as.organization`:** This attribute SHOULD only be set when `client.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
 
-**[5] `client.mac.address`:** This attribute MUST identify a MAC address associated with the logical client
+**[5] `client.host.name`:** The value MAY be a fully qualified domain name or a short hostname, as described in
+[RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html#section-2).
+It MAY be obtained from reverse DNS, configuration, or other endpoint metadata.
+Populating this attribute does not require an additional DNS lookup.
+
+This attribute MAY be set whether or not `client.address` is set. When
+`client.address` is set, both attributes MUST describe the same logical client.
+This attribute MUST NOT replace `client.address`.
+Do not use an intermediary's hostname as a substitute for the client's hostname.
+If the hostname is unknown, this attribute MUST NOT be set.
+Do not use an IP address as a fallback.
+
+A hostname does not, by itself, authenticate the endpoint.
+
+> [!WARNING]
+>
+> This attribute may contain sensitive (PII) information.
+
+**[6] `client.mac.address`:** This attribute MUST identify a MAC address associated with the logical client
 endpoint, including when that endpoint is behind intermediaries. If the client's
 MAC address is unknown, this attribute MUST NOT be set. The MAC address of a
 proxy, gateway, or next-hop router MUST NOT be used as a substitute.
@@ -482,7 +520,7 @@ as hyphen-separated octets in uppercase hexadecimal form from most to least sign
 >
 > This attribute may contain sensitive (PII) information.
 
-**[6] `client.prefix`:**
+**[7] `client.prefix`:**
 
 > [!WARNING]
 >
@@ -508,9 +546,9 @@ This attribute MUST NOT be set unless `client.address` is set to an IPv4 or
 IPv6 address. The address MUST use the same IP version as this prefix and
 be contained in it.
 
-**[7] `client.service.name`:** SHOULD be equal to the actual [`service.name`](/docs/resource/README.md#service) resource attribute of the logical client, if any. This identifies the client service whether the telemetry is recorded by the client, the server, or another observer.
+**[8] `client.service.name`:** SHOULD be equal to the actual [`service.name`](/docs/resource/README.md#service) resource attribute of the logical client, if any. This identifies the client service whether the telemetry is recorded by the client, the server, or another observer.
 
-**[8] `client.service.namespace`:** SHOULD be equal to the actual [`service.namespace`](/docs/resource/README.md#service) resource attribute of the logical client, if any. This identifies the client service's namespace whether the telemetry is recorded by the client, the server, or another observer. Together with `client.service.name`, this identifies the client service. An empty namespace is equivalent to an unspecified namespace.
+**[9] `client.service.namespace`:** SHOULD be equal to the actual [`service.namespace`](/docs/resource/README.md#service) resource attribute of the logical client, if any. This identifies the client service's namespace whether the telemetry is recorded by the client, the server, or another observer. Together with `client.service.name`, this identifies the client service. An empty namespace is equivalent to an unspecified namespace.
 
 <!-- prettier-ignore-end -->
 <!-- END AUTOGENERATED TEXT -->
@@ -537,8 +575,9 @@ Use them when there is no client/server relationship between the two sides, or w
 | [`source.port`](/docs/registry/attributes/source.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | int | Source port number | `3389`; `2888` |
 | [`source.as.number`](/docs/registry/attributes/source.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the source IP address. [2] | `64496`; `15169` |
 | [`source.as.organization`](/docs/registry/attributes/source.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The name of the organization associated with the autonomous system of the source IP address. [3] | `Example Networks Inc.`; `Google LLC` |
-| [`source.mac.address`](/docs/registry/attributes/source.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Source Media Access Control (MAC) address. [4] | `00-00-5E-00-53-23` |
-| [`source.prefix`](/docs/registry/attributes/source.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The IP prefix associated with the source IP address, in CIDR notation. [5] | `192.0.2.0/24`; `2001:db8::/32` |
+| [`source.host.name`](/docs/registry/attributes/source.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The hostname associated with the source endpoint observed at the point of instrumentation. [4] | `source.example.com`; `source` |
+| [`source.mac.address`](/docs/registry/attributes/source.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Source Media Access Control (MAC) address. [5] | `00-00-5E-00-53-23` |
+| [`source.prefix`](/docs/registry/attributes/source.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The IP prefix associated with the source IP address, in CIDR notation. [6] | `192.0.2.0/24`; `2001:db8::/32` |
 
 **[1] `source.address`:** `source.address` SHOULD be the sender address as observed at the point of instrumentation, for example the source of the packet, flow, or exchange seen on the wire or socket. Instrumentation SHOULD capture the available address and SHOULD NOT try to resolve the address behind intermediaries such as proxies or load balancers, or perform a reverse DNS lookup to obtain a domain name.
 
@@ -546,14 +585,32 @@ Use them when there is no client/server relationship between the two sides, or w
 
 **[3] `source.as.organization`:** This attribute SHOULD only be set when `source.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
 
-**[4] `source.mac.address`:** MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
+**[4] `source.host.name`:** The value MAY be a fully qualified domain name or a short hostname, as described in
+[RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html#section-2).
+It MAY be obtained from reverse DNS, configuration, or other endpoint metadata.
+Populating this attribute does not require an additional DNS lookup.
+
+This attribute MAY be set whether or not `source.address` is set. When
+`source.address` is set, both attributes MUST describe the same observed source endpoint.
+This attribute MUST NOT replace `source.address`.
+This attribute MUST NOT describe a different endpoint behind an intermediary.
+If the hostname is unknown, this attribute MUST NOT be set.
+Do not use an IP address as a fallback.
+
+A hostname does not, by itself, authenticate the endpoint.
+
+> [!WARNING]
+>
+> This attribute may contain sensitive (PII) information.
+
+**[5] `source.mac.address`:** MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
 as hyphen-separated octets in uppercase hexadecimal form from most to least significant.
 
 > [!WARNING]
 >
 > This attribute may contain sensitive (PII) information.
 
-**[5] `source.prefix`:**
+**[6] `source.prefix`:**
 
 > [!WARNING]
 >
@@ -604,8 +661,9 @@ Use them when there is no client/server relationship between the two sides, or w
 | [`destination.port`](/docs/registry/attributes/destination.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | int | Destination port number | `3389`; `2888` |
 | [`destination.as.number`](/docs/registry/attributes/destination.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the destination IP address. [2] | `64496`; `15169` |
 | [`destination.as.organization`](/docs/registry/attributes/destination.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The name of the organization associated with the autonomous system of the destination IP address. [3] | `Example Networks Inc.`; `Google LLC` |
-| [`destination.mac.address`](/docs/registry/attributes/destination.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Destination Media Access Control (MAC) address. [4] | `00-00-5E-00-53-23` |
-| [`destination.prefix`](/docs/registry/attributes/destination.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The IP prefix associated with the destination IP address, in CIDR notation. [5] | `192.0.2.0/24`; `2001:db8::/32` |
+| [`destination.host.name`](/docs/registry/attributes/destination.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The hostname associated with the destination endpoint observed at the point of instrumentation. [4] | `destination.example.com`; `destination` |
+| [`destination.mac.address`](/docs/registry/attributes/destination.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Destination Media Access Control (MAC) address. [5] | `00-00-5E-00-53-23` |
+| [`destination.prefix`](/docs/registry/attributes/destination.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The IP prefix associated with the destination IP address, in CIDR notation. [6] | `192.0.2.0/24`; `2001:db8::/32` |
 
 **[1] `destination.address`:** `destination.address` SHOULD be the receiver address as observed at the point of instrumentation, for example the destination of the packet, flow, or exchange seen on the wire or socket. Instrumentation SHOULD capture the available address and SHOULD NOT try to resolve the address behind intermediaries such as proxies or load balancers, or perform a reverse DNS lookup to obtain a domain name.
 
@@ -613,14 +671,32 @@ Use them when there is no client/server relationship between the two sides, or w
 
 **[3] `destination.as.organization`:** This attribute SHOULD only be set when `destination.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
 
-**[4] `destination.mac.address`:** MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
+**[4] `destination.host.name`:** The value MAY be a fully qualified domain name or a short hostname, as described in
+[RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html#section-2).
+It MAY be obtained from reverse DNS, configuration, or other endpoint metadata.
+Populating this attribute does not require an additional DNS lookup.
+
+This attribute MAY be set whether or not `destination.address` is set. When
+`destination.address` is set, both attributes MUST describe the same observed destination endpoint.
+This attribute MUST NOT replace `destination.address`.
+This attribute MUST NOT describe a different endpoint behind an intermediary.
+If the hostname is unknown, this attribute MUST NOT be set.
+Do not use an IP address as a fallback.
+
+A hostname does not, by itself, authenticate the endpoint.
+
+> [!WARNING]
+>
+> This attribute may contain sensitive (PII) information.
+
+**[5] `destination.mac.address`:** MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
 as hyphen-separated octets in uppercase hexadecimal form from most to least significant.
 
 > [!WARNING]
 >
 > This attribute may contain sensitive (PII) information.
 
-**[5] `destination.prefix`:**
+**[6] `destination.prefix`:**
 
 > [!WARNING]
 >
@@ -680,7 +756,7 @@ When connecting using `connect(2)` ([Linux or other POSIX systems](https://man7.
 | [`network.peer.port`](/docs/registry/attributes/network.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Peer port number of the network connection. | `65123` |
 | [`network.peer.as.number`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the peer IP address. [2] | `64496`; `15169` |
 | [`network.peer.as.organization`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The name of the organization associated with the autonomous system of the peer IP address. [3] | `Example Networks Inc.`; `Google LLC` |
-| [`network.peer.hostname`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The hostname associated with the peer endpoint of the network connection. [4] | `peer.example.com`; `peer` |
+| [`network.peer.host.name`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The hostname associated with the peer endpoint of the network connection. [4] | `peer.example.com`; `peer` |
 | [`network.peer.mac.address`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Peer Media Access Control (MAC) address of the network connection. [5] | `00-00-5E-00-53-23` |
 | [`network.peer.prefix`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The IP prefix associated with the peer IP address, in CIDR notation. [6] | `192.0.2.0/24`; `2001:db8::/32` |
 
@@ -690,7 +766,7 @@ When connecting using `connect(2)` ([Linux or other POSIX systems](https://man7.
 
 **[3] `network.peer.as.organization`:** This attribute SHOULD only be set when `network.peer.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
 
-**[4] `network.peer.hostname`:** The value MAY be a fully qualified domain name or a short hostname, as described in
+**[4] `network.peer.host.name`:** The value MAY be a fully qualified domain name or a short hostname, as described in
 [RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html#section-2).
 It MAY be obtained from reverse DNS, configuration, or other endpoint metadata.
 Populating this attribute does not require an additional DNS lookup.
@@ -699,6 +775,7 @@ This attribute MAY be set whether or not `network.peer.address` is set. When
 `network.peer.address` is set, both attributes MUST describe the same peer endpoint.
 This attribute MUST NOT replace `network.peer.address` or describe a different
 endpoint behind an intermediary. If the hostname is unknown, this attribute MUST NOT be set.
+Do not use an IP address as a fallback.
 
 A hostname does not, by itself, authenticate the endpoint.
 
@@ -773,7 +850,7 @@ When binding using `bind(2)` ([Linux or other POSIX systems](https://man7.org/li
 | [`network.local.port`](/docs/registry/attributes/network.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Local port number of the network connection. | `65123` |
 | [`network.local.as.number`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the local IP address. [2] | `64496`; `15169` |
 | [`network.local.as.organization`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The name of the organization associated with the autonomous system of the local IP address. [3] | `Example Networks Inc.`; `Google LLC` |
-| [`network.local.hostname`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The hostname associated with the local endpoint of the network connection. [4] | `host.example.com`; `host` |
+| [`network.local.host.name`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The hostname associated with the local endpoint of the network connection. [4] | `host.example.com`; `host` |
 | [`network.local.mac.address`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Local Media Access Control (MAC) address of the network connection. [5] | `00-00-5E-00-53-23` |
 | [`network.local.prefix`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The IP prefix associated with the local IP address, in CIDR notation. [6] | `192.0.2.0/24`; `2001:db8::/32` |
 
@@ -783,7 +860,7 @@ When binding using `bind(2)` ([Linux or other POSIX systems](https://man7.org/li
 
 **[3] `network.local.as.organization`:** This attribute SHOULD only be set when `network.local.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
 
-**[4] `network.local.hostname`:** The value MAY be a fully qualified domain name or a short hostname, as described in
+**[4] `network.local.host.name`:** The value MAY be a fully qualified domain name or a short hostname, as described in
 [RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html#section-2).
 It MAY be obtained from reverse DNS, configuration, or other endpoint metadata.
 Populating this attribute does not require an additional DNS lookup.
@@ -792,6 +869,7 @@ This attribute MAY be set whether or not `network.local.address` is set. When
 `network.local.address` is set, both attributes MUST describe the same local endpoint.
 This attribute MUST NOT replace `network.local.address` or describe a different
 endpoint behind an intermediary. If the hostname is unknown, this attribute MUST NOT be set.
+Do not use an IP address as a fallback.
 
 A hostname does not, by itself, authenticate the endpoint.
 

@@ -26,14 +26,14 @@ These attributes may be used for any network related operation.
 | <a id="network-local-address" href="#network-local-address">`network.local.address`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Local address of the network connection - IP address or UNIX domain socket name. | `10.1.2.80`; `/tmp/my.sock` |
 | <a id="network-local-as-number" href="#network-local-as-number">`network.local.as.number`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the local IP address. [2] | `64496`; `15169` |
 | <a id="network-local-as-organization" href="#network-local-as-organization">`network.local.as.organization`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the organization associated with the autonomous system of the local IP address. [3] | `Example Networks Inc.`; `Google LLC` |
-| <a id="network-local-hostname" href="#network-local-hostname">`network.local.hostname`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The hostname associated with the local endpoint of the network connection. [4] | `host.example.com`; `host` |
+| <a id="network-local-host-name" href="#network-local-host-name">`network.local.host.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The hostname associated with the local endpoint of the network connection. [4] | `host.example.com`; `host` |
 | <a id="network-local-mac-address" href="#network-local-mac-address">`network.local.mac.address`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Local Media Access Control (MAC) address of the network connection. [5] | `00-00-5E-00-53-23` |
 | <a id="network-local-port" href="#network-local-port">`network.local.port`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | int | Local port number of the network connection. | `65123` |
 | <a id="network-local-prefix" href="#network-local-prefix">`network.local.prefix`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The IP prefix associated with the local IP address, in CIDR notation. [6] | `192.0.2.0/24`; `2001:db8::/32` |
 | <a id="network-peer-address" href="#network-peer-address">`network.peer.address`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Peer address of the network connection - IP address or UNIX domain socket name. | `10.1.2.80`; `/tmp/my.sock` |
 | <a id="network-peer-as-number" href="#network-peer-as-number">`network.peer.as.number`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the peer IP address. [7] | `64496`; `15169` |
 | <a id="network-peer-as-organization" href="#network-peer-as-organization">`network.peer.as.organization`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the organization associated with the autonomous system of the peer IP address. [8] | `Example Networks Inc.`; `Google LLC` |
-| <a id="network-peer-hostname" href="#network-peer-hostname">`network.peer.hostname`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The hostname associated with the peer endpoint of the network connection. [9] | `peer.example.com`; `peer` |
+| <a id="network-peer-host-name" href="#network-peer-host-name">`network.peer.host.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The hostname associated with the peer endpoint of the network connection. [9] | `peer.example.com`; `peer` |
 | <a id="network-peer-mac-address" href="#network-peer-mac-address">`network.peer.mac.address`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Peer Media Access Control (MAC) address of the network connection. [10] | `00-00-5E-00-53-23` |
 | <a id="network-peer-port" href="#network-peer-port">`network.peer.port`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | int | Peer port number of the network connection. | `65123` |
 | <a id="network-peer-prefix" href="#network-peer-prefix">`network.peer.prefix`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The IP prefix associated with the peer IP address, in CIDR notation. [11] | `192.0.2.0/24`; `2001:db8::/32` |
@@ -48,7 +48,7 @@ These attributes may be used for any network related operation.
 
 **[3] `network.local.as.organization`:** This attribute SHOULD only be set when `network.local.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
 
-**[4] `network.local.hostname`:** The value MAY be a fully qualified domain name or a short hostname, as described in
+**[4] `network.local.host.name`:** The value MAY be a fully qualified domain name or a short hostname, as described in
 [RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html#section-2).
 It MAY be obtained from reverse DNS, configuration, or other endpoint metadata.
 Populating this attribute does not require an additional DNS lookup.
@@ -57,6 +57,7 @@ This attribute MAY be set whether or not `network.local.address` is set. When
 `network.local.address` is set, both attributes MUST describe the same local endpoint.
 This attribute MUST NOT replace `network.local.address` or describe a different
 endpoint behind an intermediary. If the hostname is unknown, this attribute MUST NOT be set.
+Do not use an IP address as a fallback.
 
 A hostname does not, by itself, authenticate the endpoint.
 
@@ -101,7 +102,7 @@ and be contained in this prefix.
 
 **[8] `network.peer.as.organization`:** This attribute SHOULD only be set when `network.peer.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
 
-**[9] `network.peer.hostname`:** The value MAY be a fully qualified domain name or a short hostname, as described in
+**[9] `network.peer.host.name`:** The value MAY be a fully qualified domain name or a short hostname, as described in
 [RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html#section-2).
 It MAY be obtained from reverse DNS, configuration, or other endpoint metadata.
 Populating this attribute does not require an additional DNS lookup.
@@ -110,6 +111,7 @@ This attribute MAY be set whether or not `network.peer.address` is set. When
 `network.peer.address` is set, both attributes MUST describe the same peer endpoint.
 This attribute MUST NOT replace `network.peer.address` or describe a different
 endpoint behind an intermediary. If the hostname is unknown, this attribute MUST NOT be set.
+Do not use an IP address as a fallback.
 
 A hostname does not, by itself, authenticate the endpoint.
 
