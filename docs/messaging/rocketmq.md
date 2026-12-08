@@ -89,7 +89,7 @@ injected into the message(s) as the creation context. See
 | [`network.peer.port`](/docs/registry/attributes/network.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` if and only if `network.peer.address` is set. | int | Peer port of the messaging intermediary node where the operation was performed. | `65123` |
 | [`rocketmq.message.keys`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string[] | Key(s) of message, another way to mark message besides message ID. | `["keyA", "keyB"]` |
 | [`rocketmq.message.tag`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The secondary classifier of message besides topic. | `tagA` |
-| [`rocketmq.message.type`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Type of message. | `normal`; `fifo`; `delay` [(see more)](#rocketmq-message-type-values) |
+| [`rocketmq.message.type`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The [message type](https://github.com/apache/rocketmq-apis/blob/da7c0b23cc43df7947ba9a308c51dd6e73e057fb/apache/rocketmq/v2/definition.proto#L135-L155) as classified by RocketMQ. | `normal`; `fifo`; `delay` [(see more)](#rocketmq-message-type-values) |
 | [`server.address`](/docs/registry/attributes/server.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Server domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name. [13] | `example.com`; `10.1.2.80`; `/tmp/my.sock` |
 | [`server.port`](/docs/registry/attributes/server.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Server port number. [14] | `80`; `8080`; `443` |
 | [`messaging.message.body.size`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body in bytes. Only applicable for spans describing single message operations. [15] | `1439` |
@@ -178,9 +178,9 @@ and SHOULD be provided **at span creation time** (if provided at all):
 | --- | --- | --- |
 | `delay` | Delay message | ![Development](https://img.shields.io/badge/-development-blue) |
 | `fifo` | FIFO message | ![Development](https://img.shields.io/badge/-development-blue) |
-| `lite` | Message of RocketMQ's `LITE` type, addressed to a LiteTopic. | ![Development](https://img.shields.io/badge/-development-blue) |
+| `lite` | Lite message | ![Development](https://img.shields.io/badge/-development-blue) |
 | `normal` | Normal message | ![Development](https://img.shields.io/badge/-development-blue) |
-| `priority` | Message of RocketMQ's `PRIORITY` type. | ![Development](https://img.shields.io/badge/-development-blue) |
+| `priority` | Priority message | ![Development](https://img.shields.io/badge/-development-blue) |
 | `transaction` | Transaction message | ![Development](https://img.shields.io/badge/-development-blue) |
 
 <!-- prettier-ignore-end -->
@@ -229,7 +229,7 @@ call methods of messaging SDKs to receive messages. See
 | [`rocketmq.consumption_model`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Model of message consumption. This only applies to consumer spans. | `clustering`; `broadcasting` [(see more)](#rocketmq-consumption-model-values) |
 | [`rocketmq.message.keys`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string[] | Key(s) of message, another way to mark message besides message ID. | `["keyA", "keyB"]` |
 | [`rocketmq.message.tag`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The secondary classifier of message besides topic. | `tagA` |
-| [`rocketmq.message.type`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Type of message. | `normal`; `fifo`; `delay` [(see more)](#rocketmq-message-type-values) |
+| [`rocketmq.message.type`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The [message type](https://github.com/apache/rocketmq-apis/blob/da7c0b23cc43df7947ba9a308c51dd6e73e057fb/apache/rocketmq/v2/definition.proto#L135-L155) as classified by RocketMQ. | `normal`; `fifo`; `delay` [(see more)](#rocketmq-message-type-values) |
 | [`server.address`](/docs/registry/attributes/server.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Server domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name. [11] | `example.com`; `10.1.2.80`; `/tmp/my.sock` |
 | [`server.port`](/docs/registry/attributes/server.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Server port number. [12] | `80`; `8080`; `443` |
 | [`messaging.message.body.size`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body in bytes. Only applicable for spans describing single message operations. [13] | `1439` |
@@ -326,9 +326,9 @@ and SHOULD be provided **at span creation time** (if provided at all):
 | --- | --- | --- |
 | `delay` | Delay message | ![Development](https://img.shields.io/badge/-development-blue) |
 | `fifo` | FIFO message | ![Development](https://img.shields.io/badge/-development-blue) |
-| `lite` | Message of RocketMQ's `LITE` type, addressed to a LiteTopic. | ![Development](https://img.shields.io/badge/-development-blue) |
+| `lite` | Lite message | ![Development](https://img.shields.io/badge/-development-blue) |
 | `normal` | Normal message | ![Development](https://img.shields.io/badge/-development-blue) |
-| `priority` | Message of RocketMQ's `PRIORITY` type. | ![Development](https://img.shields.io/badge/-development-blue) |
+| `priority` | Priority message | ![Development](https://img.shields.io/badge/-development-blue) |
 | `transaction` | Transaction message | ![Development](https://img.shields.io/badge/-development-blue) |
 
 <!-- prettier-ignore-end -->
@@ -379,7 +379,7 @@ message creation context is used as the parent, see
 | [`rocketmq.consumption_model`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Model of message consumption. This only applies to consumer spans. | `clustering`; `broadcasting` [(see more)](#rocketmq-consumption-model-values) |
 | [`rocketmq.message.keys`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string[] | Key(s) of message, another way to mark message besides message ID. | `["keyA", "keyB"]` |
 | [`rocketmq.message.tag`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The secondary classifier of message besides topic. | `tagA` |
-| [`rocketmq.message.type`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Type of message. | `normal`; `fifo`; `delay` [(see more)](#rocketmq-message-type-values) |
+| [`rocketmq.message.type`](/docs/registry/attributes/rocketmq.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The [message type](https://github.com/apache/rocketmq-apis/blob/da7c0b23cc43df7947ba9a308c51dd6e73e057fb/apache/rocketmq/v2/definition.proto#L135-L155) as classified by RocketMQ. | `normal`; `fifo`; `delay` [(see more)](#rocketmq-message-type-values) |
 | [`server.address`](/docs/registry/attributes/server.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Server domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name. [10] | `example.com`; `10.1.2.80`; `/tmp/my.sock` |
 | [`server.port`](/docs/registry/attributes/server.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Server port number. [11] | `80`; `8080`; `443` |
 | [`messaging.message.body.size`](/docs/registry/attributes/messaging.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body in bytes. Only applicable for spans describing single message operations. [12] | `1439` |
@@ -472,9 +472,9 @@ and SHOULD be provided **at span creation time** (if provided at all):
 | --- | --- | --- |
 | `delay` | Delay message | ![Development](https://img.shields.io/badge/-development-blue) |
 | `fifo` | FIFO message | ![Development](https://img.shields.io/badge/-development-blue) |
-| `lite` | Message of RocketMQ's `LITE` type, addressed to a LiteTopic. | ![Development](https://img.shields.io/badge/-development-blue) |
+| `lite` | Lite message | ![Development](https://img.shields.io/badge/-development-blue) |
 | `normal` | Normal message | ![Development](https://img.shields.io/badge/-development-blue) |
-| `priority` | Message of RocketMQ's `PRIORITY` type. | ![Development](https://img.shields.io/badge/-development-blue) |
+| `priority` | Priority message | ![Development](https://img.shields.io/badge/-development-blue) |
 | `transaction` | Transaction message | ![Development](https://img.shields.io/badge/-development-blue) |
 
 <!-- prettier-ignore-end -->

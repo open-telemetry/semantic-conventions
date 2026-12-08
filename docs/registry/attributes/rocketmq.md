@@ -17,7 +17,7 @@ This group describes attributes specific to RocketMQ.
 | <a id="rocketmq-message-group" href="#rocketmq-message-group">`rocketmq.message.group`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | It is essential for FIFO message. Messages that belong to the same message group are always processed one by one within the same consumer group. | `myMessageGroup` |
 | <a id="rocketmq-message-keys" href="#rocketmq-message-keys">`rocketmq.message.keys`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string[] | Key(s) of message, another way to mark message besides message ID. | `["keyA", "keyB"]` |
 | <a id="rocketmq-message-tag" href="#rocketmq-message-tag">`rocketmq.message.tag`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The secondary classifier of message besides topic. | `tagA` |
-| <a id="rocketmq-message-type" href="#rocketmq-message-type">`rocketmq.message.type`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Type of message. | `normal`; `fifo`; `delay` [(see more)](#rocketmq-message-type-values) |
+| <a id="rocketmq-message-type" href="#rocketmq-message-type">`rocketmq.message.type`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The [message type](https://github.com/apache/rocketmq-apis/blob/da7c0b23cc43df7947ba9a308c51dd6e73e057fb/apache/rocketmq/v2/definition.proto#L135-L155) as classified by RocketMQ. | `normal`; `fifo`; `delay` [(see more)](#rocketmq-message-type-values) |
 | <a id="rocketmq-namespace" href="#rocketmq-namespace">`rocketmq.namespace`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Namespace of RocketMQ resources, resources in different namespaces are individual. | `myNamespace` |
 
 ---
@@ -41,7 +41,7 @@ This group describes attributes specific to RocketMQ.
 | --- | --- | --- |
 | `delay` | Delay message | ![Development](https://img.shields.io/badge/-development-blue) |
 | `fifo` | FIFO message | ![Development](https://img.shields.io/badge/-development-blue) |
-| `lite` | Message of RocketMQ's `LITE` type, addressed to a LiteTopic. | ![Development](https://img.shields.io/badge/-development-blue) |
+| `lite` | Lite message | ![Development](https://img.shields.io/badge/-development-blue) |
 | `normal` | Normal message | ![Development](https://img.shields.io/badge/-development-blue) |
-| `priority` | Message of RocketMQ's `PRIORITY` type. | ![Development](https://img.shields.io/badge/-development-blue) |
+| `priority` | Priority message | ![Development](https://img.shields.io/badge/-development-blue) |
 | `transaction` | Transaction message | ![Development](https://img.shields.io/badge/-development-blue) |
