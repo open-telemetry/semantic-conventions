@@ -41,9 +41,10 @@ span_refinements:
         examples: ['MyQueue']
       - ref: ibm.mq.queue_manager.id
         note: &ibm_mq_qmid_consumer_note >
-          The queue manager the message was retrieved from. A get is always local to the queue
-          manager the client is connected to, so this unambiguously identifies the queue manager
-          that held the message.
+          The queue manager the client is connected to, which serves the receive. For IBM MQ for
+          z/OS shared queues the message can be held in a coupling facility and retrieved through
+          any queue manager in the queue sharing group, so this identifies the servicing queue
+          manager, not necessarily the one that held the message.
 
   - id: ibm.mq.consumer.process
     ref: messaging.consumer.process
