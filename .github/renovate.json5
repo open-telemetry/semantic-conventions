@@ -6,7 +6,7 @@
   customManagers: [
     {
       customType: "regex",
-      description: "Keep semconv schema URLs (VS Code settings + v2 model file modelines) in sync with otel/weaver",
+      description: "Update upstream semconv schema URLs (VS Code settings + v2 model file modelines)",
       managerFilePatterns: ["/^\\.vscode/settings\\.json$/", "/^model/.*\\.yaml$/"],
       matchStrings: [
         "https://raw\\.githubusercontent\\.com/open-telemetry/weaver/(?<currentValue>v\\d+\\.\\d+\\.\\d+)/schemas/semconv\\.schema(?:\\.v2)?\\.json",
@@ -27,7 +27,7 @@
       schedule: ["* 0-7 * * 2"], // weekly, before 8am on Tuesday
     },
     {
-      matchPackageNames: ["otel/**", "open-telemetry/weaver"],
+      matchPackageNames: ["ghcr.io/apeirora/weaver", "open-telemetry/weaver"],
       schedule: ["at any time"],
     },
   ],

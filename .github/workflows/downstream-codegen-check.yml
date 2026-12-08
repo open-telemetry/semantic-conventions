@@ -59,21 +59,31 @@ jobs:
           go-version-file: opentelemetry-go/go.mod
           cache-dependency-path: opentelemetry-go/**/go.sum
 
-      # The Java build normally generates from the latest released semconv zip; point it
-      # at the model in this repository instead.
-      - name: Java - use local model
-        working-directory: semantic-conventions-java
-        run: |
-          if ! grep -q 'val modelPath = layout.buildDirectory' build.gradle.kts; then
-            echo "::error::semantic-conventions-java build.gradle.kts no longer defines modelPath as expected, update this workflow"
-            exit 1
-          fi
-          sed -i "s|^\( *val modelPath = \).*$|\1File(\"$GITHUB_WORKSPACE/semantic-conventions/model\")|" build.gradle.kts
-          grep -n 'val modelPath' build.gradle.kts
-
+      # Use this repository's Weaver image and model, not the downstream pins.
       - name: Java - generate
         working-directory: semantic-conventions-java
-        run: ./gradlew generateSemanticConventions --console=plain
+        run: |
+          weaver_image=$(awk '$4=="weaver" {print $2}' "$GITHUB_WORKSPACE/semantic-conventions/dependencies.Dockerfile")
+          model_path="$GITHUB_WORKSPACE/semantic-conventions/model"
+          for target in java incubating_java; do
+            output_dir="$PWD/semconv/src/main/java/io/opentelemetry/semconv"
+            if [[ "$target" == incubating_java ]]; then
+              output_dir="$PWD/semconv-incubating/src/main/java/io/opentelemetry/semconv/incubating"
+            fi
+            mkdir -p "$output_dir"
+            docker run --rm \
+              -u "$(id -u):$(id -g)" \
+              --mount "type=bind,source=$model_path,target=$model_path,readonly" \
+              --mount "type=bind,source=$PWD/buildscripts/templates,target=/home/weaver/templates,readonly" \
+              --mount "type=bind,source=$output_dir,target=/home/weaver/target" \
+              "$weaver_image" registry generate \
+              --diagnostic-format=gh_workflow_command \
+              --registry="$model_path" \
+              --templates=/home/weaver/templates \
+              "$target" \
+              /home/weaver/target
+          done
+          ./gradlew checkSchemaUrls --console=plain
 
       # Generated code is formatted by spotless, as in the downstream release workflow.
       - name: Java - format
@@ -108,17 +118,19 @@ jobs:
         env:
           TAG: ${{ steps.version.outputs.tag }}
         run: |
-          weaver_image=$(awk '$4=="weaver" {print $2}' dependencies.Dockerfile)
+          weaver_image=$(awk '$4=="weaver" {print $2}' "$GITHUB_WORKSPACE/semantic-conventions/dependencies.Dockerfile")
+          model_path="$GITHUB_WORKSPACE/semantic-conventions/model"
           mkdir -p "semconv/$TAG" ~/.weaver
           docker run --rm \
             -u "$(id -u):$(id -g)" \
             --env HOME=/tmp/weaver \
             --mount "type=bind,source=$PWD/semconv/templates,target=/home/weaver/templates,readonly" \
             --mount "type=bind,source=$PWD/semconv/$TAG,target=/home/weaver/target" \
-            --mount "type=bind,source=$GITHUB_WORKSPACE/semantic-conventions/model,target=/home/weaver/source,readonly" \
+            --mount "type=bind,source=$model_path,target=$model_path,readonly" \
             --mount "type=bind,source=$HOME/.weaver,target=/tmp/weaver/.weaver" \
             "$weaver_image" registry generate \
-            --registry=/home/weaver/source \
+            --diagnostic-format=gh_workflow_command \
+            --registry="$model_path" \
             --templates=/home/weaver/templates \
             --param tag="$TAG" \
             go \
