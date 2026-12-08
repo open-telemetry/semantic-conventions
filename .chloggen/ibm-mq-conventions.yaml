@@ -1,0 +1,9 @@
+change_type: enhancement
+component: messaging
+note: >
+  Add IBM MQ messaging conventions: the `ibm.mq` value for `messaging.system.name`,
+  producer, receive and process spans, and the `ibm.mq.queue_manager.id` attribute.
+issues: [4081]
+subtext: |
+  Queue manager names are not globally unique in federated architectures,
+  so the queue manager identifier (QMID) is needed to identify a queue manager unambiguously.
