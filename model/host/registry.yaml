@@ -24,12 +24,12 @@ groups:
           * **[Repeatable](https://opentelemetry.io/docs/specs/otel/entities/data-model/#repeatable-identity)** - multiple observers on the same host come up with the same value;
           * **Persistent** - survives host restarts and software updates.
 
-          **Collecting `host.id` From User Configuration:** If none of the sources below yields
-          a non-empty value, the implementation MAY be unable to determine `host.id`
-          automatically and SHOULD omit the attribute.
-          In that case, the `host.id` can only be provided through user configuration
-          or other available manual options. Users SHOULD ensure that the `host.id` value
-          conforms to the properties stated above.
+          **Collecting `host.id` From User Configuration:** A user-provided value is intended for
+          environments where `host.id` cannot be determined automatically, that is, where none
+          of the sources below yields a non-empty value. In such environments, `host.id` SHOULD
+          be omitted unless it is provided through user configuration or other available manual
+          options. Users SHOULD ensure that the provided value conforms to the properties stated
+          above.
 
           **Collecting `host.id` From Known Environments:** When `host.id` is derived from a
           cloud vendor instance ID, the resource SHOULD also carry the corresponding
@@ -61,9 +61,8 @@ groups:
           | CRI-O | `…/overlay-containers/<sandbox-id>/userdata/hostname` |
           | containerd | `/var/lib/containerd/io.containerd.grpc.v1.cri/sandboxes/<sandbox-id>/hostname` |
 
-          When running in a container, the machine ID identifies the container image or the container,
-          not the host. Hence, SDK resource detector implementations MUST NOT collect `host.id`
-          from the machine ID for containerized systems.
+          SDK resource detector implementations MUST NOT collect `host.id` from the machine ID in a
+          container identified by this rule.
 
           **Non-privileged Machine ID Lookup:** When collecting `host.id` for non-containerized
           systems, non-privileged lookups of the machine ID are preferred. SDK detector
