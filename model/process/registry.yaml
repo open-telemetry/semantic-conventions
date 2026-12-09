@@ -183,14 +183,14 @@ groups:
         brief: >
           The version of the runtime of this process, as returned by the runtime
           without modification.
-        examples: '14.0.2'
+        examples: ['14.0.2']
       - id: process.runtime.description
         type: string
         stability: release_candidate
         brief: >
           An additional description about the runtime of the process, for example
           a specific vendor customization of the runtime environment.
-        examples: 'Eclipse OpenJ9 Eclipse OpenJ9 VM openj9-0.21.0'
+        examples: ['Eclipse OpenJ9 Eclipse OpenJ9 VM openj9-0.21.0']
       - id: process.title
         type: string
         stability: release_candidate

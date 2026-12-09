@@ -311,7 +311,7 @@ groups:
         type: string
         stability: development
         brief: 'Deprecated, use fully-qualified `rpc.method` instead.'
-        examples: "myservice.EchoService"
+        examples: ["myservice.EchoService"]
         deprecated:
           reason: uncategorized
           note: 'Value should be included in `rpc.method` which is expected

@@ -362,22 +362,22 @@ groups:
         stability: development
         brief: >
           The ordering key for a given message. If the attribute is not present, the message does not have an ordering key.
-        examples: 'ordering_key'
+        examples: ['ordering_key']
       - id: gcp.pubsub.message.ack_id
         type: string
         stability: development
         brief: >
           The ack ID for a given message.
-        examples: 'ack_id'
+        examples: ['ack_id']
       - id: gcp.pubsub.message.ack_deadline
         type: int
         stability: development
         brief: >
           The ack deadline in seconds set for the modify ack deadline request.
-        examples: 10
+        examples: [10]
       - id: gcp.pubsub.message.delivery_attempt
         type: int
         stability: development
         brief: >
           The delivery attempt for a given message.
-        examples: 2
+        examples: [2]

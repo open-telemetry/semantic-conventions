@@ -31,7 +31,7 @@ groups:
         brief: >
           The version of the runtime of this process, as returned by the runtime
           without modification.
-        examples: '1.0.0'
+        examples: ['1.0.0']
       - id: container.runtime.description
         type: string
         stability: development

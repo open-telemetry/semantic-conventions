@@ -9,22 +9,22 @@ groups:
         type: string
         stability: development
         brief: "The ISO 3166-1 alpha-2 2-character country code associated with the mobile carrier network."
-        examples: "DE"
+        examples: ["DE"]
       - id: network.carrier.mcc
         type: string
         stability: development
         brief: "The mobile carrier country code."
-        examples: "310"
+        examples: ["310"]
       - id: network.carrier.mnc
         type: string
         stability: development
         brief: "The mobile carrier network code."
-        examples: "001"
+        examples: ["001"]
       - id: network.carrier.name
         type: string
         stability: development
         brief: "The name of the mobile carrier."
-        examples: "sprint"
+        examples: ["sprint"]
       - id: network.connection.subtype
         type:
           members:
@@ -114,7 +114,7 @@ groups:
               stability: development
         stability: development
         brief: 'This describes more details regarding the connection.type. It may be the type of cell technology connection, but it could be used for describing details about a Wi-Fi connection.'
-        examples: 'LTE'
+        examples: ['LTE']
       - id: network.connection.type
         type:
           members:
@@ -136,7 +136,7 @@ groups:
               stability: development
         stability: development
         brief: 'The internet connection type.'
-        examples: 'wifi'
+        examples: ['wifi']
       - id: network.local.address
         stability: stable
         type: string

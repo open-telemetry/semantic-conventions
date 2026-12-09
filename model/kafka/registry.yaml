@@ -15,13 +15,13 @@ groups:
         note: >
           If the key type is not string, its string representation has to be supplied for the attribute.
           If the key has no unambiguous, canonical string form, don't include its value.
-        examples: 'myKey'
+        examples: ['myKey']
       - id: kafka.offset
         type: int
         stability: development
         brief: >
           The offset of a record in the corresponding Kafka partition.
-        examples: 42
+        examples: [42]
       - id: kafka.message.tombstone
         type: boolean
         stability: development
