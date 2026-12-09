@@ -437,7 +437,7 @@ groups:
     annotations:
       code_generation:
         metric_value_type: int
-    stability: release_candidate
+    stability: development
     brief: The number of packets transferred.
     instrument: counter
     unit: "{packet}"
