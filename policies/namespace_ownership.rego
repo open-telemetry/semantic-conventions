@@ -21,6 +21,7 @@ owned_namespaces := {
     "device": "https://github.com/open-telemetry/semantic-conventions-client-side",
     "app": "https://github.com/open-telemetry/semantic-conventions-client-side",
     "session": "https://github.com/open-telemetry/semantic-conventions-client-side",
+    "browser": "https://github.com/open-telemetry/semantic-conventions-client-side",
 }
 
 # attributes
