@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/open-telemetry/weaver/v0.26.1/schemas/semconv.schema.v2.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/open-telemetry/weaver/v0.29.0/schemas/semconv.schema.v2.json
 file_format: definition/2
 
 attribute_groups:
@@ -15,9 +15,6 @@ attribute_groups:
 span_refinements:
   - id: jsonrpc.client.call
     ref: rpc.client.call
-    annotations:
-      compatibility:
-        policy_exceptions: [span_missing]
     stability: development
     brief: This span represents an outgoing Remote Procedure Call (RPC).
     note: |
@@ -70,9 +67,6 @@ span_refinements:
 
   - id: jsonrpc.server.call
     ref: rpc.server.call
-    annotations:
-      compatibility:
-        policy_exceptions: [span_missing]
     stability: development
     brief: This span represents an incoming Remote Procedure Call (RPC).
     note: |

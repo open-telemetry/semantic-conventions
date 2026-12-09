@@ -60,6 +60,9 @@ Resource attributes related to a host, SHOULD be reported under the `host.*` nam
   - [Metric: `system.process.limit`](#metric-systemprocesslimit)
 - [`system.memory.{os}.` - OS Specific System Memory Metrics](#systemmemoryos---os-specific-system-memory-metrics)
   - [Metric: `system.memory.linux.available`](#metric-systemmemorylinuxavailable)
+  - [Metric: `system.memory.linux.buffers`](#metric-systemmemorylinuxbuffers)
+  - [Metric: `system.memory.linux.cached`](#metric-systemmemorylinuxcached)
+  - [Metric: `system.memory.linux.free`](#metric-systemmemorylinuxfree)
   - [Metric: `system.memory.linux.hugepages.limit`](#metric-systemmemorylinuxhugepageslimit)
   - [Metric: `system.memory.linux.hugepages.page_size`](#metric-systemmemorylinuxhugepagespage_size)
   - [Metric: `system.memory.linux.hugepages.reserved`](#metric-systemmemorylinuxhugepagesreserved)
@@ -68,6 +71,13 @@ Resource attributes related to a host, SHOULD be reported under the `host.*` nam
   - [Metric: `system.memory.linux.hugepages.utilization`](#metric-systemmemorylinuxhugepagesutilization)
   - [Metric: `system.memory.linux.shared`](#metric-systemmemorylinuxshared)
   - [Metric: `system.memory.linux.slab.usage`](#metric-systemmemorylinuxslabusage)
+- [Linux Pressure Stall Information (PSI) metrics](#linux-pressure-stall-information-psi-metrics)
+  - [Metric: `system.cpu.linux.pressure.some_time`](#metric-systemcpulinuxpressuresome_time)
+  - [Metric: `system.io.linux.pressure.full_time`](#metric-systemiolinuxpressurefull_time)
+  - [Metric: `system.io.linux.pressure.some_time`](#metric-systemiolinuxpressuresome_time)
+  - [Metric: `system.irq.linux.pressure.full_time`](#metric-systemirqlinuxpressurefull_time)
+  - [Metric: `system.memory.linux.pressure.full_time`](#metric-systemmemorylinuxpressurefull_time)
+  - [Metric: `system.memory.linux.pressure.some_time`](#metric-systemmemorylinuxpressuresome_time)
 
 <!-- END doctoc -->
 
@@ -283,7 +293,7 @@ This metric is [recommended][MetricRecommended].
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`system.memory.state`](/docs/registry/attributes/system.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The memory state | `used`; `available` [(see more)](#system-memory-state-values) |
+| [`system.memory.state`](/docs/registry/attributes/system.md) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The memory state | `used`; `available` [(see more)](#system-memory-state-values) |
 
 ---
 
@@ -293,7 +303,7 @@ This metric is [recommended][MetricRecommended].
 
 | Value | Description | Stability |
 | --- | --- | --- |
-| `available` | An estimate of how much memory is available for starting new applications, without causing swapping. [1] | ![Development](https://img.shields.io/badge/-development-blue) |
+| `available` | An estimate of how much memory is available for starting new applications, without causing swapping. [1] | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 | `used` | Actual used virtual memory in bytes. [2] | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 
 **[1]:** Calculation based on the operating system metrics. On Linux, this corresponds to "MemAvailable" from /proc/meminfo.
@@ -340,7 +350,7 @@ This metric is [recommended][MetricRecommended].
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`system.memory.state`](/docs/registry/attributes/system.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The memory state | `used`; `available` [(see more)](#system-memory-state-values) |
+| [`system.memory.state`](/docs/registry/attributes/system.md) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The memory state | `used`; `available` [(see more)](#system-memory-state-values) |
 
 ---
 
@@ -350,7 +360,7 @@ This metric is [recommended][MetricRecommended].
 
 | Value | Description | Stability |
 | --- | --- | --- |
-| `available` | An estimate of how much memory is available for starting new applications, without causing swapping. [1] | ![Development](https://img.shields.io/badge/-development-blue) |
+| `available` | An estimate of how much memory is available for starting new applications, without causing swapping. [1] | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 | `used` | Actual used virtual memory in bytes. [2] | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 
 **[1]:** Calculation based on the operating system metrics. On Linux, this corresponds to "MemAvailable" from /proc/meminfo.
@@ -1083,15 +1093,26 @@ This metric is [recommended][MetricRecommended].
 | --- | --- | --- | --- | --- | --- |
 | [`network.connection.state`](/docs/registry/attributes/network.md) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The state of network connection [1] | `close_wait` [(see more)](#network-connection-state-values) |
 | [`network.interface.name`](/docs/registry/attributes/network.md) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The network interface name. | `lo`; `eth0` |
-| [`network.transport`](/docs/registry/attributes/network.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | [OSI transport layer](https://wikipedia.org/wiki/Transport_layer) or [inter-process communication method](https://wikipedia.org/wiki/Inter-process_communication). [2] | `tcp`; `udp` [(see more)](#network-transport-values) |
+| [`network.transport`](/docs/registry/attributes/network.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | [OSI transport layer](https://wikipedia.org/wiki/Transport_layer), [IANA protocol number](https://www.iana.org/assignments/protocol-numbers) keyword for IP packets, or [inter-process communication method](https://wikipedia.org/wiki/Inter-process_communication). [2] | `tcp`; `udp`; `icmp` [(see more)](#network-transport-values) |
 
 **[1] `network.connection.state`:** Connection states are defined as part of the [rfc9293](https://datatracker.ietf.org/doc/html/rfc9293#section-3.3.2)
 
 **[2] `network.transport`:** The value SHOULD be normalized to lowercase.
 
+For IP packets, well-known values are IANA protocol-number
+keywords, lowercased
+([Assigned Internet Protocol Numbers](https://www.iana.org/assignments/protocol-numbers))
+from the IPv4 `Protocol` or IPv6 `Next Header` field. `ipv4` and
+`ipv6` mean IP-in-IP encapsulation, not `network.type`. `pipe`,
+`unix`, and `quic` are not IANA protocol numbers.
+
 Consider always setting the transport when setting a port number, since
 a port number is ambiguous without knowing the transport. For example
 different processes could be listening on TCP port 12345 and UDP port 12345.
+
+If the instrumentation unwraps IP-in-IP, GRE, or ESP, it SHOULD set
+`network.transport` to the inner protocol. Otherwise it MAY emit
+`ipv4`, `ipv6`, `gre`, or `esp`.
 
 ---
 
@@ -1121,11 +1142,25 @@ different processes could be listening on TCP port 12345 and UDP port 12345.
 
 | Value | Description | Stability |
 | --- | --- | --- |
-| `pipe` | Named or anonymous pipe. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
-| `quic` | QUIC | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
-| `tcp` | TCP | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
-| `udp` | UDP | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
+| `ah` | IPsec AH (IANA protocol 51) | ![Development](https://img.shields.io/badge/-development-blue) |
+| `dccp` | DCCP (IANA protocol 33) | ![Development](https://img.shields.io/badge/-development-blue) |
+| `eigrp` | EIGRP (IANA protocol 88) | ![Development](https://img.shields.io/badge/-development-blue) |
+| `esp` | IPsec ESP (IANA protocol 50) | ![Development](https://img.shields.io/badge/-development-blue) |
+| `gre` | GRE (IANA protocol 47) | ![Development](https://img.shields.io/badge/-development-blue) |
+| `icmp` | ICMP (IANA protocol 1) | ![Development](https://img.shields.io/badge/-development-blue) |
+| `igmp` | IGMP (IANA protocol 2) | ![Development](https://img.shields.io/badge/-development-blue) |
+| `ipv4` | IPv4 encapsulation / IP-in-IP (IANA protocol 4). | ![Development](https://img.shields.io/badge/-development-blue) |
+| `ipv6` | IPv6 encapsulation (IANA protocol 41). | ![Development](https://img.shields.io/badge/-development-blue) |
+| `ipv6-icmp` | ICMPv6 (IANA protocol 58, keyword IPv6-ICMP) | ![Development](https://img.shields.io/badge/-development-blue) |
+| `ospfigp` | OSPF (IANA protocol 89, keyword OSPFIGP) | ![Development](https://img.shields.io/badge/-development-blue) |
+| `pim` | PIM (IANA protocol 103) | ![Development](https://img.shields.io/badge/-development-blue) |
+| `pipe` | Named or anonymous pipe. Not IANA protocol 131 (Private IP Encapsulation within IP). | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
+| `quic` | QUIC transport protocol. Not an IANA protocol number; QUIC typically runs over UDP. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
+| `sctp` | SCTP (IANA protocol 132) | ![Development](https://img.shields.io/badge/-development-blue) |
+| `tcp` | TCP (IANA protocol 6) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
+| `udp` | UDP (IANA protocol 17) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
 | `unix` | UNIX domain socket | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
+| `vrrp` | VRRP (IANA protocol 112) | ![Development](https://img.shields.io/badge/-development-blue) |
 
 <!-- prettier-ignore-end -->
 <!-- END AUTOGENERATED TEXT -->
@@ -1257,13 +1292,75 @@ an `{os}` prefix to split this metric across OSes.
 **[1]:** This is equivalent to the `system.memory.usage` metric with `state=available`.
 Linux starting from 3.14 exports "available" memory. It takes "free" memory as a baseline, and then factors in kernel-specific values.
 This is supposed to be more accurate than just "free" memory.
-For reference, see the calculations [here](https://superuser.com/a/980821).
+For reference, see the calculations [here](https://superuser.com/a/980821?link-check=no&last-validated=2026-11-04).
 See also `MemAvailable` in [/proc/meminfo](https://man7.org/linux/man-pages/man5/proc.5.html).
 
 <!-- prettier-ignore-end -->
 <!-- END AUTOGENERATED TEXT -->
 <!-- endsemconv -->
 <!-- markdownlint-restore-->
+
+### Metric: `system.memory.linux.buffers`
+
+This metric is [opt-in][MetricOptIn].
+
+<!-- semconv metric.system.memory.linux.buffers -->
+<!-- NOTE: THIS TEXT IS AUTOGENERATED. DO NOT EDIT BY HAND. -->
+<!-- see templates/registry/markdown/snippet.md.j2 -->
+<!-- prettier-ignore-start -->
+
+| Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
+| -------- | --------------- | ----------- | -------------- | --------- | ------ |
+| `system.memory.linux.buffers` | UpDownCounter | `By` | Memory used by kernel buffers. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/entities/host.md#host) |
+
+**[1]:** Equivalent of `buffers` from [`free` command](https://man7.org/linux/man-pages/man1/free.1.html) or
+`Buffers` from [`/proc/meminfo`](https://man7.org/linux/man-pages/man5/proc.5.html).
+
+<!-- prettier-ignore-end -->
+<!-- END AUTOGENERATED TEXT -->
+<!-- endsemconv -->
+
+### Metric: `system.memory.linux.cached`
+
+This metric is [opt-in][MetricOptIn].
+
+<!-- semconv metric.system.memory.linux.cached -->
+<!-- NOTE: THIS TEXT IS AUTOGENERATED. DO NOT EDIT BY HAND. -->
+<!-- see templates/registry/markdown/snippet.md.j2 -->
+<!-- prettier-ignore-start -->
+
+| Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
+| -------- | --------------- | ----------- | -------------- | --------- | ------ |
+| `system.memory.linux.cached` | UpDownCounter | `By` | Memory used by the page cache. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/entities/host.md#host) |
+
+**[1]:** Corresponds to `Cached` from [`/proc/meminfo`](https://man7.org/linux/man-pages/man5/proc.5.html).
+Note that the `cache` column of the [`free` command](https://man7.org/linux/man-pages/man1/free.1.html)
+also includes reclaimable slab memory (`SReclaimable`), which is reported by `system.memory.linux.slab.usage`.
+
+<!-- prettier-ignore-end -->
+<!-- END AUTOGENERATED TEXT -->
+<!-- endsemconv -->
+
+### Metric: `system.memory.linux.free`
+
+This metric is [opt-in][MetricOptIn].
+
+<!-- semconv metric.system.memory.linux.free -->
+<!-- NOTE: THIS TEXT IS AUTOGENERATED. DO NOT EDIT BY HAND. -->
+<!-- see templates/registry/markdown/snippet.md.j2 -->
+<!-- prettier-ignore-start -->
+
+| Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
+| -------- | --------------- | ----------- | -------------- | --------- | ------ |
+| `system.memory.linux.free` | UpDownCounter | `By` | Physical memory left completely unused by the system, excluding memory used by buffers and the page cache. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/entities/host.md#host) |
+
+**[1]:** Equivalent of `free` from [`free` command](https://man7.org/linux/man-pages/man1/free.1.html) or
+`MemFree` from [`/proc/meminfo`](https://man7.org/linux/man-pages/man5/proc.5.html).
+This value does not reflect the memory available for starting new applications, see `system.memory.linux.available` instead.
+
+<!-- prettier-ignore-end -->
+<!-- END AUTOGENERATED TEXT -->
+<!-- endsemconv -->
 
 ### Metric: `system.memory.linux.hugepages.limit`
 
@@ -1450,6 +1547,147 @@ See also the [Slab allocator](https://blogs.oracle.com/linux/post/understanding-
 | --- | --- | --- |
 | `reclaimable` | reclaimable | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 | `unreclaimable` | unreclaimable | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+
+<!-- prettier-ignore-end -->
+<!-- END AUTOGENERATED TEXT -->
+<!-- endsemconv -->
+
+## Linux Pressure Stall Information (PSI) metrics
+
+[Pressure Stall Information (PSI)](https://docs.kernel.org/accounting/psi.html) is a Linux
+kernel feature (available since Linux 4.20) that measures the time tasks are stalled due to
+contention on CPU, memory, IO and IRQ. It is read from the `/proc/pressure/` files.
+
+For each resource, the `some` line reports the time in which at least some tasks were stalled
+and the `full` line the time in which all non-idle tasks were stalled simultaneously. The `full`
+time is a subset of the `some` time, so they are reported as separate metrics.
+
+These metrics capture the cumulative `total` field. The share of time tasks were stalled over a
+time window can be computed as the rate of these metrics.
+
+### Metric: `system.cpu.linux.pressure.some_time`
+
+This metric is [opt-in][MetricOptIn].
+
+<!-- semconv metric.system.cpu.linux.pressure.some_time -->
+<!-- NOTE: THIS TEXT IS AUTOGENERATED. DO NOT EDIT BY HAND. -->
+<!-- see templates/registry/markdown/snippet.md.j2 -->
+<!-- prettier-ignore-start -->
+
+| Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
+| -------- | --------------- | ----------- | -------------- | --------- | ------ |
+| `system.cpu.linux.pressure.some_time` | Counter | `s` | Total time in which at least some runnable tasks were delayed due to a lack of CPU. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/entities/host.md#host) |
+
+**[1]:** Read from the `total` field of the `some` line in `/proc/pressure/cpu`, which is reported in microseconds and SHOULD be converted to seconds.
+See Linux [Pressure Stall Information (PSI)](https://docs.kernel.org/accounting/psi.html) for details.
+
+The kernel also reports a `full` line for CPU, but it is undefined at the system level and always zero, so no `full` metric is defined for CPU.
+
+<!-- prettier-ignore-end -->
+<!-- END AUTOGENERATED TEXT -->
+<!-- endsemconv -->
+
+### Metric: `system.io.linux.pressure.full_time`
+
+This metric is [opt-in][MetricOptIn].
+
+<!-- semconv metric.system.io.linux.pressure.full_time -->
+<!-- NOTE: THIS TEXT IS AUTOGENERATED. DO NOT EDIT BY HAND. -->
+<!-- see templates/registry/markdown/snippet.md.j2 -->
+<!-- prettier-ignore-start -->
+
+| Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
+| -------- | --------------- | ----------- | -------------- | --------- | ------ |
+| `system.io.linux.pressure.full_time` | Counter | `s` | Total time in which all non-idle tasks were stalled simultaneously waiting for IO. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/entities/host.md#host) |
+
+**[1]:** Read from the `total` field of the `full` line in `/proc/pressure/io`, which is reported in microseconds and SHOULD be converted to seconds.
+See Linux [Pressure Stall Information (PSI)](https://docs.kernel.org/accounting/psi.html) for details.
+
+The `full` time is a subset of the time reported by `system.io.linux.pressure.some_time`.
+
+<!-- prettier-ignore-end -->
+<!-- END AUTOGENERATED TEXT -->
+<!-- endsemconv -->
+
+### Metric: `system.io.linux.pressure.some_time`
+
+This metric is [opt-in][MetricOptIn].
+
+<!-- semconv metric.system.io.linux.pressure.some_time -->
+<!-- NOTE: THIS TEXT IS AUTOGENERATED. DO NOT EDIT BY HAND. -->
+<!-- see templates/registry/markdown/snippet.md.j2 -->
+<!-- prettier-ignore-start -->
+
+| Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
+| -------- | --------------- | ----------- | -------------- | --------- | ------ |
+| `system.io.linux.pressure.some_time` | Counter | `s` | Total time in which at least some non-idle tasks were stalled waiting for IO. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/entities/host.md#host) |
+
+**[1]:** Read from the `total` field of the `some` line in `/proc/pressure/io`, which is reported in microseconds and SHOULD be converted to seconds.
+See Linux [Pressure Stall Information (PSI)](https://docs.kernel.org/accounting/psi.html) for details.
+
+<!-- prettier-ignore-end -->
+<!-- END AUTOGENERATED TEXT -->
+<!-- endsemconv -->
+
+### Metric: `system.irq.linux.pressure.full_time`
+
+This metric is [opt-in][MetricOptIn].
+
+<!-- semconv metric.system.irq.linux.pressure.full_time -->
+<!-- NOTE: THIS TEXT IS AUTOGENERATED. DO NOT EDIT BY HAND. -->
+<!-- see templates/registry/markdown/snippet.md.j2 -->
+<!-- prettier-ignore-start -->
+
+| Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
+| -------- | --------------- | ----------- | -------------- | --------- | ------ |
+| `system.irq.linux.pressure.full_time` | Counter | `s` | Total time in which all non-idle tasks were stalled due to IRQ or softirq handling. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/entities/host.md#host) |
+
+**[1]:** Read from the `total` field of the `full` line in `/proc/pressure/irq`, which is reported in microseconds and SHOULD be converted to seconds.
+See Linux [Pressure Stall Information (PSI)](https://docs.kernel.org/accounting/psi.html) for details.
+
+IRQ pressure only reports a `full` line. `/proc/pressure/irq` is only available on kernels built with `CONFIG_IRQ_TIME_ACCOUNTING` (Linux 6.1 or later).
+
+<!-- prettier-ignore-end -->
+<!-- END AUTOGENERATED TEXT -->
+<!-- endsemconv -->
+
+### Metric: `system.memory.linux.pressure.full_time`
+
+This metric is [opt-in][MetricOptIn].
+
+<!-- semconv metric.system.memory.linux.pressure.full_time -->
+<!-- NOTE: THIS TEXT IS AUTOGENERATED. DO NOT EDIT BY HAND. -->
+<!-- see templates/registry/markdown/snippet.md.j2 -->
+<!-- prettier-ignore-start -->
+
+| Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
+| -------- | --------------- | ----------- | -------------- | --------- | ------ |
+| `system.memory.linux.pressure.full_time` | Counter | `s` | Total time in which all non-idle tasks were stalled simultaneously due to a lack of memory. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/entities/host.md#host) |
+
+**[1]:** Read from the `total` field of the `full` line in `/proc/pressure/memory`, which is reported in microseconds and SHOULD be converted to seconds.
+See Linux [Pressure Stall Information (PSI)](https://docs.kernel.org/accounting/psi.html) for details.
+
+The `full` time is a subset of the time reported by `system.memory.linux.pressure.some_time`.
+
+<!-- prettier-ignore-end -->
+<!-- END AUTOGENERATED TEXT -->
+<!-- endsemconv -->
+
+### Metric: `system.memory.linux.pressure.some_time`
+
+This metric is [opt-in][MetricOptIn].
+
+<!-- semconv metric.system.memory.linux.pressure.some_time -->
+<!-- NOTE: THIS TEXT IS AUTOGENERATED. DO NOT EDIT BY HAND. -->
+<!-- see templates/registry/markdown/snippet.md.j2 -->
+<!-- prettier-ignore-start -->
+
+| Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
+| -------- | --------------- | ----------- | -------------- | --------- | ------ |
+| `system.memory.linux.pressure.some_time` | Counter | `s` | Total time in which at least some non-idle tasks were stalled due to a lack of memory. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/entities/host.md#host) |
+
+**[1]:** Read from the `total` field of the `some` line in `/proc/pressure/memory`, which is reported in microseconds and SHOULD be converted to seconds.
+See Linux [Pressure Stall Information (PSI)](https://docs.kernel.org/accounting/psi.html) for details.
 
 <!-- prettier-ignore-end -->
 <!-- END AUTOGENERATED TEXT -->

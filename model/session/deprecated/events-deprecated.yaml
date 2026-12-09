@@ -1,7 +1,14 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/open-telemetry/weaver/v0.28.0/schemas/semconv.schema.v2.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/open-telemetry/weaver/v0.29.0/schemas/semconv.schema.v2.json
 file_format: definition/2
 events:
   - name: session.start
+    deprecated:
+      reason: uncategorized
+      note: >
+        Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
+    annotations:
+      dependency_resolution:
+        exclude: true
     stability: development
     brief: >
       Indicates that a new session has been started, optionally linking to the prior session.
@@ -28,6 +35,13 @@ events:
         brief: The previous `session.id` for this user.
 
   - name: session.end
+    deprecated:
+      reason: uncategorized
+      note: >
+        Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
+    annotations:
+      dependency_resolution:
+        exclude: true
     stability: development
     brief: >
       Indicates that a session has ended.
