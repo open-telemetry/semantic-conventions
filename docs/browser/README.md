@@ -4,7 +4,11 @@ linkTitle: Browser
 
 # Semantic conventions for Browser
 
-**Status**: [Development][DocumentStatus]
+**Status**: [Deprecated][DocumentStatus]
+
+> [!NOTE]
+> These browser conventions have moved to the
+> [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 
 This document defines semantic conventions for Browser.
 
