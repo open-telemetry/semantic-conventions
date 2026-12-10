@@ -10,13 +10,13 @@ groups:
         stability: development
         brief: >
           RabbitMQ message routing key.
-        examples: 'myKey'
+        examples: ['myKey']
       - id: rabbitmq.message.delivery_tag
         type: int
         stability: development
         brief: >
           RabbitMQ message delivery tag
-        examples: 123
+        examples: [123]
       - id: rabbitmq.cluster.name
         type: string
         stability: development

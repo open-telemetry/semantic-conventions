@@ -51,7 +51,7 @@ groups:
         deprecated:
           reason: uncategorized
           note: Replaced by `http.request.header.content-length`.
-        examples: 3495
+        examples: [3495]
       - id: http.response_content_length
         type: int
         brief: 'Deprecated, use `http.response.header.content-length` instead.'
@@ -59,7 +59,7 @@ groups:
         deprecated:
           reason: uncategorized
           note: Replaced by `http.response.header.content-length`.
-        examples: 3495
+        examples: [3495]
       - id: http.client_ip
         type: string
         stability: development
@@ -67,7 +67,7 @@ groups:
           reason: renamed
           renamed_to: client.address
         brief: "Deprecated, use `client.address` instead."
-        examples: '83.164.160.102'
+        examples: ['83.164.160.102']
       - id: http.host
         type: string
         stability: development
@@ -84,7 +84,7 @@ groups:
           renamed_to: http.request.body.size
         type: int
         brief: "Deprecated, use `http.request.body.size` instead."
-        examples: 5493
+        examples: [5493]
       - id: http.response_content_length_uncompressed
         stability: development
         deprecated:
@@ -92,7 +92,7 @@ groups:
           renamed_to: http.response.body.size
         type: int
         brief: "Deprecated, use `http.response.body.size` instead."
-        examples: 5493
+        examples: [5493]
       - id: http.server_name
         type: string
         stability: development

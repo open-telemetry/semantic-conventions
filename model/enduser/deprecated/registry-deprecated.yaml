@@ -57,7 +57,7 @@ groups:
           note: Use `user.roles` instead.
         stability: development
         brief: "Deprecated, use `user.roles` instead."
-        examples: 'admin'
+        examples: ['admin']
       - id: enduser.scope
         type: string
         deprecated:
@@ -65,4 +65,4 @@ groups:
           note: Removed, no replacement at this time.
         stability: development
         brief: "Deprecated, no replacement at this time."
-        examples: 'read:message, write:files'
+        examples: ['read:message, write:files']

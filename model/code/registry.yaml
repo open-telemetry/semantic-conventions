@@ -38,21 +38,21 @@ groups:
         brief: >
           The source code filename that identifies the code unit as uniquely as possible (preferably an absolute file path).
           This attribute MUST NOT be used on the Profile signal since the data is already captured in 'message Function'. This constraint is imposed to prevent redundancy and maintain data integrity.
-        examples: /usr/local/MyApplication/content_root/app/index.php
+        examples: [/usr/local/MyApplication/content_root/app/index.php]
       - id: code.line.number
         type: int
         stability: stable
         brief: >
           The line number in `code.file.path` best representing the operation. It SHOULD point within the code unit named in `code.function.name`.
           This attribute MUST NOT be used on the Profile signal since the data is already captured in 'message Line'. This constraint is imposed to prevent redundancy and maintain data integrity.
-        examples: 42
+        examples: [42]
       - id: code.column.number
         type: int
         stability: stable
         brief: >
           The column number in `code.file.path` best representing the operation. It SHOULD point within the code unit named in `code.function.name`.
           This attribute MUST NOT be used on the Profile signal since the data is already captured in 'message Line'. This constraint is imposed to prevent redundancy and maintain data integrity.
-        examples: 16
+        examples: [16]
       - id: code.stacktrace
         type: string
         stability: stable
@@ -60,7 +60,8 @@ groups:
           A stacktrace as a string in the natural representation for the language runtime.
           The representation is identical to [`exception.stacktrace`](/docs/exceptions/exceptions-spans.md#stacktrace-representation).
           This attribute MUST NOT be used on the Profile signal since the data is already captured in 'message Location'. This constraint is imposed to prevent redundancy and maintain data integrity.
-        examples: >
-          at com.example.GenerateTrace.methodB(GenerateTrace.java:13)\n
-          at com.example.GenerateTrace.methodA(GenerateTrace.java:9)\n
-          at com.example.GenerateTrace.main(GenerateTrace.java:5)
+        examples:
+          - >
+            at com.example.GenerateTrace.methodB(GenerateTrace.java:13)\n
+            at com.example.GenerateTrace.methodA(GenerateTrace.java:9)\n
+            at com.example.GenerateTrace.main(GenerateTrace.java:5)

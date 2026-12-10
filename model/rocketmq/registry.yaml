@@ -24,19 +24,19 @@ groups:
         stability: development
         brief: >
           The delay time level for delay message, which determines the message delay time.
-        examples: 3
+        examples: [3]
       - id: rocketmq.message.delivery_timestamp
         type: int
         stability: development
         brief: >
           The timestamp in milliseconds that the delay message is expected to be delivered to consumer.
-        examples: 1665987217045
+        examples: [1665987217045]
       - id: rocketmq.message.group
         type: string
         stability: development
         brief: >
           It is essential for FIFO message. Messages that belong to the same message group are always processed one by one within the same consumer group.
-        examples: 'myMessageGroup'
+        examples: ['myMessageGroup']
       - id: rocketmq.message.keys
         type: string[]
         stability: development
@@ -49,7 +49,7 @@ groups:
         stability: development
         brief: >
           The secondary classifier of message besides topic.
-        examples: tagA
+        examples: [tagA]
       - id: rocketmq.message.type
         type:
           members:
@@ -77,4 +77,4 @@ groups:
         stability: development
         brief: >
           Namespace of RocketMQ resources, resources in different namespaces are individual.
-        examples: 'myNamespace'
+        examples: ['myNamespace']
