@@ -378,9 +378,11 @@ This metric is [opt-in][MetricOptIn].
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
 | `k8s.pod.cpu.limit.utilization` | Gauge | `1` | The ratio of Pod CPU usage to its current CPU limit. [1] | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | [`k8s.pod`](/docs/registry/entities/k8s.md#k8s-pod) |
 
-**[1]:** The current CPU limit reflects the actual resources applied at the Pod level, as reported by
+**[1]:** The numerator is the Pod CPU usage rate over the collection interval, as reported by `k8s.pod.cpu.usage`. The current CPU limit
+reflects the actual resources applied at the Pod level, as reported by
 [PodStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#podstatus-v1-core).
-The value range is [0.0,1.0]. A value of 1.0 means the Pod is using 100% of its actual CPU limit.
+A value of 1.0 means the Pod is using 100% of its actual CPU limit. Values above 1.0 can occur transiently,
+for example during in-place resource scale-downs or with CFS bursting.
 If the CPU limit is not set, this metric SHOULD NOT be emitted for that Pod.
 
 <!-- prettier-ignore-end -->
@@ -449,7 +451,8 @@ This metric is [opt-in][MetricOptIn].
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
 | `k8s.pod.cpu.request.utilization` | Gauge | `1` | The ratio of Pod CPU usage to its current CPU request. [1] | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | [`k8s.pod`](/docs/registry/entities/k8s.md#k8s-pod) |
 
-**[1]:** The current CPU request reflects the request applied at the Pod level, as reported by
+**[1]:** The numerator is the Pod CPU usage rate over the collection interval, as reported by `k8s.pod.cpu.usage`. The current CPU request
+reflects the request applied at the Pod level, as reported by
 [PodStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#podstatus-v1-core).
 A value of 1.0 means the Pod is using exactly its CPU request. Since a CPU request is a scheduling
 reservation and not a hard cap, values above 1.0 are possible and indicate the Pod is using more CPU
@@ -2771,9 +2774,11 @@ This metric is [opt-in][MetricOptIn].
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
 | `k8s.container.cpu.limit.utilization` | Gauge | `1` | The ratio of container CPU usage to its current CPU limit. [1] | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | [`k8s.container`](/docs/registry/entities/k8s.md#k8s-container) |
 
-**[1]:** The current CPU limit reflects the actual resources applied to the container, as reported by
+**[1]:** The numerator is the container CPU usage rate over the collection interval, as reported by `container.cpu.usage`. The current CPU limit
+reflects the actual resources applied to the container, as reported by
 [ContainerStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#containerstatus-v1-core).
-The value range is [0.0,1.0]. A value of 1.0 means the container is using 100% of its actual CPU limit.
+A value of 1.0 means the container is using 100% of its actual CPU limit. Values above 1.0 can occur transiently,
+for example during in-place resource scale-downs or with CFS bursting.
 If the CPU limit is not set, this metric SHOULD NOT be emitted for that container.
 
 <!-- prettier-ignore-end -->
@@ -2839,7 +2844,8 @@ This metric is [opt-in][MetricOptIn].
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
 | `k8s.container.cpu.request.utilization` | Gauge | `1` | The ratio of container CPU usage to its current CPU request. [1] | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | [`k8s.container`](/docs/registry/entities/k8s.md#k8s-container) |
 
-**[1]:** The current CPU request reflects the request applied to the running container, as reported by
+**[1]:** The numerator is the container CPU usage rate over the collection interval, as reported by `container.cpu.usage`. The current CPU request
+reflects the request applied to the running container, as reported by
 [ContainerStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#containerstatus-v1-core).
 A value of 1.0 means the container is using exactly its CPU request. Since a CPU request is a scheduling
 reservation and not a hard cap, values above 1.0 are possible and indicate the container is using more CPU
