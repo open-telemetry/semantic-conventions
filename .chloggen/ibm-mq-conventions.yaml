@@ -2,7 +2,7 @@ change_type: enhancement
 component: messaging
 note: >
   Add IBM MQ messaging conventions: the `ibm.mq` value for `messaging.system.name`,
-  producer, receive and process spans, and the `ibm.mq.queue_manager.id` attribute.
+  producer, receive and process spans, and the `ibm.mq.queue_manager.id` and `ibm.mq.browse` attributes.
 issues: [4081]
 subtext: |
   Queue manager names are not globally unique in federated architectures,

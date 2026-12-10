@@ -45,6 +45,9 @@ span_refinements:
           z/OS shared queues the message can be held in a coupling facility and retrieved through
           any queue manager in the queue sharing group, so this identifies the servicing queue
           manager, not necessarily the one that held the message.
+      - ref: ibm.mq.browse
+        requirement_level:
+          conditionally_required: If value is `true`. When missing, the value is assumed to be `false`.
 
   - id: ibm.mq.consumer.process
     ref: messaging.consumer.process
