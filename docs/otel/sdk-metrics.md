@@ -134,9 +134,11 @@ This metric is [recommended][MetricRecommended].
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `otel.sdk.processor.span.queue.size` | UpDownCounter | `{span}` | The number of spans in the queue of a given instance of an SDK span processor. [1] | ![Development](https://img.shields.io/badge/-development-blue) | |
+| `otel.sdk.processor.span.queue.size` | UpDownCounter [1] | `{span}` | The number of spans in the queue of a given instance of an SDK span processor. [2] | ![Development](https://img.shields.io/badge/-development-blue) | |
 
-**[1]:** Only applies to span processors which use a queue, e.g. the SDK Batching Span Processor.
+**[1]:** An asynchronous instrument is preferred for reporting this metric.
+
+**[2]:** Only applies to span processors which use a queue, e.g. the SDK Batching Span Processor.
 
 **Attributes:**
 
@@ -202,9 +204,11 @@ This metric is [recommended][MetricRecommended].
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `otel.sdk.processor.span.queue.capacity` | UpDownCounter | `{span}` | The maximum number of spans the queue of a given instance of an SDK span processor can hold. [1] | ![Development](https://img.shields.io/badge/-development-blue) | |
+| `otel.sdk.processor.span.queue.capacity` | UpDownCounter [1] | `{span}` | The maximum number of spans the queue of a given instance of an SDK span processor can hold. [2] | ![Development](https://img.shields.io/badge/-development-blue) | |
 
-**[1]:** Only applies to span processors which use a queue, e.g. the SDK Batching Span Processor.
+**[1]:** An asynchronous instrument is preferred for reporting this metric.
+
+**[2]:** Only applies to span processors which use a queue, e.g. the SDK Batching Span Processor.
 
 **Attributes:**
 
@@ -584,9 +588,11 @@ This metric is [recommended][MetricRecommended].
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `otel.sdk.processor.log.queue.size` | UpDownCounter | `{log_record}` | The number of log records in the queue of a given instance of an SDK log processor. [1] | ![Development](https://img.shields.io/badge/-development-blue) | |
+| `otel.sdk.processor.log.queue.size` | UpDownCounter [1] | `{log_record}` | The number of log records in the queue of a given instance of an SDK log processor. [2] | ![Development](https://img.shields.io/badge/-development-blue) | |
 
-**[1]:** Only applies to log record processors which use a queue, e.g. the SDK Batching Log Record Processor.
+**[1]:** An asynchronous instrument is preferred for reporting this metric.
+
+**[2]:** Only applies to log record processors which use a queue, e.g. the SDK Batching Log Record Processor.
 
 **Attributes:**
 
@@ -652,9 +658,11 @@ This metric is [recommended][MetricRecommended].
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `otel.sdk.processor.log.queue.capacity` | UpDownCounter | `{log_record}` | The maximum number of log records the queue of a given instance of an SDK log processor can hold. [1] | ![Development](https://img.shields.io/badge/-development-blue) | |
+| `otel.sdk.processor.log.queue.capacity` | UpDownCounter [1] | `{log_record}` | The maximum number of log records the queue of a given instance of an SDK log processor can hold. [2] | ![Development](https://img.shields.io/badge/-development-blue) | |
 
-**[1]:** Only applies to log record processors which use a queue, e.g. the SDK Batching Log Record Processor.
+**[1]:** An asynchronous instrument is preferred for reporting this metric.
+
+**[2]:** Only applies to log record processors which use a queue, e.g. the SDK Batching Log Record Processor.
 
 **Attributes:**
 
