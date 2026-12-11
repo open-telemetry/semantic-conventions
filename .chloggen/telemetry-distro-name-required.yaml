@@ -1,0 +1,4 @@
+change_type: enhancement
+component: telemetry
+note: Make `telemetry.distro.name` required on the `telemetry.distro` entity since it's the only identifying attribute.
+issues: [4448]
