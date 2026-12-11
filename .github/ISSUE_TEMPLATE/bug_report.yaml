@@ -57,6 +57,7 @@ body:
         - area:heroku
         - area:host
         - area:http
+        - area:ibm
         - area:ios
         - area:jsonrpc
         - area:jvm

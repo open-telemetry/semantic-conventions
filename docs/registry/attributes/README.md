@@ -72,6 +72,7 @@ Currently, the following namespaces exist:
 - [Heroku](heroku.md)
 - [Host](host.md)
 - [HTTP](http.md)
+- [IBM](ibm.md)
 - [iOS](ios.md)
 - [JSONRPC](jsonrpc.md)
 - [JVM](jvm.md)

@@ -192,6 +192,10 @@ groups:
               value: 'gcp.pubsub'
               brief: 'Google Cloud Pub/Sub'
               stability: development
+            - id: ibm.mq
+              value: 'ibm.mq'
+              brief: 'IBM MQ'
+              stability: development
             - id: jms
               value: 'jms'
               brief: 'Java Message Service'
