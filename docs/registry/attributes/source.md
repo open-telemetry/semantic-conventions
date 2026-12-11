@@ -12,9 +12,10 @@
 | <a id="source-address" href="#source-address">`source.address`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Source address as observed at the point of instrumentation - typically an IP address, or a UNIX domain socket name; a domain name only when the sender was addressed by name (for example a peer-to-peer node dialed by hostname), never obtained via reverse DNS lookup. [1] | `10.1.2.80`; `source.example.com`; `/tmp/my.sock` |
 | <a id="source-as-number" href="#source-as-number">`source.as.number`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the source IP address. [2] | `64496`; `15169` |
 | <a id="source-as-organization" href="#source-as-organization">`source.as.organization`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the organization associated with the autonomous system of the source IP address. [3] | `Example Networks Inc.`; `Google LLC` |
-| <a id="source-mac-address" href="#source-mac-address">`source.mac.address`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Source Media Access Control (MAC) address. [4] | `00-00-5E-00-53-23` |
+| <a id="source-host-name" href="#source-host-name">`source.host.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The hostname associated with the source endpoint observed at the point of instrumentation. [4] | `source.example.com`; `source` |
+| <a id="source-mac-address" href="#source-mac-address">`source.mac.address`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Source Media Access Control (MAC) address. [5] | `00-00-5E-00-53-23` |
 | <a id="source-port" href="#source-port">`source.port`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | Source port number | `3389`; `2888` |
-| <a id="source-prefix" href="#source-prefix">`source.prefix`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The IP prefix associated with the source IP address, in CIDR notation. [5] | `192.0.2.0/24`; `2001:db8::/32` |
+| <a id="source-prefix" href="#source-prefix">`source.prefix`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The IP prefix associated with the source IP address, in CIDR notation. [6] | `192.0.2.0/24`; `2001:db8::/32` |
 
 **[1] `source.address`:** `source.address` SHOULD be the sender address as observed at the point of instrumentation, for example the source of the packet, flow, or exchange seen on the wire or socket. Instrumentation SHOULD capture the available address and SHOULD NOT try to resolve the address behind intermediaries such as proxies or load balancers, or perform a reverse DNS lookup to obtain a domain name.
 
@@ -22,14 +23,32 @@
 
 **[3] `source.as.organization`:** This attribute SHOULD only be set when `source.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
 
-**[4] `source.mac.address`:** MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
+**[4] `source.host.name`:** The value MAY be a fully qualified domain name or a short hostname, as described in
+[RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html#section-2).
+It MAY be obtained from reverse DNS, configuration, or other endpoint metadata.
+Populating this attribute does not require an additional DNS lookup.
+
+This attribute MAY be set whether or not `source.address` is set. When
+`source.address` is set, both attributes MUST describe the same observed source endpoint.
+This attribute MUST NOT replace `source.address`.
+This attribute MUST NOT describe a different endpoint behind an intermediary.
+If the hostname is unknown, this attribute MUST NOT be set.
+Do not use an IP address as a fallback.
+
+A hostname does not, by itself, authenticate the endpoint.
+
+> [!WARNING]
+>
+> This attribute may contain sensitive (PII) information.
+
+**[5] `source.mac.address`:** MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
 as hyphen-separated octets in uppercase hexadecimal form from most to least significant.
 
 > [!WARNING]
 >
 > This attribute may contain sensitive (PII) information.
 
-**[5] `source.prefix`:**
+**[6] `source.prefix`:**
 
 > [!WARNING]
 >
