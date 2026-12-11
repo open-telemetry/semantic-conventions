@@ -69,9 +69,18 @@ groups:
               value: 'transaction'
               brief: 'Transaction message'
               stability: development
+            - id: lite
+              value: 'lite'
+              brief: 'Lite message'
+              stability: development
+            - id: priority
+              value: 'priority'
+              brief: 'Priority message'
+              stability: development
         stability: development
         brief: >
-          Type of message.
+          The [message type](https://github.com/apache/rocketmq-apis/blob/da7c0b23cc43df7947ba9a308c51dd6e73e057fb/apache/rocketmq/v2/definition.proto#L135-L155)
+          as classified by RocketMQ.
       - id: rocketmq.namespace
         type: string
         stability: development
