@@ -43,6 +43,7 @@ Pull requests that introduce a new annotation SHOULD add it to the table below.
 
 | Annotation | Meaning | Reference |
 | --- | --- | --- |
+| `advisory.opt_in` | Marks a metric as opt-in and renders an opt-in note in markdown docs. | Defined in [signal requirement level](/docs/general/signal-requirement-level.md#opt-in); used in [metric_table.j2](/templates/registry/markdown/metric_table.j2) |
 | `code_generation.metric_value_type` | Numeric value type (`int` or `double`) for a metric instrument. | Local to this repo; used by language codegen templates |
 | `code_generation.exclude` | Excludes a definition from generated code and naming checks. | Defined in [Weaver Forge JQ filters](https://github.com/open-telemetry/weaver/blob/main/crates/weaver_forge/README.md#jq-filters-reference) and [naming policy](https://github.com/open-telemetry/opentelemetry-weaver-packages/blob/main/policies/check/naming_conventions/README.md) |
 | `dependency_resolution.exclude` | Excludes a definition from dependency resolution. | Defined in [Weaver v2 syntax](https://github.com/open-telemetry/weaver/blob/main/schemas/semconv-syntax.v2.md#dependency-resolution-annotations) |

@@ -42,7 +42,7 @@ for new areas or make substantial changes to the existing ones.
 
 - New conventions MUST have a group of codeowners. See [project management](https://github.com/open-telemetry/community/blob/main/project-management.md) for more details.
   <!-- TODO: add CI check for CODEOWNERS file (when a new area is added) -->
-- New conventions SHOULD be defined in YAML files. See [YAML Model for Semantic Conventions](/model/README.md) for the details, including [model annotations](/model/README.md#annotations).
+- New conventions SHOULD be defined in YAML files. See [YAML Model for Semantic Conventions](/model/README.md) for the details.
 - New conventions SHOULD be defined with `development` stability level.
 - New conventions SHOULD include telemetry signal definitions (spans, metrics, events, resources, profiles) and MAY include new attribute definitions.
 
@@ -137,6 +137,7 @@ When defining a new attribute:
     ```
 
     This annotation renders a warning advising applications to configure SDK attribute limits and instrumentations to enforce safety size limits.
+    See [model annotations](/model/README.md#annotations) for other supported annotations.
   - Unbounded attributes MUST NOT be `required` on any signal or attribute group.
   - Consider defining a corresponding reference attribute (see [attributes referencing external content](/docs/general/naming.md#attributes-referencing-external-content)).
 
