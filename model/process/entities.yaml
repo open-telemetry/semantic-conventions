@@ -64,8 +64,7 @@ groups:
     brief: >
       The executable of a process.
     note: >
-      Represents the executable file associated with a process.
-      A single executable may be run my multiple process instances.
+      A single executable may be run by multiple process instances.
     attributes:
       - ref: process.executable.build_id.htlhash
         role: identifying

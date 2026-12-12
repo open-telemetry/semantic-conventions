@@ -25,6 +25,8 @@
 
 **Description:** A pipeline run is a singular execution of a given pipeline's tasks.
 
+Using the CI/CD pipeline run entity with metrics inherently causes high cardinality and may increase costs with some metric storage backends. Thus, using this entity for metrics MUST be [opt-in](/docs/general/signal-requirement-level.md#opt-in).
+
 **Attributes:**
 
 | Role | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |

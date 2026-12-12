@@ -3,9 +3,10 @@ groups:
     type: entity
     stability: development
     name: heroku.app
-    requirement_level: opt_in
     brief: >
-      A Heroku application. Reporting this entity is opt-in.
+      A Heroku application.
+    note: >
+      This entity is [opt-in](/docs/general/signal-requirement-level.md#opt-in).
     attributes:
       - ref: heroku.release.creation_timestamp
         role: descriptive
