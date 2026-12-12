@@ -29,6 +29,7 @@ aliases: [/docs/specs/semconv/general/how-to-define-semantic-conventions]
       - [Metric attributes](#metric-attributes)
     - [Defining entities](#defining-entities)
     - [Defining events](#defining-events)
+  - [Model annotations](#model-annotations)
 - [Modifying conventions](#modifying-conventions)
 - [Stabilizing existing conventions](#stabilizing-existing-conventions)
   - [Migration plan](#migration-plan)
@@ -505,6 +506,25 @@ Follow the [Entity Modeling Guide](resource-and-entities.md).
 #### Defining events
 
 Follow the [Semantic conventions for events](/docs/general/events.md).
+
+### Model annotations
+
+Definitions in `model/` can carry `annotations` read by Weaver, markdown templates, policies, or downstream code generators.
+Pull requests that introduce a new annotation SHOULD add it to the table below.
+
+| Annotation | Meaning | Read by | Reference |
+| --- | --- | --- | --- |
+| `code_generation.metric_value_type` | Numeric value type (`int` or `double`) for a metric instrument. | Language codegen templates | - |
+| `code_generation.exclude` | Excludes a definition from generated code and naming checks. | Weaver JQ helpers, weaver-packages naming policies | [Weaver Forge JQ filters](https://github.com/open-telemetry/weaver/blob/main/crates/weaver_forge/README.md#jq-filters-reference), [naming policy](https://github.com/open-telemetry/opentelemetry-weaver-packages/blob/main/policies/check/naming_conventions/README.md) |
+| `dependency_resolution.exclude` | Excludes a definition from dependency resolution. | Weaver resolver | [Weaver v2 syntax](https://github.com/open-telemetry/weaver/blob/main/schemas/semconv-syntax.v2.md#dependency-resolution-annotations) |
+| `markdown.omit_enum_table` | Omits the generated enum values table in markdown docs. | Markdown templates | [Markdown templates](https://github.com/open-telemetry/opentelemetry-weaver-packages/blob/main/templates/docs/markdown/README.md#hiding-pinned-enum-tables) |
+| `value.unbounded_size` | Marks an attribute with unbounded values; renders a size-limit warning and forbids `required` on signals or attribute groups. | Markdown templates, weaver-packages policies | [Defining attributes](#defining-attributes), [Markdown templates](https://github.com/open-telemetry/opentelemetry-weaver-packages/blob/main/templates/docs/markdown/README.md#unbounded-attribute-values) |
+| `enum_fallback` | Names the fallback member ID of an enum (for example, `other` on `error.type`); omits the enum values table when the fallback is the only active member. | Markdown templates (`/templates/registry/markdown/enum_macros.j2`) | - |
+
+Weaver packages policies also support policy exception annotations when an intentional exception is needed:
+`naming_conventions.policy_exceptions` ([naming policy](https://github.com/open-telemetry/opentelemetry-weaver-packages/blob/main/policies/check/naming_conventions/README.md)),
+`stability.policy_exceptions` ([stability policy](https://github.com/open-telemetry/opentelemetry-weaver-packages/blob/main/policies/check/stability/README.md)),
+and `compatibility.policy_exceptions` ([backwards-compatibility policy](https://github.com/open-telemetry/opentelemetry-weaver-packages/blob/main/policies/check/backwards-compatibility/README.md)).
 
 ## Modifying conventions
 
