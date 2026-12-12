@@ -249,6 +249,8 @@ groups:
     type: metric
     metric_name: vcs.contributor.count
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     brief: 'The number of unique contributors to a repository.'

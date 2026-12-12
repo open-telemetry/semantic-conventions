@@ -69,6 +69,8 @@ groups:
     type: metric
     metric_name: system.cpu.utilization
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     stability: development
@@ -120,6 +122,8 @@ groups:
     type: metric
     metric_name: system.memory.limit
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     stability: development
@@ -311,6 +315,8 @@ groups:
     type: metric
     metric_name: system.disk.limit
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     stability: development
@@ -372,6 +378,8 @@ groups:
     type: metric
     metric_name: system.filesystem.limit
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     stability: development
@@ -575,6 +583,8 @@ groups:
     type: metric
     metric_name: system.memory.linux.free
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     stability: development
@@ -593,6 +603,8 @@ groups:
     type: metric
     metric_name: system.memory.linux.buffers
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     stability: development
@@ -610,6 +622,8 @@ groups:
     type: metric
     metric_name: system.memory.linux.cached
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     stability: development
@@ -628,6 +642,8 @@ groups:
     type: metric
     metric_name: system.memory.linux.shared
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     stability: development
@@ -756,6 +772,8 @@ groups:
     type: metric
     metric_name: system.cpu.linux.pressure.some_time
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     stability: development
@@ -773,6 +791,8 @@ groups:
     type: metric
     metric_name: system.io.linux.pressure.some_time
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     stability: development
@@ -788,6 +808,8 @@ groups:
     type: metric
     metric_name: system.io.linux.pressure.full_time
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     stability: development
@@ -805,6 +827,8 @@ groups:
     type: metric
     metric_name: system.irq.linux.pressure.full_time
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     stability: development
@@ -822,6 +846,8 @@ groups:
     type: metric
     metric_name: system.memory.linux.pressure.some_time
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     stability: development
@@ -837,6 +863,8 @@ groups:
     type: metric
     metric_name: system.memory.linux.pressure.full_time
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     stability: development
