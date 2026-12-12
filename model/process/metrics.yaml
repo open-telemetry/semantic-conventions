@@ -25,6 +25,8 @@ groups:
     type: metric
     metric_name: process.cpu.utilization
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     stability: release_candidate
@@ -109,6 +111,8 @@ groups:
     type: metric
     metric_name: process.memory.utilization
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     stability: development
@@ -122,6 +126,8 @@ groups:
     type: metric
     metric_name: process.signals_pending
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     stability: development

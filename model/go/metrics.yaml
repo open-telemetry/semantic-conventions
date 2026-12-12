@@ -74,6 +74,8 @@ groups:
     type: metric
     metric_name: go.memory.gc.cycles
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     brief: "Number of completed GC cycles."
@@ -87,6 +89,8 @@ groups:
     type: metric
     metric_name: go.memory.gc.pause.duration
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     brief: "Distribution of individual GC-related stop-the-world pause latencies. This is the time from deciding to stop the world until the world is started again."
@@ -155,6 +159,8 @@ groups:
     type: metric
     metric_name: go.cpu.time
     annotations:
+      metric_advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     brief: "Estimated CPU time spent by the Go runtime."
