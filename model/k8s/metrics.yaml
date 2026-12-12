@@ -81,7 +81,7 @@ groups:
     entity_associations:
       - k8s.pod
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -97,7 +97,7 @@ groups:
     type: metric
     metric_name: k8s.pod.cpu.limit.desired
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -138,7 +138,7 @@ groups:
     type: metric
     metric_name: k8s.pod.cpu.limit.utilization
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -157,7 +157,7 @@ groups:
     type: metric
     metric_name: k8s.pod.cpu.request.desired
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -198,7 +198,7 @@ groups:
     type: metric
     metric_name: k8s.pod.cpu.request.utilization
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -303,7 +303,7 @@ groups:
     type: metric
     metric_name: k8s.pod.memory.limit.desired
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -344,7 +344,7 @@ groups:
     type: metric
     metric_name: k8s.pod.memory.request.desired
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -385,7 +385,7 @@ groups:
     type: metric
     metric_name: k8s.pod.memory.limit.utilization
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -405,7 +405,7 @@ groups:
     type: metric
     metric_name: k8s.pod.memory.request.utilization
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -888,7 +888,7 @@ groups:
     type: metric
     metric_name: k8s.node.cpu.usage
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -1485,7 +1485,7 @@ groups:
     type: metric
     metric_name: k8s.hpa.metric.target.cpu.value
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
     stability: development
     brief: "Target value for CPU resource in HPA config."
@@ -1508,7 +1508,7 @@ groups:
     type: metric
     metric_name: k8s.hpa.metric.target.cpu.average_value
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
     stability: development
     brief: "Target average value for CPU resource in HPA config."
@@ -1531,7 +1531,7 @@ groups:
     type: metric
     metric_name: k8s.hpa.metric.target.cpu.average_utilization
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
     stability: development
     brief: "Target average utilization, in percentage, for CPU resource in HPA config."
@@ -1729,7 +1729,7 @@ groups:
     type: metric
     metric_name: k8s.container.cpu.limit.desired
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -1767,7 +1767,7 @@ groups:
     type: metric
     metric_name: k8s.container.cpu.limit.utilization
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -1786,7 +1786,7 @@ groups:
     type: metric
     metric_name: k8s.container.cpu.request.desired
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -1824,7 +1824,7 @@ groups:
     type: metric
     metric_name: k8s.container.cpu.request.utilization
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -1844,7 +1844,7 @@ groups:
     type: metric
     metric_name: k8s.container.memory.limit.desired
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -1882,7 +1882,7 @@ groups:
     type: metric
     metric_name: k8s.container.memory.limit.utilization
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -1902,7 +1902,7 @@ groups:
     type: metric
     metric_name: k8s.container.memory.request.desired
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -1940,7 +1940,7 @@ groups:
     type: metric
     metric_name: k8s.container.memory.request.utilization
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -2474,7 +2474,7 @@ groups:
     type: metric
     metric_name: k8s.service.endpoint.count
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -2515,7 +2515,7 @@ groups:
     type: metric
     metric_name: k8s.service.load_balancer.ingress.count
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int

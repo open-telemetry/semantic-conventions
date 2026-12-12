@@ -25,7 +25,7 @@ groups:
     type: metric
     metric_name: process.cpu.utilization
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -111,7 +111,7 @@ groups:
     type: metric
     metric_name: process.memory.utilization
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -126,7 +126,7 @@ groups:
     type: metric
     metric_name: process.signals_pending
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int

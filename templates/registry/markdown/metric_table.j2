@@ -2,7 +2,7 @@
 {% import 'notes.j2' as notes %}
 {% import 'metric_macros.j2' as metrics %}
 {% import 'entity_macros.j2' as entities %}
-{% macro generate(group, entity_registry) %}{% if group.annotations is defined and group.annotations.metric_advisory is defined and group.annotations.metric_advisory.opt_in %}This metric is [opt-in](/docs/general/signal-requirement-level.md#opt-in).
+{% macro generate(group, entity_registry) %}{% if group.annotations is defined and group.annotations.advisory is defined and group.annotations.advisory.opt_in %}This metric is [opt-in](/docs/general/signal-requirement-level.md#opt-in).
 
 {% endif %}| Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |

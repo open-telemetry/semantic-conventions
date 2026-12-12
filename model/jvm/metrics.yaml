@@ -166,7 +166,7 @@ groups:
     type: metric
     metric_name: jvm.file_descriptor.count
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -179,7 +179,7 @@ groups:
     type: metric
     metric_name: jvm.file_descriptor.limit
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int

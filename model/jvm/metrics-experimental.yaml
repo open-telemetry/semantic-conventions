@@ -15,7 +15,7 @@ groups:
     type: metric
     metric_name: jvm.system.cpu.utilization
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -33,7 +33,7 @@ groups:
     type: metric
     metric_name: jvm.system.cpu.load_1m
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double

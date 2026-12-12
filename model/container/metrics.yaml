@@ -70,7 +70,7 @@ groups:
     type: metric
     metric_name: container.cpu.usage
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -98,7 +98,7 @@ groups:
     type: metric
     metric_name: container.memory.usage
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -124,7 +124,7 @@ groups:
     metric_name: container.memory.available
     stability: release_candidate
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -154,7 +154,7 @@ groups:
       - container
     brief: "Container memory RSS."
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -174,7 +174,7 @@ groups:
     metric_name: container.memory.working_set
     stability: release_candidate
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -200,7 +200,7 @@ groups:
     metric_name: container.paging.faults
     stability: release_candidate
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -235,7 +235,7 @@ groups:
     type: metric
     metric_name: container.disk.io
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -257,7 +257,7 @@ groups:
     type: metric
     metric_name: container.network.io
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int

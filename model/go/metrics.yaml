@@ -74,7 +74,7 @@ groups:
     type: metric
     metric_name: go.memory.gc.cycles
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -89,7 +89,7 @@ groups:
     type: metric
     metric_name: go.memory.gc.pause.duration
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -159,7 +159,7 @@ groups:
     type: metric
     metric_name: go.cpu.time
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double

@@ -3,7 +3,7 @@ groups:
     type: metric
     metric_name: dns.lookup.duration
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double

@@ -54,7 +54,7 @@ groups:
     type: metric
     metric_name: http.server.active_requests
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -93,7 +93,7 @@ groups:
     type: metric
     metric_name: http.server.request.body.size
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -111,7 +111,7 @@ groups:
     type: metric
     metric_name: http.server.response.body.size
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -141,7 +141,7 @@ groups:
     type: metric
     metric_name: http.client.request.body.size
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -159,7 +159,7 @@ groups:
     type: metric
     metric_name: http.client.response.body.size
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -177,7 +177,7 @@ groups:
     type: metric
     metric_name: http.client.open_connections
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
@@ -204,7 +204,7 @@ groups:
     type: metric
     metric_name: http.client.connection.duration
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: double
@@ -229,7 +229,7 @@ groups:
     type: metric
     metric_name: http.client.active_requests
     annotations:
-      metric_advisory:
+      advisory:
         opt_in: true
       code_generation:
         metric_value_type: int
