@@ -1,0 +1,7 @@
+change_type: enhancement
+component: general
+note: Expand opt-in signal requirement level to cover SDK configuration and annotate opt-in metrics with `metric_advisory.opt_in`.
+issues: [4236, 4465]
+subtext: |
+  Recommend using the Metrics API `OptIn` advisory parameter for SDK-level enablement when available,
+  and add `annotations.metric_advisory.opt_in: true` to opt-in metric definitions in the model.
