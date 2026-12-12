@@ -7,8 +7,8 @@
 {%- import 'entity_macros.j2' as entity -%}
 {%- import 'span_macros.j2' as span -%}
 {%- import 'stability.j2' as stability %}
-{%- set attribute_registry_base_url=params.registry_base_url~"attributes" %}
-{%- set entity_registry_base_url=params.registry_base_url~"entities" %}
+{%- set attribute_registry_base_url=params.registry_base_url %}
+{%- set entity_registry_base_url=params.registry_base_url %}
 
 {% macro generate_event(group) -%}
 {{ event.header(group) }}{{ generate_attributes(group) }}{{ event.body(group.body) }}{% endmacro -%}

@@ -70,7 +70,7 @@ It is strongly recommended to prototype proposed conventions in one or more inst
 
 #### Defining attributes
 
-Reuse existing attributes when possible. Look through [existing conventions](/docs/registry/attributes/) for similar areas,
+Reuse existing attributes when possible. Look through [existing conventions](/docs/registry/README.md) for similar areas,
 check out [common attributes](/docs/general/attributes.md).
 Semantic conventions authors are encouraged to use attributes from different namespaces.
 
@@ -480,7 +480,7 @@ See the [general metrics guidelines](/docs/general/metrics.md#general-guidelines
 - Attributes should have low cardinality. Record high-cardinality identifiers and
   unbounded values, such as user, session or request IDs, full URLs, raw paths, or
   free-form messages, on spans or events instead.
-- Reuse [registry](/docs/registry/attributes/README.md) attributes with the same
+- Reuse [registry](/docs/registry/README.md) attributes with the same
   meaning they have on spans and other signals.
 - Specify a [requirement level](/docs/general/attribute-requirement-level.md) for each
   attribute. Attributes that may have high cardinality, including attacker-controlled

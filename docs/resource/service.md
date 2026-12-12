@@ -62,12 +62,12 @@ between them. Additionally, there's a single database instance.
 
 | Role | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Identity | [`service.name`](/docs/registry/attributes/service.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Logical name of the service. [1] | `shoppingcart` |
-| Description | [`service.criticality`](/docs/registry/attributes/service.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | The operational criticality of the service. [2] | `critical`; `high`; `medium`; `low` [(see more)](#service-criticality-values) |
-| Description | [`service.version`](/docs/registry/attributes/service.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | The version string of the service component. The format is not defined by these conventions. | `2.0.0`; `a01dbef8a` |
+| Identity | [`service.name`](/docs/registry/service/README.md#service.name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Logical name of the service. [1] | `shoppingcart` |
+| Description | [`service.criticality`](/docs/registry/service/README.md#service.criticality) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | The operational criticality of the service. [2] | `critical`; `high`; `medium`; `low` [(see more)](#service-criticality-values) |
+| Description | [`service.version`](/docs/registry/service/README.md#service.version) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | The version string of the service component. The format is not defined by these conventions. | `2.0.0`; `a01dbef8a` |
 
 **[1] `service.name`:** MUST be the same for all instances of horizontally scaled services. If the value was not specified, SDKs MUST fallback to `unknown_service:` concatenated with the process executable name, e.g. `unknown_service:bash`. If the process executable name is not available, the value MUST be set to `unknown_service`.
-The process executable name is the name of the process executable, the same value as described by the [`process.executable.name`](process.md) resource attribute.
+The process executable name is the name of the process executable, the same value as described by the [`process.executable.name`](/docs/registry/process/README.md#process.executable.name) resource attribute.
 
 **[2] `service.criticality`:** Application developers are encouraged to set `service.criticality` to express the operational importance of their services. Telemetry consumers MAY use this attribute to optimize telemetry collection or improve user experience.
 
@@ -112,9 +112,9 @@ The process executable name is the name of the process executable, the same valu
 
 | Role | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Identity | [`service.instance.id`](/docs/registry/attributes/service.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | The string ID of the service instance. [1] | `627cc493-f310-47de-96bd-71410b7dec09` |
-| Description | [`service.instance.cost_center.id`](/docs/registry/attributes/service.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Identifier of the cost center associated with the service instance. [2] | `94002`; `111111111111`; `cc-eng-402`; `acc-83921` |
-| Description | [`service.instance.cost_center.name`](/docs/registry/attributes/service.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Name of the cost center associated with the service instance. [3] | `engineering-platform`; `marketing-campaigns`; `research-and-development` |
+| Identity | [`service.instance.id`](/docs/registry/service/README.md#service.instance.id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | The string ID of the service instance. [1] | `627cc493-f310-47de-96bd-71410b7dec09` |
+| Description | [`service.instance.cost_center.id`](/docs/registry/service/README.md#service.instance.cost_center.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Identifier of the cost center associated with the service instance. [2] | `94002`; `111111111111`; `cc-eng-402`; `acc-83921` |
+| Description | [`service.instance.cost_center.name`](/docs/registry/service/README.md#service.instance.cost_center.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Name of the cost center associated with the service instance. [3] | `engineering-platform`; `marketing-campaigns`; `research-and-development` |
 
 **[1] `service.instance.id`:** MUST be unique for each instance of the same `service.namespace,service.name` pair (in other words
 `service.namespace,service.name,service.instance.id` triplet MUST be globally unique). The ID helps to
@@ -167,7 +167,7 @@ port.
 
 | Role | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Identity | [`service.namespace`](/docs/registry/attributes/service.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | A namespace for `service.name`. [1] | `Shop` |
+| Identity | [`service.namespace`](/docs/registry/service/README.md#service.namespace) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | A namespace for `service.name`. [1] | `Shop` |
 
 **[1] `service.namespace`:** A string value having a meaning that helps to distinguish a group of services, for example the team name that owns a group of services. `service.name` is expected to be unique within the same namespace. If `service.namespace` is not specified in the Resource then `service.name` is expected to be unique for all services that have no explicit namespace defined (so the empty/unspecified namespace is simply one more valid namespace). Zero-length namespace string is assumed equal to unspecified namespace.
 <!-- prettier-ignore-end -->

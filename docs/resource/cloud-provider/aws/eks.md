@@ -7,10 +7,10 @@ linkTitle: EKS
 **Status**: [Development][DocumentStatus]
 
 An AWS Elastic Kubernetes Service (EKS) cluster is represented by the
-[`k8s.cluster`](/docs/registry/entities/k8s.md#k8s-cluster) entity.
+[`k8s.cluster`](/docs/registry/k8s/entities.md#k8scluster) entity.
 
 Its ARN MAY be reported using the
-[`aws.eks.cluster.arn`](/docs/registry/attributes/aws.md#aws-eks-cluster-arn) resource attribute.
+[`aws.eks.cluster.arn`](/docs/registry/aws/README.md#aws.eks.cluster.arn) resource attribute.
 
 <!-- TODO: https://github.com/open-telemetry/semantic-conventions/issues/4303 - decide if aws.eks.cluster.arn is modeled as cloud.resource_id or needs an individual entity -->
 

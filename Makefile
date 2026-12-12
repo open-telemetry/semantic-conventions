@@ -191,7 +191,7 @@ table-generation:
 		--mount 'type=bind,source=$(PWD)/docs,target=/home/weaver/target' \
 		$(WEAVER_CONTAINER) registry update-markdown \
 		--registry=/home/weaver/source \
-		--param registry_base_url=/docs/registry/ \
+		--param registry_base_url=/docs/registry \
 		--templates=/home/weaver/templates \
 		--target=markdown \
 		/home/weaver/target
@@ -201,18 +201,45 @@ table-generation:
 attribute-registry-generation: registry-generation
 
 
-# Generate registry markdown (attributes, etc.).
+# Shared templates and policies from opentelemetry-weaver-packages.
+# TODO: use tag and add it to renovate once https://github.com/open-telemetry/opentelemetry-weaver-packages/issues/107 is resolved.
+WEAVER_PACKAGES_REPO=https://github.com/open-telemetry/opentelemetry-weaver-packages.git@d3d75ce03d8217c0e8fe9373c539d1173018a789
+
+# Generate registry markdown (attribute and entity pages from weaver-packages,
+# plus cross-namespace index pages from templates/registry/index).
+# The output folder is wiped first so pages of removed namespaces don't linger.
 .PHONY: registry-generation
 registry-generation:
+	find docs/registry -mindepth 1 -delete
+	$(DOCKER_RUN) --rm \
+		$(DOCKER_USER_IS_HOST_USER_ARG) \
+		--env USER=weaver \
+		--env HOME=/home/weaver \
+		-v $(shell mktemp -d):/home/weaver/.weaver \
+		--mount 'type=bind,source=$(PWD)/model,target=/home/weaver/source,readonly' \
+		--mount 'type=bind,source=$(PWD)/.weaver.toml,target=/home/weaver/.weaver.toml,readonly' \
+		--mount 'type=bind,source=$(PWD)/templates/registry/registry-params.yaml,target=/home/weaver/registry-params.yaml,readonly' \
+		--mount 'type=bind,source=$(PWD)/docs,target=/home/weaver/target' \
+		$(WEAVER_CONTAINER) registry generate \
+		  --v2 \
+		  --registry=/home/weaver/source \
+		  --templates="$(WEAVER_PACKAGES_REPO)[templates/docs]" \
+		  --params=/home/weaver/registry-params.yaml \
+		  markdown \
+		  /home/weaver/target/registry/
 	$(DOCKER_RUN) --rm \
 		$(DOCKER_USER_IS_HOST_USER_ARG) \
 		--mount 'type=bind,source=$(PWD)/templates,target=/home/weaver/templates,readonly' \
 		--mount 'type=bind,source=$(PWD)/model,target=/home/weaver/source,readonly' \
+		--mount 'type=bind,source=$(PWD)/.weaver.toml,target=/home/weaver/.weaver.toml,readonly' \
+		--mount 'type=bind,source=$(PWD)/templates/registry/registry-params.yaml,target=/home/weaver/registry-params.yaml,readonly' \
 		--mount 'type=bind,source=$(PWD)/docs,target=/home/weaver/target' \
 		$(WEAVER_CONTAINER) registry generate \
+		  --v2 \
 		  --registry=/home/weaver/source \
 		  --templates=/home/weaver/templates \
-		  markdown \
+		  --params=/home/weaver/registry-params.yaml \
+		  index \
 		  /home/weaver/target/registry/
 
 # Check if current markdown tables differ from the ones that would be generated from YAML definitions (weaver).
@@ -226,7 +253,7 @@ table-check:
 		--mount 'type=bind,source=$(PWD)/docs,target=/home/weaver/target,readonly' \
 		$(WEAVER_CONTAINER) registry update-markdown \
 		--registry=/home/weaver/source \
-		--param registry_base_url=/docs/registry/ \
+		--param registry_base_url=/docs/registry \
 		--templates=/home/weaver/templates \
 		--target=markdown \
 		--dry-run=true \
@@ -307,9 +334,6 @@ LATEST_RELEASED_SEMCONV_VERSION := $(shell git ls-remote --tags https://github.c
 # Most semantic-convention check policies live in the opentelemetry-weaver-packages
 # repository (see https://github.com/open-telemetry/opentelemetry-weaver-packages/tree/main/policies/check).
 # Only checks that are NOT provided upstream are kept locally under ./policies (see policies/README.md).
-#
-# TODO: use tag and add it to renovate once weaver-packages is released.
-WEAVER_PACKAGES_REPO=https://github.com/open-telemetry/opentelemetry-weaver-packages.git@de1850842ad02d2862545f37f8c5c53b5b77376a
 .PHONY: check-policies
 check-policies:
 	$(DOCKER_RUN) --rm \

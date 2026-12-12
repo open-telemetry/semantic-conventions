@@ -165,7 +165,7 @@
 - `k8s`: Add `k8s.node.pid.usage` and `k8s.node.pid.limit` metrics to track Kubernetes node PID limit and usage. ([#3864](https://github.com/open-telemetry/semantic-conventions/issues/3864))
 - `log`: Remove `docs/general/logs.md` and attribute groups covered there (`log.record`, `attributes.log`, and `attributes.log.file`) in favor of attributes defined in the registry.
  ([#4083](https://github.com/open-telemetry/semantic-conventions/issues/4083))
-- `network`: Remove the network connection and carrier attributes section from `docs/general/attributes.md`. The `network.carrier.*` and `network.connection.*` attributes remain available in the [attribute registry](/docs/registry/attributes/network.md).
+- `network`: Remove the network connection and carrier attributes section from `docs/general/attributes.md`. The `network.carrier.*` and `network.connection.*` attributes remain available in the [attribute registry](/docs/registry/network/README.md).
  ([#4048](https://github.com/open-telemetry/semantic-conventions/issues/4048))
 - `network`: Add guidance for choosing between `client.*` / `server.*`, `source.*` / `destination.*`, and `network.local.*` / `network.peer.*` in a dedicated Network document (`docs/network/choosing-network-attributes.md`).
  ([#3947](https://github.com/open-telemetry/semantic-conventions/issues/3947), [#1721](https://github.com/open-telemetry/semantic-conventions/issues/1721))
