@@ -34,8 +34,8 @@ Instrumentations MAY offer a configuration option to disable Recommended signals
 ## Opt-In
 
 Instrumentations SHOULD emit the signal if and only if enabled via
-instrumentation or SDK configuration. Instrumentations that don't support
-configuration MUST NOT emit `Opt-In` signals.
+instrumentation or SDK configuration. When neither is supported,
+instrumentations MUST NOT emit `Opt-In` signals.
 
 For metrics, instrumentations SHOULD use the [`OptIn` advisory parameter][OptIn]
 for SDK-level enablement when the API is available.
