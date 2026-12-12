@@ -33,6 +33,8 @@ groups:
     name: host.cpu
     brief: >
       A host's CPU information
+    note: >
+      This entity is [opt-in](/docs/general/signal-requirement-level.md#opt-in).
     attributes:
       - ref: host.cpu.vendor.id
         role: identifying

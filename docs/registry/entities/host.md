@@ -113,6 +113,8 @@ conforms to the properties stated above.
 
 **Description:** A host's CPU information
 
+This entity is [opt-in](/docs/general/signal-requirement-level.md#opt-in).
+
 **Attributes:**
 
 | Role | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |

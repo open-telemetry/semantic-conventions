@@ -58,6 +58,8 @@ between them. Additionally, there's a single database instance.
 
 **Description:** A logical unit of an application or system that performs a specific function.
 
+Examples include a microservice, a database, or a Kubernetes deployment.
+
 **Attributes:**
 
 | Role | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
@@ -107,6 +109,8 @@ The process executable name is the name of the process executable, the same valu
 **type:** `service.instance`
 
 **Description:** A unique instance of a logical service.
+
+For example, a container that is part of a Kubernetes deployment that offers a service.
 
 **Attributes:**
 
