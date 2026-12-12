@@ -62,3 +62,34 @@ groups:
           Value SHOULD match the specific CPU class reported by the Go runtime under `/cpu/classes/...`.
           The list of possible values is subject to change with the Go version used.
         examples: ["gc/pause", "gc/mark/assist"]
+
+      - id: go.goroutine.state
+        stability: development
+        type:
+          members:
+            - id: running
+              value: 'running'
+              brief: 'State of a goroutine currently executing.'
+              note: >
+                Corresponds to `/sched/goroutines/running:goroutines`.
+              stability: development
+            - id: runnable
+              value: 'runnable'
+              brief: 'State of a goroutine ready to execute, but not executing.'
+              note: >
+                Corresponds to `/sched/goroutines/runnable:goroutines`.
+              stability: development
+            - id: waiting
+              value: 'waiting'
+              brief: 'State of a goroutine waiting on a resource (I/O or synchronization primitives).'
+              note: >
+                Corresponds to `/sched/goroutines/waiting:goroutines`.
+              stability: development
+            - id: not_in_go
+              value: 'not_in_go'
+              brief: 'State of a goroutine running or blocked in a system call or cgo call.'
+              note: >
+                Corresponds to `/sched/goroutines/not-in-go:goroutines`.
+              stability: development
+        brief: The state of a goroutine.
+        examples: ["running", "waiting"]
