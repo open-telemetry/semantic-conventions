@@ -115,6 +115,7 @@ the `.git` extension.
 | `gitea` | [Gitea](https://gitea.io) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 | `github` | [GitHub](https://github.com) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 | `gitlab` | [GitLab](https://gitlab.com) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+| `gittea` | Deprecated, use `gitea` instead. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid)<br>Replaced by `gitea`. |
 
 <a id="vcs.ref.base.type-values"></a>
 

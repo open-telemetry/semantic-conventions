@@ -142,6 +142,7 @@ Attributes defined in the `aspnetcore` namespace. Application developers are enc
 | Value | Description | Stability |
 | --- | --- | --- |
 | `_OTHER` | Any update type that the instrumentation has no prior knowledge of. | ![Development](https://img.shields.io/badge/-development-blue) |
+| `access_failed` | Deprecated, use `increment_access_failed` instead. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `increment_access_failed`. |
 | `add_claims` | Identity user claims added. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `add_login` | Identity user login added. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `add_or_update_passkey` | Identity user passkey added or updated. | ![Development](https://img.shields.io/badge/-development-blue) |
@@ -165,15 +166,18 @@ Attributes defined in the `aspnetcore` namespace. Application developers are enc
 | `reset_access_failed_count` | Identity user access failure count reset. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `reset_authenticator_key` | Identity user authenticator key reset. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `reset_password` | Identity user password reset. | ![Development](https://img.shields.io/badge/-development-blue) |
+| `security_stamp` | Deprecated, use `update_security_stamp` instead. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `update_security_stamp`. |
 | `set_authentication_token` | Identity user authentication token set. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `set_email` | Identity user email set. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `set_lockout_enabled` | Identity user lockout enabled or disabled. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `set_lockout_end_date` | Identity user lockout end date set. | ![Development](https://img.shields.io/badge/-development-blue) |
+| `set_passkey` | Deprecated, use `add_or_update_passkey` instead. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `add_or_update_passkey`. |
 | `set_phone_number` | Identity user phone number set. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `set_two_factor_enabled` | Identity user two-factor authentication enabled or disabled. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `set_user_name` | Identity username set. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `update` | Identity user updated. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `update_security_stamp` | Identity user security stamp updated. | ![Development](https://img.shields.io/badge/-development-blue) |
+| `user_name` | Deprecated, use `set_user_name` instead. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `set_user_name`. |
 
 <a id="aspnetcore.rate_limiting.result-values"></a>
 

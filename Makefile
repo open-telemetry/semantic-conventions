@@ -203,7 +203,7 @@ attribute-registry-generation: registry-generation
 
 # Shared templates and policies from opentelemetry-weaver-packages.
 # TODO: use tag and add it to renovate once https://github.com/open-telemetry/opentelemetry-weaver-packages/issues/107 is resolved.
-WEAVER_PACKAGES_REPO=https://github.com/open-telemetry/opentelemetry-weaver-packages.git@d3d75ce03d8217c0e8fe9373c539d1173018a789
+WEAVER_PACKAGES_REPO=https://github.com/open-telemetry/opentelemetry-weaver-packages.git@0864f4311f6832fdf1099a019b102ea1f7bd666a
 
 # Generate registry markdown (attribute and entity pages from weaver-packages,
 # plus cross-namespace index pages from templates/registry/index).

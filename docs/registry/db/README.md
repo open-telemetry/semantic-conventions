@@ -325,9 +325,12 @@ then that stored procedure name SHOULD be used.
 | Value | Description | Stability |
 | --- | --- | --- |
 | `adabas` | Adabas (Adaptable Database System) | ![Development](https://img.shields.io/badge/-development-blue) |
+| `cache` | Deprecated, use `intersystems_cache` instead. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `intersystems_cache`. |
 | `cassandra` | Apache Cassandra | ![Development](https://img.shields.io/badge/-development-blue) |
 | `clickhouse` | ClickHouse | ![Development](https://img.shields.io/badge/-development-blue) |
+| `cloudscape` | Deprecated, use `other_sql` instead. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `other_sql`. |
 | `cockroachdb` | CockroachDB | ![Development](https://img.shields.io/badge/-development-blue) |
+| `coldfusion` | Deprecated, no replacement at this time. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Obsoleted. |
 | `cosmosdb` | Microsoft Azure Cosmos DB | ![Development](https://img.shields.io/badge/-development-blue) |
 | `couchbase` | Couchbase | ![Development](https://img.shields.io/badge/-development-blue) |
 | `couchdb` | CouchDB | ![Development](https://img.shields.io/badge/-development-blue) |
@@ -338,6 +341,7 @@ then that stored procedure name SHOULD be used.
 | `elasticsearch` | Elasticsearch | ![Development](https://img.shields.io/badge/-development-blue) |
 | `filemaker` | FileMaker | ![Development](https://img.shields.io/badge/-development-blue) |
 | `firebird` | Firebird | ![Development](https://img.shields.io/badge/-development-blue) |
+| `firstsql` | Deprecated, use `other_sql` instead. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `other_sql`. |
 | `geode` | Apache Geode | ![Development](https://img.shields.io/badge/-development-blue) |
 | `h2` | H2 | ![Development](https://img.shields.io/badge/-development-blue) |
 | `hanadb` | SAP HANA | ![Development](https://img.shields.io/badge/-development-blue) |
@@ -355,6 +359,7 @@ then that stored procedure name SHOULD be used.
 | `memcached` | Memcached | ![Development](https://img.shields.io/badge/-development-blue) |
 | `mongodb` | MongoDB | ![Development](https://img.shields.io/badge/-development-blue) |
 | `mssql` | Microsoft SQL Server | ![Development](https://img.shields.io/badge/-development-blue) |
+| `mssqlcompact` | Deprecated, Microsoft SQL Server Compact is discontinued. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `other_sql`. |
 | `mysql` | MySQL | ![Development](https://img.shields.io/badge/-development-blue) |
 | `neo4j` | Neo4j | ![Development](https://img.shields.io/badge/-development-blue) |
 | `netezza` | Netezza | ![Development](https://img.shields.io/badge/-development-blue) |

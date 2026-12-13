@@ -25,6 +25,7 @@ Attributes defined in the `cpu` namespace. Application developers are encouraged
 | `idle` | Idle | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 | `interrupt` | Interrupt | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 | `iowait` | IO Wait | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+| `kernel` | Deprecated. Use `system` instead. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid)<br>Replaced by `system`. |
 | `nice` | Nice | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 | `steal` | Steal | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 | `system` | System | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |

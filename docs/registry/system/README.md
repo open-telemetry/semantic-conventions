@@ -73,6 +73,10 @@ Attributes defined in the `system` namespace. Application developers are encoura
 | Value | Description | Stability |
 | --- | --- | --- |
 | `available` | An estimate of how much memory is available for starting new applications, without causing swapping. [[1]](#note-1) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+| `buffers` | buffers | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Removed, report memory usage with the `used` and `available` states instead, or the Linux-specific `system.memory.linux.buffers` metric. |
+| `cached` | cached | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Removed, report memory usage with the `used` and `available` states instead, or the Linux-specific `system.memory.linux.cached` metric. |
+| `free` | free | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Removed, report memory usage with the `used` and `available` states instead, or the Linux-specific `system.memory.linux.free` metric. |
+| `shared` | shared | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Removed, report shared memory usage with `metric.system.memory.linux.shared` metric |
 | `used` | Actual used virtual memory in bytes. [[2]](#note-2) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 
 <a id="note-1"></a>**[1]:** Calculation based on the operating system metrics. On Linux, this corresponds to "MemAvailable" from /proc/meminfo.

@@ -61,5 +61,8 @@ The set of reported spaces depends on the V8 version the runtime embeds.
 | `Immediate` | Active `setImmediate` callbacks. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `TCPServerWrap` | Active TCP Servers. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `TCPSocketWrap` | Active TCP connections. | ![Development](https://img.shields.io/badge/-development-blue) |
+| `TCPWrap` | Deprecated. Use `TCPSocketWrap` instead. [[3]](#note-3) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `tcpsocketwrap`. |
 | `Timeout` | Active `setTimeout` or `setInterval` timers. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `TTYWrap` | Active Terminal I/O (stdin/stdout). | ![Development](https://img.shields.io/badge/-development-blue) |
+
+<a id="note-3"></a>**[3]:** `process.getActiveResourcesInfo()` has never returned this value: for active TCP connections it reports `TCPSocketWrap`.
