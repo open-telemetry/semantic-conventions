@@ -1531,6 +1531,8 @@ groups:
     type: metric
     metric_name: k8s.hpa.metric.target.cpu.average_utilization
     annotations:
+      code_generation:
+        metric_value_type: double
       advisory:
         opt_in: true
     stability: development
