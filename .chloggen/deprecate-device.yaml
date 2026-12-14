@@ -4,4 +4,4 @@ note: Deprecate the device conventions in core in favor of the client-side regis
 issues: [4308]
 subtext: |
   The definitions remain available in core but are excluded from dependency resolution.
-  Use the active definitions in https://github.com/open-telemetry/semantic-conventions-client-side.
+  Use the active definitions in [semantic-conventions-client-side](https://github.com/open-telemetry/semantic-conventions-client-side).
