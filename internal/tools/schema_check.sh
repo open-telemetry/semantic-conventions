@@ -111,7 +111,13 @@ for file in $schemas_dir/semconv-dev/*; do
   fi
 
   # The URL may be on the same line or folded onto the next one (`>-`) by the YAML serializer.
-  if ! tr '\n' ' ' < "$file" | grep -Eq "(^| )resolved_registry_uri: +(>-? +)?https://"; then
+  # Only a top-level key counts: commented-out or nested keys must not match.
+  if ! awk '
+    folded { ok = ($0 ~ /^[[:space:]]+https:\/\//); exit }
+    /^resolved_registry_uri: +https:\/\// { ok = 1; exit }
+    /^resolved_registry_uri: +[>|][-+]?[[:space:]]*$/ { folded = 1 }
+    END { exit !ok }
+  ' "$file"; then
     echo "FAILED: resolved_registry_uri is not found in $file"
     exit 2
   fi
