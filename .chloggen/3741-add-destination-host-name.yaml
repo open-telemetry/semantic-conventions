@@ -1,0 +1,4 @@
+change_type: enhancement
+component: destination
+note: Add the `destination.host.name` attribute for the hostname associated with the observed destination endpoint.
+issues: [3741]
