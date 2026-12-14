@@ -373,8 +373,9 @@ eviction under memory pressure (see `k8s.pod.memory.working_set`).
 **Note:** The old container CPU and memory utilization metrics are computed against the container
 limits/requests defined in the Pod spec. The new metrics use the current container limit/request, as reported by
 [ContainerStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#containerstatus-v1-core).
-The two can differ while or after a container's resources are
-[resized in place](https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/).
+The two can differ while a container's resources are being
+[resized in place](https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/)
+(or if a resize is deferred or infeasible).
 
 ### K8s ResourceQuota metrics
 
@@ -502,9 +503,11 @@ The changes in their metrics are the following:
 
 **Note:** The old metrics are computed against the sum of the Pod's container limits/requests and are
 not emitted if any container is missing one. The new metrics use the Pod level value, as reported by
-[PodStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#podstatus-v1-core),
-and are emitted whenever PodStatus reports one. This means the new metrics can appear for Pods that had no
-old metric.
+[PodStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#podstatus-v1-core).
+The new metrics can appear for Pods that had no old metric, for example Pods with Pod level resources or
+Pods where only some containers set a request. They can also be missing where the old metric was emitted:
+`PodStatus.resources` is only populated by default from K8s 1.36, so on K8s 1.35 and earlier the new metrics
+are not emitted unless the `InPlacePodLevelResourcesVerticalScaling` feature gate is enabled.
 
 **Note:** SemConv additionally defines `k8s.pod.cpu.limit.desired`, `k8s.pod.cpu.limit.current`,
 `k8s.pod.cpu.request.desired` and `k8s.pod.cpu.request.current`, which have no equivalent in the old Collector metrics.
@@ -538,9 +541,11 @@ memory working set (`k8s.pod.memory.working_set`) as the numerator, since the wo
 `inactive_file` from memory usage and is used by the kubelet when ranking Pods for eviction under memory pressure (see
 [opentelemetry-collector-contrib#40444](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/40444)).
 The new metrics use the Pod level value as the denominator, as reported by
-[PodStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#podstatus-v1-core),
-and are emitted whenever PodStatus reports one. This means the new metrics can appear for Pods that had no
-old metric.
+[PodStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#podstatus-v1-core).
+The new metrics can appear for Pods that had no old metric, for example Pods with Pod level resources or
+Pods where only some containers set a request. They can also be missing where the old metric was emitted:
+`PodStatus.resources` is only populated by default from K8s 1.36, so on K8s 1.35 and earlier the new metrics
+are not emitted unless the `InPlacePodLevelResourcesVerticalScaling` feature gate is enabled.
 
 **Note:** SemConv additionally defines `k8s.pod.memory.limit.desired`, `k8s.pod.memory.limit.current`,
 `k8s.pod.memory.request.desired` and `k8s.pod.memory.request.current`, which have no equivalent in the old Collector metrics.
