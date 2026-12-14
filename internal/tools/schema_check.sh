@@ -110,7 +110,8 @@ for file in $schemas_dir/semconv-dev/*; do
     exit 2
   fi
 
-  if ! grep -q "^resolved_registry_uri: https://" $file; then
+  # The URL may be on the same line or folded onto the next one (`>-`) by the YAML serializer.
+  if ! tr '\n' ' ' < "$file" | grep -Eq "(^| )resolved_registry_uri: +(>-? +)?https://"; then
     echo "FAILED: resolved_registry_uri is not found in $file"
     exit 2
   fi
