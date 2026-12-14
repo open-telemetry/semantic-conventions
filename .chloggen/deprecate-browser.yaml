@@ -4,4 +4,4 @@ note: Deprecate the browser conventions in core in favor of `open-telemetry/sema
 issues: [4337]
 subtext: |
   The definitions remain available in core but are excluded from dependency resolution.
-  Use the active definitions in <https://github.com/open-telemetry/semantic-conventions-client-side>.
+  Use the active definitions in [semantic-conventions-client-side](https://github.com/open-telemetry/semantic-conventions-client-side).
