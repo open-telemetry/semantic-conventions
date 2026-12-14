@@ -132,7 +132,7 @@ the broker doesn't have such notion, it SHOULD uniquely identify the broker.
 
 **[9] `messaging.operation.type`:** SHOULD be set to `send`.
 
-**[10] `ibm.mq.queue_manager.id`:** The queue manager that accepted the message, which is the queue manager the client is connected to. When the destination is a remote queue definition or a clustered queue, the message may subsequently be routed to a different queue manager, so this identifies the point of ingress rather than the queue manager hosting the queue.
+**[10] `ibm.mq.queue_manager.id`:** The queue manager the client is connected to. For a producer this is the point of ingress: when the destination is a remote queue definition or a clustered queue, the message may subsequently be routed to a different queue manager, so this is not necessarily the queue manager hosting the queue. For a consumer it is the queue manager serving the receive: for IBM MQ for z/OS shared queues the message can be held in a coupling facility and retrieved through any queue manager in the queue sharing group, so this is the servicing queue manager, not necessarily the one that held the message.
 
 **[11] `network.peer.address`:** Semantic conventions for individual messaging systems SHOULD document whether `network.peer.*` attributes are applicable.
 Network peer address and port are important when the application interacts with individual intermediary nodes directly,
@@ -254,7 +254,7 @@ the broker doesn't have such notion, it SHOULD uniquely identify the broker.
 
 **[11] `messaging.operation.type`:** SHOULD be set to `receive`.
 
-**[12] `ibm.mq.queue_manager.id`:** The queue manager the client is connected to, which serves the receive. For IBM MQ for z/OS shared queues the message can be held in a coupling facility and retrieved through any queue manager in the queue sharing group, so this identifies the servicing queue manager, not necessarily the one that held the message.
+**[12] `ibm.mq.queue_manager.id`:** The queue manager the client is connected to. For a producer this is the point of ingress: when the destination is a remote queue definition or a clustered queue, the message may subsequently be routed to a different queue manager, so this is not necessarily the queue manager hosting the queue. For a consumer it is the queue manager serving the receive: for IBM MQ for z/OS shared queues the message can be held in a coupling facility and retrieved through any queue manager in the queue sharing group, so this is the servicing queue manager, not necessarily the one that held the message.
 
 **[13] `network.peer.address`:** Semantic conventions for individual messaging systems SHOULD document whether `network.peer.*` attributes are applicable.
 Network peer address and port are important when the application interacts with individual intermediary nodes directly,
@@ -373,7 +373,7 @@ the broker doesn't have such notion, it SHOULD uniquely identify the broker.
 
 **[9] `messaging.operation.type`:** SHOULD be set to `process`.
 
-**[10] `ibm.mq.queue_manager.id`:** The queue manager the client is connected to, which serves the receive. For IBM MQ for z/OS shared queues the message can be held in a coupling facility and retrieved through any queue manager in the queue sharing group, so this identifies the servicing queue manager, not necessarily the one that held the message.
+**[10] `ibm.mq.queue_manager.id`:** The queue manager the client is connected to. For a producer this is the point of ingress: when the destination is a remote queue definition or a clustered queue, the message may subsequently be routed to a different queue manager, so this is not necessarily the queue manager hosting the queue. For a consumer it is the queue manager serving the receive: for IBM MQ for z/OS shared queues the message can be held in a coupling facility and retrieved through any queue manager in the queue sharing group, so this is the servicing queue manager, not necessarily the one that held the message.
 
 **[11] `server.address`:** Server domain name of the broker if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name.
 
