@@ -19,15 +19,15 @@ To report host metrics, the `system.*` namespace SHOULD be used.
 
 | Role | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Identity | [`host.id`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Unique host ID, determined by the first matching source in the priority order. [1] | `fdbf79e8af94cb7f9e8df36789187052` |
-| Description | [`host.arch`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The CPU architecture the host system is running on. | `amd64`; `arm32`; `arm64` [(see more)](#host-arch-values) |
-| Description | [`host.image.id`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | VM image ID or host OS image ID. For Cloud, this value is from the provider. | `ami-07b06b442921831e5` |
-| Description | [`host.image.name`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Name of the VM image or OS install the host was instantiated from. | `infra-ami-eks-worker-node-7d4ec78312`; `CentOS-8-x86_64-1905` |
-| Description | [`host.image.version`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The version string of the VM image or host OS as defined in [Version Attributes](/docs/resource/README.md#version-attributes). | `0.1` |
-| Description | [`host.name`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Name of the host. On UNIX systems, it may contain what the hostname command returns, or the fully qualified hostname, or another name specified by the user. | `opentelemetry-test` |
-| Description | [`host.type`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Type of host. For Cloud, this must be the machine type. | `n1-standard-1` |
-| Description | [`host.ip`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string[] | Available IP addresses of the host, excluding loopback interfaces. [2] | `["192.168.1.140", "fe80::abc2:4a28:737a:609e"]` |
-| Description | [`host.mac`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string[] | Available MAC addresses of the host, excluding loopback interfaces. [3] | `["AC-DE-48-23-45-67", "AC-DE-48-23-45-67-01-9F"]` |
+| Identity | [`host.id`](/docs/registry/host/README.md#host.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Unique host ID, determined by the first matching source in the priority order. [1] | `fdbf79e8af94cb7f9e8df36789187052` |
+| Description | [`host.arch`](/docs/registry/host/README.md#host.arch) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The CPU architecture the host system is running on. | `amd64`; `arm32`; `arm64` [(see more)](#host-arch-values) |
+| Description | [`host.image.id`](/docs/registry/host/README.md#host.image.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | VM image ID or host OS image ID. For Cloud, this value is from the provider. | `ami-07b06b442921831e5` |
+| Description | [`host.image.name`](/docs/registry/host/README.md#host.image.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Name of the VM image or OS install the host was instantiated from. | `infra-ami-eks-worker-node-7d4ec78312`; `CentOS-8-x86_64-1905` |
+| Description | [`host.image.version`](/docs/registry/host/README.md#host.image.version) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The version string of the VM image or host OS as defined in [Version Attributes](/docs/resource/README.md#version-attributes). | `0.1` |
+| Description | [`host.name`](/docs/registry/host/README.md#host.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Name of the host. On UNIX systems, it may contain what the hostname command returns, or the fully qualified hostname, or another name specified by the user. | `opentelemetry-test` |
+| Description | [`host.type`](/docs/registry/host/README.md#host.type) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Type of host. For Cloud, this must be the machine type. | `n1-standard-1` |
+| Description | [`host.ip`](/docs/registry/host/README.md#host.ip) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string[] | Available IP addresses of the host, excluding loopback interfaces. [2] | `["192.168.1.140", "fe80::abc2:4a28:737a:609e"]` |
+| Description | [`host.mac`](/docs/registry/host/README.md#host.mac) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string[] | Available MAC addresses of the host, excluding loopback interfaces. [3] | `["AC-DE-48-23-45-67", "AC-DE-48-23-45-67-01-9F"]` |
 
 **[1] `host.id`:** SHOULD be determined using the first available source from the following priority tiers:
 
@@ -58,7 +58,7 @@ The following cloud environments are currently recognized:
 | GCP GKE (node) | GCE instance ID | `gcp` | `gcp_kubernetes_engine` |
 
 The listed `cloud.provider`/`cloud.platform` values are for example only. Refer to the
-[`cloud`](/docs/registry/attributes/cloud.md) attribute definitions for the relevant set of values.
+[`cloud`](/docs/registry/cloud/README.md) attribute definitions for the relevant set of values.
 
 **Non-privileged Machine ID Lookup:** When collecting `host.id` for non-containerized
 systems, non-privileged lookups of the machine ID are preferred. SDK detector
@@ -132,12 +132,12 @@ This entity is [opt-in](/docs/general/signal-requirement-level.md#opt-in).
 
 | Role | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Identity | [`host.cpu.family`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | Family or generation of the CPU. | `6`; `PA-RISC 1.1e` |
-| Identity | [`host.cpu.model.id`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | Model identifier. It provides more granular information about the CPU, distinguishing it from other CPUs within the same family. | `6`; `9000/778/B180L` |
-| Identity | [`host.cpu.vendor.id`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | Processor manufacturer identifier. A maximum 12-character string. [1] | `GenuineIntel` |
-| Description | [`host.cpu.cache.l2.size`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | int | The amount of level 2 memory cache available to the processor (in Bytes). | `12288000` |
-| Description | [`host.cpu.model.name`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Model designation of the processor. | `11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz` |
-| Description | [`host.cpu.stepping`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Stepping or core revisions. | `1`; `r1p1` |
+| Identity | [`host.cpu.family`](/docs/registry/host/README.md#host.cpu.family) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | Family or generation of the CPU. | `6`; `PA-RISC 1.1e` |
+| Identity | [`host.cpu.model.id`](/docs/registry/host/README.md#host.cpu.model.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | Model identifier. It provides more granular information about the CPU, distinguishing it from other CPUs within the same family. | `6`; `9000/778/B180L` |
+| Identity | [`host.cpu.vendor.id`](/docs/registry/host/README.md#host.cpu.vendor.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | Processor manufacturer identifier. A maximum 12-character string. [1] | `GenuineIntel` |
+| Description | [`host.cpu.cache.l2.size`](/docs/registry/host/README.md#host.cpu.cache.l2.size) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | int | The amount of level 2 memory cache available to the processor (in Bytes). | `12288000` |
+| Description | [`host.cpu.model.name`](/docs/registry/host/README.md#host.cpu.model.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Model designation of the processor. | `11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz` |
+| Description | [`host.cpu.stepping`](/docs/registry/host/README.md#host.cpu.stepping) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Stepping or core revisions. | `1`; `r1p1` |
 
 **[1] `host.cpu.vendor.id`:** [CPUID](https://wiki.osdev.org/CPUID) command returns the vendor ID string in EBX, EDX and ECX registers. Writing these to memory in this order results in a 12-character string.
 <!-- prettier-ignore-end -->
