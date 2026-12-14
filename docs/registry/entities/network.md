@@ -30,10 +30,17 @@ interface commands. A host may use a port number as its interface name.
 
 The pair of `host.id` and `network.interface.name` MUST distinguish the interface
 from all others wherever their telemetry is combined, including interfaces in
-different network namespaces on the same host. Independent observers of the
-same interface MUST use the same values for both attributes. If an observer
-cannot reliably obtain both values or the pair is not unique, it MUST NOT
-report the `network.interface` entity.
+different network namespaces on the same host.
+
+Observers may obtain different `host.id` values for the same monitored host,
+depending on which identification sources are available to them. Observers
+reporting the same `network.interface` entity MUST use identical values for
+`host.id` and `network.interface.name`. Different valid pairs identify distinct
+entities, even if they describe the same physical interface. This convention
+does not define how to correlate those entities.
+
+If an observer cannot reliably obtain both values or the pair is not unique,
+it MUST NOT report the `network.interface` entity.
 
 The identity represents a named interface. Renaming it changes its identity,
 and reusing a name on the same host reuses that identity.
