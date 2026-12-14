@@ -9,6 +9,128 @@
 
 <!-- next version -->
 
+## v1.46.0
+
+### 🛑 Breaking changes 🛑
+
+- `aspnetcore`: Align ASP.NET Core Identity metrics attributes with the names shipped in ASP.NET Core 10.0. ([#4329](https://github.com/open-telemetry/semantic-conventions/issues/4329))
+  Rename `aspnetcore.sign_in.is_persistent` to `aspnetcore.authentication.is_persistent`.
+  Rename the `user_name`, `security_stamp`, `access_failed` and `set_passkey` values of
+  `aspnetcore.identity.user.update_type` to `set_user_name`, `update_security_stamp`,
+  `increment_access_failed` and `add_or_update_passkey` respectively.
+  Change the value type of the Identity duration histograms to `double`, and fix the
+  example values of `aspnetcore.identity.sign_in.result` and `aspnetcore.identity.token_purpose`.
+  
+- `aws`: Remove the `aws.eks` entity. Use the `k8s.cluster` entity for EKS clusters; `aws.eks.cluster.arn` remains available as an attribute. ([#4284](https://github.com/open-telemetry/semantic-conventions/issues/4284))
+- `browser`: Remove the `browser` entity. The `browser.*` resource attributes remain defined in the registry. ([#4172](https://github.com/open-telemetry/semantic-conventions/issues/4172))
+- `cloud`: Remove the `cloud` entity in favor of the `cloud.resource` entity and define required identifying attributes for cloud entities for Weaver schema v2 migration. ([#4169](https://github.com/open-telemetry/semantic-conventions/issues/4169))
+- `device`: Remove the `device` entity. The `device.*` resource attributes remain defined in the registry. ([#4166](https://github.com/open-telemetry/semantic-conventions/issues/4166))
+- `faas`: `faas.coldstart` has been renamed to `faas.invocation.cold_start`. ([#4258](https://github.com/open-telemetry/semantic-conventions/issues/4258))
+- `faas`: Remove the `faas` entity in favor of the `faas.instance` entity and define required identifying attributes for faas entities for Weaver schema v2 migration. ([#4169](https://github.com/open-telemetry/semantic-conventions/issues/4169))
+- `faas`: Renames `faas.instance` to `faas.instance.id` to enable  `faas.instance.*` to be used as the namespace. ([#4270](https://github.com/open-telemetry/semantic-conventions/issues/4270))
+- `heroku`: Remove the `heroku` entity in favor of the opt-in `heroku.app` entity, with required identifying `heroku.app.id` and recommended descriptive release attributes. ([#4169](https://github.com/open-telemetry/semantic-conventions/issues/4169))
+- `k8s`: Rename `k8s.volume.name` and `k8s.volume.type` attributes to `k8s.pod.volume.name` and `k8s.pod.volume.type`. ([#4156](https://github.com/open-telemetry/semantic-conventions/issues/4156))
+  These attributes describe an entry in the Pod spec's `volumes` list rather than a standalone
+  Kubernetes object, so they now live under the `k8s.pod.volume.*` namespace alongside the
+  `k8s.pod.volume.*` metrics.
+  The `k8s.pod.volume.available`, `k8s.pod.volume.capacity`, `k8s.pod.volume.usage`,
+  `k8s.pod.volume.inode.count`, `k8s.pod.volume.inode.used`, and `k8s.pod.volume.inode.free`
+  metrics now use `k8s.pod.volume.name` and `k8s.pod.volume.type`.
+  The old `k8s.volume.name` and `k8s.volume.type` attributes are deprecated.
+  
+- `spans`: Harmonize span types to use `{area}.{kind}.{name}`, omitting kind for internal spans. Update span refinement IDs accordingly. ([#4241](https://github.com/open-telemetry/semantic-conventions/issues/4241))
+
+### 🚩 Deprecations 🚩
+
+- `app, session`: Deprecate the app and session conventions in core in favor of the client-side registry. ([#4306](https://github.com/open-telemetry/semantic-conventions/issues/4306))
+  The definitions remain available in core but are excluded from dependency resolution.
+  Use the active definitions in [semantic-conventions-client-side](https://github.com/open-telemetry/semantic-conventions-client-side).
+  
+- `browser`: Deprecate the browser conventions in core in favor of `open-telemetry/semantic-conventions-client-side`. ([#4337](https://github.com/open-telemetry/semantic-conventions/issues/4337))
+  The definitions remain available in core but are excluded from dependency resolution.
+  Use the active definitions in [semantic-conventions-client-side](https://github.com/open-telemetry/semantic-conventions-client-side).
+  
+- `device`: Deprecate the device conventions in core in favor of the client-side registry. ([#4308](https://github.com/open-telemetry/semantic-conventions/issues/4308))
+  The definitions remain available in core but are excluded from dependency resolution.
+  Use the active definitions in [semantic-conventions-client-side](https://github.com/open-telemetry/semantic-conventions-client-side).
+  
+- `k8s`: Deprecate the `local` member of `k8s.pod.volume.type`. ([#4156](https://github.com/open-telemetry/semantic-conventions/issues/4156))
+  Local volumes are configured through a PersistentVolume, not a Pod volume source.
+  Use `k8s.persistentvolume.type` to report the type of the backing PersistentVolume.
+  
+- `k8s`: Rename `k8s.hpa.scaletargetref.*` attributes to `k8s.hpa.scale_target_ref.*`. ([#1755](https://github.com/open-telemetry/semantic-conventions/issues/1755))
+  `scaleTargetRef` is a Kubernetes API field rather than a resource name.
+  Rename `k8s.hpa.scaletargetref.kind`, `k8s.hpa.scaletargetref.name`, and
+  `k8s.hpa.scaletargetref.api_version` to `k8s.hpa.scale_target_ref.kind`,
+  `k8s.hpa.scale_target_ref.name`, and `k8s.hpa.scale_target_ref.api_version`.
+  The old attributes are deprecated.
+  
+- `v8js`: Add `TCPSocketWrap` member to `v8js.resource.type` and deprecate `TCPWrap`, which `process.getActiveResourcesInfo()` has never returned. ([#4134](https://github.com/open-telemetry/semantic-conventions/issues/4134))
+
+### 💡 Enhancements 💡
+
+- `db`: Add intermediate recommended histogram bucket boundaries for `db.client.operation.duration`. ([#316](https://github.com/open-telemetry/semantic-conventions/issues/316))
+  Adds 0.0025, 0.025, 0.25, and 2.5 second boundaries while preserving the
+  existing boundaries and the 0.001 to 10 second range.
+  
+- `general`: Extend shared duration histogram bucket guidance to day-scale durations. ([#4346](https://github.com/open-telemetry/semantic-conventions/issues/4346))
+- `general`: Add shared guidance for duration histogram bucket recommendations. ([#316](https://github.com/open-telemetry/semantic-conventions/issues/316))
+  Recommends a decimal-friendly approximation of an exponential progression
+  for new duration histogram recommendations, using `1, 2.5, 5` subdivisions up to
+  10 seconds and `1, 2, 5` subdivisions aligned with minutes and hours for
+  longer durations.
+  
+- `general`: Clarify and consolidate metric pluralization guidance. ([#4334](https://github.com/open-telemetry/semantic-conventions/issues/4334))
+  Only the last segment of a name can be pluralized, the rest is the namespace.
+  Counters MAY use `.count` or another suffix when it reads more clearly. UpDownCounters use `.count` or another suffix instead of plural names.
+  
+- `general`: Document that Counter names should prefer pluralization to a `.count` suffix. ([#1979](https://github.com/open-telemetry/semantic-conventions/issues/1979))
+  Existing stable metric names are unchanged.
+- `geo`: Add `geo.geoname.id` to identify geographic features using GeoNames identifiers. ([#4304](https://github.com/open-telemetry/semantic-conventions/issues/4304))
+- `go`: Add the `go.mutex.wait.time` metric to Go runtime semantic conventions. ([#2161](https://github.com/open-telemetry/semantic-conventions/issues/2161))
+- `http`: Clarify that `network.peer.address` on HTTP client spans SHOULD describe the last contacted peer when the span covers multiple network calls. ([#4357](https://github.com/open-telemetry/semantic-conventions/issues/4357))
+- `http`: Stabilize the `QUERY` value of `http.request.method`. ([#4321](https://github.com/open-telemetry/semantic-conventions/issues/4321))
+- `k8s`: Add `k8s.persistentvolumeclaim.name`, `k8s.persistentvolume.name` and `k8s.persistentvolume.type` attributes to the `k8s.pod.volume.*` metrics. ([#4156](https://github.com/open-telemetry/semantic-conventions/issues/4156))
+  `k8s.pod.volume.type` always describes the volume source declared in the Pod spec.
+  The type of the backing PersistentVolume is reported with `k8s.persistentvolume.type`.
+  `k8s.persistentvolume.name` and `k8s.persistentvolume.type` are opt-in as they require K8s API enrichment.
+  
+- `k8s`: Introduce semantic conventions for K8s HorizontalPodAutoscaler labels and annotations ([#4099](https://github.com/open-telemetry/semantic-conventions/issues/4099))
+- `k8s`: Add `k8s.pod.filesystem.inode.used` metric to track inodes used by a Pod's ephemeral storage. ([#4319](https://github.com/open-telemetry/semantic-conventions/issues/4319))
+- `messaging`: Add `rabbitmq.cluster.name` and `rabbitmq.vhost.name` attributes, recommended on all RabbitMQ span refinements (send, receive, process, settle). ([#3997](https://github.com/open-telemetry/semantic-conventions/issues/3997))
+- `network`: Expand `network.type` with common IEEE/IANA EtherTypes and `network.transport` with common IANA protocol-number keywords, as development members, so packet and flow instrumentations can emit values such as `arp` and `icmp` without Weaver overrides.
+ ([#4122](https://github.com/open-telemetry/semantic-conventions/issues/4122))
+  `network.type` maps Ethernet EtherTypes (L2 or L3 depending on the frame). `network.transport` maps IANA protocol-number keywords, lowercased, for IP packets; `ipv4`/`ipv6` there mean encapsulation, not address family. Existing `tcp`, `udp`, `pipe`, `unix`, and `quic` members are unchanged.
+  
+- `otel`: Clarify that for the SDK Simple and Batching Span Processors, non-sampled spans (such as `RECORD_ONLY` spans) are not counted by `otel.sdk.processor.span.processed`, either during normal operation or after shutdown.
+ ([#4314](https://github.com/open-telemetry/semantic-conventions/issues/4314))
+- `otel`: Require `queue_full` drops (and `already_shutdown` drops, when reported) on `otel.sdk.processor.{span,log}.processed` to be reflected no later than the next collection without depending on background workers, export, flush, or shutdown.
+ ([#3954](https://github.com/open-telemetry/semantic-conventions/issues/3954))
+- `otel`: Clarify pull-based metric reader collection duration recording on `otel.sdk.metric_reader.collection.duration` and avoid double-recording.
+ ([#3954](https://github.com/open-telemetry/semantic-conventions/issues/3954))
+- `rocketmq`: Add `lite` and `priority` as well-known values for `rocketmq.message.type`. ([#4361](https://github.com/open-telemetry/semantic-conventions/issues/4361))
+- `schemas`: Publish the development v2 publication manifest and resolved registry as `manifest-dev.yaml` and `registry-dev.yaml` release assets.
+`model/manifest.yaml` `schema_url` now points to the v2 manifest (`https://opentelemetry.io/schemas/semconv-dev/{version}`); v1 `schemas/{version}` is still published.
+ ([#4221](https://github.com/open-telemetry/semantic-conventions/issues/4221))
+- `service`: Mark `service.criticality` attribute and its values as stable. ([#3643](https://github.com/open-telemetry/semantic-conventions/issues/3643))
+  The `service.criticality` attribute and its enum values (`critical`, `high`, `medium`, `low`)
+  have been promoted to stable status.
+  
+- `system`: Add Linux Pressure Stall Information (PSI) metrics for CPU, memory, IO and IRQ. ([#2995](https://github.com/open-telemetry/semantic-conventions/issues/2995))
+  Adds `system.cpu.linux.pressure.some_time`, `system.memory.linux.pressure.some_time`,
+  `system.memory.linux.pressure.full_time`, `system.io.linux.pressure.some_time`,
+  `system.io.linux.pressure.full_time` and `system.irq.linux.pressure.full_time`.
+  
+- `system`: Add `system.memory.linux.free`, `system.memory.linux.buffers` and `system.memory.linux.cached` metrics. ([#2538](https://github.com/open-telemetry/semantic-conventions/issues/2538))
+  These metrics replace the deprecated `free`, `buffers` and `cached` values of `system.memory.state`
+  for users that need the raw `/proc/meminfo` values.
+  
+- `telemetry`: Make `telemetry.distro.name` required on the `telemetry.distro` entity since it's the only identifying attribute. ([#4448](https://github.com/open-telemetry/semantic-conventions/issues/4448))
+
+### 🧰 Bug fixes 🧰
+
+- `system`: Promote `system.memory.state` attribute and its `available` member to release candidate, matching its `used` member promoted in #4055. ([#1804](https://github.com/open-telemetry/semantic-conventions/issues/1804))
+
 ## v1.45.0
 
 ### 🛑 Breaking changes 🛑

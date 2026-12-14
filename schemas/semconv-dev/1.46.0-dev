@@ -1,0 +1,6 @@
+file_format: manifest/2.0
+schema_url: https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev
+description: Registry of core semantic conventions for OpenTelemetry.
+stability: development
+resolved_registry_uri: >-
+  https://github.com/open-telemetry/semantic-conventions/releases/download/v1.46.0/registry-dev.yaml
