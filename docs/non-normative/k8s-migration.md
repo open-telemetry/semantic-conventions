@@ -506,8 +506,9 @@ not emitted if any container is missing one. The new metrics use the Pod level v
 [PodStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#podstatus-v1-core).
 The new metrics can appear for Pods that had no old metric, for example Pods with Pod level resources or
 Pods where only some containers set a request. They can also be missing where the old metric was emitted:
-`PodStatus.resources` is only populated by default from K8s 1.36, so on K8s 1.35 and earlier the new metrics
-are not emitted unless the `InPlacePodLevelResourcesVerticalScaling` feature gate is enabled.
+`PodStatus.resources` was added in K8s 1.35 and is only populated by default from K8s 1.36, so the new
+metrics are not emitted on K8s 1.34 and earlier (or on K8s 1.35 unless both
+`InPlacePodLevelResourcesVerticalScaling` and `NodeDeclaredFeatures` are enabled).
 
 **Note:** SemConv additionally defines `k8s.pod.cpu.limit.desired`, `k8s.pod.cpu.limit.current`,
 `k8s.pod.cpu.request.desired` and `k8s.pod.cpu.request.current`, which have no equivalent in the old Collector metrics.
@@ -544,8 +545,9 @@ The new metrics use the Pod level value as the denominator, as reported by
 [PodStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#podstatus-v1-core).
 The new metrics can appear for Pods that had no old metric, for example Pods with Pod level resources or
 Pods where only some containers set a request. They can also be missing where the old metric was emitted:
-`PodStatus.resources` is only populated by default from K8s 1.36, so on K8s 1.35 and earlier the new metrics
-are not emitted unless the `InPlacePodLevelResourcesVerticalScaling` feature gate is enabled.
+`PodStatus.resources` was added in K8s 1.35 and is only populated by default from K8s 1.36, so the new
+metrics are not emitted on K8s 1.34 and earlier (or on K8s 1.35 unless both
+`InPlacePodLevelResourcesVerticalScaling` and `NodeDeclaredFeatures` are enabled).
 
 **Note:** SemConv additionally defines `k8s.pod.memory.limit.desired`, `k8s.pod.memory.limit.current`,
 `k8s.pod.memory.request.desired` and `k8s.pod.memory.request.current`, which have no equivalent in the old Collector metrics.
