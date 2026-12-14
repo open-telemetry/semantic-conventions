@@ -46,7 +46,7 @@ output of existing components.
 ### Cardinality
 
 Span names are not guaranteed to be low cardinality, so
-[`otel.span.name`](/docs/registry/attributes/otel.md) is Opt-In. Without it,
+[`otel.span.name`](/docs/registry/otel/README.md#otel.span.name) is Opt-In. Without it,
 measurements are grouped by span kind, status, and `error.type`. Users who
 know their span names follow span naming conventions can enable it.
 
@@ -61,7 +61,10 @@ the same metric streams, which violates the
 [single-writer](https://opentelemetry.io/docs/specs/otel/metrics/data-model/#single-writer)
 rule. Generators SHOULD avoid this by making sure that all spans with the same
 Resource reach the same generator instance, for example by routing spans by
-Resource, or by generating span metrics in the SDK or a node-local agent.
+Resource. Generating span metrics in the SDK or a node-local agent achieves
+this only when each Resource is produced by a single SDK or agent instance,
+for example because the Resource includes a distinguishing attribute such as
+[`service.instance.id`](/docs/registry/service/README.md#service.instance.id).
 Generators SHOULD NOT add per-instance identifying attributes to data points to
 work around this, because such attributes multiply the number of series and
 change across deployments.
@@ -109,10 +112,10 @@ operations.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`otel.span.kind`](/docs/registry/attributes/otel.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The [SpanKind](https://opentelemetry.io/docs/specs/otel/trace/api/#spankind) of the span a measurement was derived from. [1] | `SERVER`; `CLIENT`; `PRODUCER` [(see more)](#otel-span-kind-values) |
-| [`error.type`](/docs/registry/attributes/error.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` [2] | string | Describes a class of error the operation ended with. [3] | `timeout`; `java.net.UnknownHostException`; `500`; `_OTHER` |
-| [`otel.status_code`](/docs/registry/attributes/otel.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` if the span status is not `UNSET`. | string | Name of the code, either "OK" or "ERROR". MUST NOT be set if the status code is UNSET. | `OK`; `ERROR` [(see more)](#otel-status-code-values) |
-| [`otel.span.name`](/docs/registry/attributes/otel.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The name of the span a measurement was derived from. [4] | `GET /orders/{id}`; `SELECT orders`; `process orders-queue` |
+| [`otel.span.kind`](/docs/registry/otel/README.md#otel.span.kind) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The [SpanKind](https://opentelemetry.io/docs/specs/otel/trace/api/#spankind) of the span a measurement was derived from. [1] | `SERVER`; `CLIENT`; `PRODUCER` [(see more)](#otel-span-kind-values) |
+| [`error.type`](/docs/registry/error/README.md#error.type) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` [2] | string | Describes a class of error the operation ended with. [3] | `timeout`; `java.net.UnknownHostException`; `500`; `_OTHER` |
+| [`otel.status_code`](/docs/registry/otel/README.md#otel.status_code) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` if the span status is not `UNSET`. | string | Name of the code, either "OK" or "ERROR". MUST NOT be set if the status code is UNSET. | `OK`; `ERROR` [(see more)](#otel-status-code-values) |
+| [`otel.span.name`](/docs/registry/otel/README.md#otel.span.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The name of the span a measurement was derived from. [4] | `GET /orders/{id}`; `SELECT orders`; `process orders-queue` |
 
 **[1] `otel.span.kind`:** Values are the SpanKind names defined by the Trace API, not the OTLP protobuf enum names
 (for example `SERVER`, not `SPAN_KIND_SERVER`).
@@ -130,6 +133,12 @@ Span names are not guaranteed to be low cardinality. Instrumentations that don't
 follow span naming conventions can produce span names that contain identifiers,
 for example `GET /orders/8812`.
 
+> [!WARNING]
+>
+> Span names can contain sensitive information, such as personal data embedded in
+> URL paths or query text. Because the value is copied unchanged, enabling this
+> attribute can expose that information in metrics.
+
 ---
 
 <a id="otel-span-kind-values"></a>
@@ -138,11 +147,11 @@ for example `GET /orders/8812`.
 
 | Value | Description | Stability |
 | --- | --- | --- |
-| `CLIENT` | The span describes the client side of a synchronous remote call | ![Development](https://img.shields.io/badge/-development-blue) |
-| `CONSUMER` | The span describes a child of an asynchronous PRODUCER request | ![Development](https://img.shields.io/badge/-development-blue) |
-| `INTERNAL` | The span describes an internal operation within an application | ![Development](https://img.shields.io/badge/-development-blue) |
-| `PRODUCER` | The span describes the initiator of an asynchronous request | ![Development](https://img.shields.io/badge/-development-blue) |
-| `SERVER` | The span describes the server side of a synchronous remote call | ![Development](https://img.shields.io/badge/-development-blue) |
+| `CLIENT` | The span describes a request to a remote service where the client awaits a response | ![Development](https://img.shields.io/badge/-development-blue) |
+| `CONSUMER` | The span represents the processing of an operation initiated by a producer, where the producer does not wait for the outcome | ![Development](https://img.shields.io/badge/-development-blue) |
+| `INTERNAL` | The span represents an internal operation within an application, as opposed to an operation with remote parents or children | ![Development](https://img.shields.io/badge/-development-blue) |
+| `PRODUCER` | The span describes the initiation or scheduling of a local or remote operation | ![Development](https://img.shields.io/badge/-development-blue) |
+| `SERVER` | The span covers server-side handling of a remote request while the client awaits a response | ![Development](https://img.shields.io/badge/-development-blue) |
 
 ---
 
