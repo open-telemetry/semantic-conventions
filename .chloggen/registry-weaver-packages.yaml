@@ -1,0 +1,6 @@
+change_type: enhancement
+component: docs
+note: |
+  Registry pages moved: `docs/registry/attributes/<page>.md` is now `docs/registry/<namespace>/README.md` and
+  `docs/registry/entities/<namespace>.md` is now `docs/registry/<namespace>/entities.md`.
+issues: [3808]

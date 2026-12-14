@@ -67,7 +67,8 @@
 /model/system/                    @open-telemetry/specs-semconv-approvers @open-telemetry/semconv-system-approvers
 /docs/non-normative/groups/system @open-telemetry/specs-semconv-approvers @open-telemetry/semconv-system-approvers
 
-# Browser semantic conventions
+# Browser semantic conventions (deprecated)
+# Retain owners for the deprecated files; new conventions belong in the client-side repository.
 /docs/browser/                    @open-telemetry/specs-semconv-approvers @open-telemetry/semconv-browser-approvers
 /model/browser/                   @open-telemetry/specs-semconv-approvers @open-telemetry/semconv-browser-approvers
 
