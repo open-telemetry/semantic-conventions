@@ -118,6 +118,8 @@ conforms to the properties stated above.
 
 A host's CPU information
 
+This entity is [opt-in](/docs/general/signal-requirement-level.md#opt-in).
+
 **Type:** `host.cpu`
 
 **Requirement Level:** `Recommended`

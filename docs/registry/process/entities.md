@@ -50,7 +50,7 @@ An operating system process.
 
 The executable of a process.
 
-Represents the executable file associated with a process. A single executable may be run my multiple process instances.
+A single executable may be run by multiple process instances.
 
 **Type:** `process.executable`
 

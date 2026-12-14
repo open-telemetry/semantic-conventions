@@ -5,17 +5,19 @@
 
 | Type | Stability | Description |
 | --- | --- | --- |
-| [`heroku.app`](#herokuapp) | ![Development](https://img.shields.io/badge/-development-blue) | A Heroku application. Reporting this entity is opt-in. |
+| [`heroku.app`](#herokuapp) | ![Development](https://img.shields.io/badge/-development-blue) | A Heroku application. |
 
 ## `heroku.app`
 
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
-A Heroku application. Reporting this entity is opt-in.
+A Heroku application.
+
+This entity is [opt-in](/docs/general/signal-requirement-level.md#opt-in).
 
 **Type:** `heroku.app`
 
-**Requirement Level:** `Opt-In`
+**Requirement Level:** `Recommended`
 
 **Attributes:**
 

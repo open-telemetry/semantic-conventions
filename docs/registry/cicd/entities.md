@@ -33,6 +33,8 @@ A pipeline is a series of automated steps that helps software teams deliver code
 
 A pipeline run is a singular execution of a given pipeline's tasks.
 
+Using the CI/CD pipeline run entity with metrics inherently causes high cardinality and may increase costs with some metric storage backends. Thus, using this entity for metrics MUST be [opt-in](/docs/general/signal-requirement-level.md#opt-in).
+
 **Type:** `cicd.pipeline.run`
 
 **Requirement Level:** `Recommended`

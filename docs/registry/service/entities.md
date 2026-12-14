@@ -15,7 +15,7 @@
 
 A logical unit of an application or system that performs a specific function.
 
-A service is a logical component used in a system, product or application. Examples include a microservice, a database, a Kubernetes deployment.
+Examples include a microservice, a database, or a Kubernetes deployment.
 
 **Type:** `service`
 
@@ -61,7 +61,7 @@ The process executable name is the name of the process executable, the same valu
 
 A unique instance of a logical service.
 
-A `service.instance` uniquely identifies an instance of a logical service. For example, a container that is part of a Kubernetes deployment that offers a service.
+For example, a container that is part of a Kubernetes deployment that offers a service.
 
 **Type:** `service.instance`
 
@@ -113,8 +113,6 @@ port.
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 
 Groups related services that compose a system or application under a common namespace.
-
-A `service.namespace` can be used to logically organize and group related services under a common namespace.
 
 **Type:** `service.namespace`
 

@@ -10,7 +10,7 @@
 
 | Type | Stability | Description |
 | --- | --- | --- |
-| [`heroku.app`](/docs/registry/heroku/entities.md#herokuapp) | ![Development](https://img.shields.io/badge/-development-blue) | A Heroku application. Reporting this entity is opt-in. |
+| [`heroku.app`](/docs/registry/heroku/entities.md#herokuapp) | ![Development](https://img.shields.io/badge/-development-blue) | A Heroku application. |
 
 ## Attributes
 

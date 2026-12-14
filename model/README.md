@@ -30,6 +30,27 @@ When defining semantic conventions, follow the [contributing guide](/CONTRIBUTIN
 - Define new spans, metrics, events, resources, and other conventions using the appropriate group type. See
   [semantic convention groups](/docs/general/semantic-convention-groups.md) for more details.
 
+## Annotations
+
+Definitions in `model/` can carry `annotations` for metadata that is not a core schema property.
+Annotations are used for:
+
+1. Metadata that does not map to OTLP or OpenTelemetry API properties (for example, documentation or code-generation hints).
+2. Metadata that maps to unstable OTLP or OpenTelemetry API properties.
+3. Metadata specific to this repository.
+
+Pull requests that introduce a new annotation SHOULD add it to the table below.
+
+| Annotation | Meaning | Reference |
+| --- | --- | --- |
+| `advisory.opt_in` | Marks a metric as opt-in and renders an opt-in note in Markdown docs. | Defined in [signal requirement level](/docs/general/signal-requirement-level.md#opt-in); used in [metric_table.j2](/templates/registry/markdown/metric_table.j2) |
+| `code_generation.metric_value_type` | Numeric value type (`int` or `double`) for a metric instrument. | Local to this repository; used by language codegen templates |
+| `code_generation.exclude` | Excludes a definition from generated code and generated-constant collision checks. | Defined in [Weaver Forge JQ filters](https://github.com/open-telemetry/weaver/blob/main/crates/weaver_forge/README.md#jq-filters-reference) and [naming policy](https://github.com/open-telemetry/opentelemetry-weaver-packages/blob/main/policies/check/naming_conventions/README.md) |
+| `dependency_resolution.exclude` | Hides a definition from dependent registries while keeping it in the owning registry. | Defined in [Weaver v2 syntax](https://github.com/open-telemetry/weaver/blob/main/schemas/semconv-syntax.v2.md#dependency-resolution-annotations) |
+| `markdown.omit_enum_table` | Omits the generated enum values table in Markdown docs. | Defined in [Markdown templates](https://github.com/open-telemetry/opentelemetry-weaver-packages/blob/main/templates/docs/markdown/README.md#hiding-pinned-enum-tables) |
+| `value.unbounded_size` | Marks an attribute with unbounded values; renders a size-limit warning and forbids `required` on signals or attribute groups. | Defined in [Defining attributes](/docs/how-to-write-conventions/README.md#defining-attributes) and [Markdown templates](https://github.com/open-telemetry/opentelemetry-weaver-packages/blob/main/templates/docs/markdown/README.md#unbounded-attribute-values) |
+| `enum_fallback` | Names the fallback member ID of an enum (for example, `other` on `error.type`); omits the enum values table when the fallback is the only active member. | Local to this repository; used in [enum_macros.j2](/templates/registry/markdown/enum_macros.j2) |
+
 ## Generating Markdown
 
 These YAML files are used by the make targets `registry-generation` and `table-generation` to generate consistently
