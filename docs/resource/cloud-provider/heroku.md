@@ -9,7 +9,9 @@
 
 **type:** `heroku.app`
 
-**Description:** A Heroku application. Reporting this entity is opt-in.
+**Description:** A Heroku application.
+
+This entity is [opt-in](/docs/general/signal-requirement-level.md#opt-in).
 
 **Attributes:**
 
