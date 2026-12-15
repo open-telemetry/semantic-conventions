@@ -1,6 +1,6 @@
-<!--- Hugo front matter used to generate the website version of this page:
-linkTitle: Choosing network address and port attributes
---->
+---
+title: Choosing network address and port attributes
+---
 
 # Choosing network address and port attributes
 

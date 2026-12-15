@@ -1,3 +1,7 @@
+---
+title: Operating system
+---
+
 # Operating system
 
 <!-- semconv entity.os -->
