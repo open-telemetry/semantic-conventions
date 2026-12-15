@@ -74,6 +74,8 @@ groups:
     type: metric
     metric_name: go.memory.gc.cycles
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     brief: "Number of completed GC cycles."
@@ -87,6 +89,8 @@ groups:
     type: metric
     metric_name: go.memory.gc.pause.duration
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     brief: "Distribution of individual GC-related stop-the-world pause latencies. This is the time from deciding to stop the world until the world is started again."
@@ -155,6 +159,8 @@ groups:
     type: metric
     metric_name: go.cpu.time
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     brief: "Estimated CPU time spent by the Go runtime."
@@ -169,4 +175,19 @@ groups:
         requirement_level: required
       - ref: go.cpu.detailed_state
         requirement_level: opt_in
+    stability: development
+
+  - id: metric.go.mutex.wait.time
+    type: metric
+    metric_name: go.mutex.wait.time
+    annotations:
+      code_generation:
+        metric_value_type: double
+    brief: "Approximate cumulative time goroutines have spent blocked on a `sync.Mutex`, `sync.RWMutex`, or runtime-internal lock."
+    note: >
+      Computed from `/sync/mutex/wait/total:seconds`.
+      This metric is useful for identifying global changes in lock contention.
+      Collect a mutex or block profile using the `runtime/pprof` package for more detailed contention data.
+    instrument: counter
+    unit: "s"
     stability: development

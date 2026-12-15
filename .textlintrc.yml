@@ -22,12 +22,20 @@ filters:
       - /(<|\()https?:\/\/.*?(>|\))/ # Raw URLs
       - /`.*?`/ # Raw code in backticks
       - /attributes-registry, \(e.g. http, cloud, db\)/ # Example of Component names in changelog files
-      - /\(e.g., http, databases/ # Example of domains names in migration notes
+      - /\(e.g., http, database/ # Example of domains names in migration notes
       - /\"id\":/ # IDs in JSON files
       - /\n\s*(-\s)?(\S+):/ # YAML keys, with optional list marker
       - /\n\s*(-\s)?(id|value|examples|metric_name|ref|component):\s(\[.+\]|.+)/ # Values for YAML keys in allowed list are not checked
       - /examples:\n?.+\[(.|\n)([^\]])*]/ # Examples YAML key with list of values, allowing for multi-line lists
-  comments: true
+      # IANA registry title (https://www.iana.org/assignments/protocol-numbers):
+      - /Assigned Internet Protocol Numbers/
+  comments:
+    # enable comment directive
+    # if comment has the value, then enable textlint rule
+    enablingComment: "textlint-enable"
+    # disable comment directive
+    # if comment has the value, then disable textlint rule
+    disablingComment: "textlint-disable"
 rules:
   common-misspellings:
     # Misspellings to be ignored (case-insensitive)

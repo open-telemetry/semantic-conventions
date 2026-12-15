@@ -2,17 +2,10 @@ groups:
   - id: entity.service
     type: entity
     name: service
-    annotations:
-      stability:
-        # TODO https://github.com/open-telemetry/semantic-conventions/issues/1519
-        policy_exceptions:
-          - entity_lower_stability_attribute
     brief: >
       A logical unit of an application or system that performs a specific function.
     note: >
-      A service is a logical component used in a system, product or
-      application. Examples include a microservice, a database,
-      a Kubernetes deployment.
+      Examples include a microservice, a database, or a Kubernetes deployment.
     stability: stable
     attributes:
       - ref: service.name
@@ -29,21 +22,24 @@ groups:
     brief: >
       A unique instance of a logical service.
     note: >
-      A `service.instance` uniquely identifies an instance of a logical service. For example,
-      a container that is part of a Kubernetes deployment
+      For example, a container that is part of a Kubernetes deployment
       that offers a service.
     stability: stable
     attributes:
       - ref: service.instance.id
         role: identifying
         requirement_level: required
+      - ref: service.instance.cost_center.id
+        requirement_level: opt_in
+        role: descriptive
+      - ref: service.instance.cost_center.name
+        requirement_level: opt_in
+        role: descriptive
   - id: entity.service.namespace
     type: entity
     name: service.namespace
     brief: >
       Groups related services that compose a system or application under a common namespace.
-    note: >
-      A `service.namespace` can be used to logically organize and group related services under a common namespace.
     stability: stable
     attributes:
       - ref: service.namespace
