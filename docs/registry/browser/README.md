@@ -5,6 +5,7 @@
 
 - [Deprecated](#deprecated)
   - [Entities](#entities)
+  - [Events](#events)
   - [Attributes](#attributes)
 
 ## Deprecated
@@ -14,6 +15,12 @@
 | Type | Stability | Description |
 | --- | --- | --- |
 | [`browser.document`](/docs/registry/browser/entities.md#browserdocument) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side). | The web page document loaded in the browser. |
+
+### Events
+
+| Name | Stability | Description |
+| --- | --- | --- |
+| [`browser.web_vital`](/docs/registry/browser/events.md#browserweb_vital) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side). | This event describes the website performance metrics introduced by Google, See [web vitals](https://web.dev/vitals). |
 
 ### Attributes
 

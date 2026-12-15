@@ -3,9 +3,20 @@
 
 # Messaging
 
+- [Events](#events)
 - [Attributes](#attributes)
 - [Deprecated](#deprecated)
   - [Attributes](#attributes-1)
+
+## Events
+
+| Name | Stability | Description |
+| --- | --- | --- |
+| [`messaging.create.exception`](/docs/registry/messaging/events.md#messagingcreateexception) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents an exception that occurred during a messaging create operation. |
+| [`messaging.process.exception`](/docs/registry/messaging/events.md#messagingprocessexception) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents an exception that occurred during messaging process operations. |
+| [`messaging.receive.exception`](/docs/registry/messaging/events.md#messagingreceiveexception) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents an exception that occurred during a messaging receive operation. |
+| [`messaging.send.exception`](/docs/registry/messaging/events.md#messagingsendexception) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents an exception that occurred during a messaging send operation. |
+| [`messaging.settle.exception`](/docs/registry/messaging/events.md#messagingsettleexception) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents an exception that occurred during a messaging settle operation. |
 
 ## Attributes
 
