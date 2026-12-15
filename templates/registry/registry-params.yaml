@@ -1,0 +1,10 @@
+# Params for `make registry-generation`: the opentelemetry-weaver-packages
+# `docs/markdown` templates and the index templates in templates/registry/index.
+params:
+  registry_base_url: /docs/registry
+  generate_span_registry: false
+  generate_metric_registry: false
+  generate_event_registry: false
+  exclude_deprecated: false
+  # Old namespaces with only deprecated attributes, left out of the registry.
+  exclude_root_namespace: ["az", "message", "net", "pool", "state"]
