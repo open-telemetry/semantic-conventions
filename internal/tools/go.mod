@@ -2,9 +2,9 @@ module github.com/open-telemetry/opentelemetry-specification/internal/tools
 
 go 1.26.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
-require go.opentelemetry.io/build-tools/chloggen v0.31.0
+require go.opentelemetry.io/build-tools/chloggen v0.32.0
 
 require (
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
