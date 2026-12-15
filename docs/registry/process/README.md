@@ -82,7 +82,7 @@ BuildID ← Digest[:16]
 The result is the first 16 bytes (128 bits) of the SHA256 digest,
 represented as a hex string.
 
-<a id="note-4"></a>**[4] `process.launch_path`:** This should be the path to the file which was initially launched. For example, the `python myscript.py` command would have a launch_path of `/usr/local/bin/python3` as python is what is launched to execute in the process.
+<a id="note-4"></a>**[4] `process.launch_path`:** This should be the path to the file which was initially launched. For example, the `python myscript.py` command would have a launch_path of `/usr/local/bin/python3` as Python is what is launched to execute in the process.
 
 On Linux based systems, the value would match `/proc/[pid]/exe` and on Windows, the value would match `GetProcessImageFileNameW`.
 

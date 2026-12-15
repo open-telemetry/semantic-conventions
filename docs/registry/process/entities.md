@@ -39,7 +39,7 @@ An operating system process.
 
 <a id="entity.process-note-1"></a>**[1] `process.args_count`:** This field can be useful for querying or performing bucket analysis on how many arguments were provided to start a process. More arguments may be an indication of suspicious activity.
 
-<a id="entity.process-note-2"></a>**[2] `process.launch_path`:** This should be the path to the file which was initially launched. For example, the `python myscript.py` command would have a launch_path of `/usr/local/bin/python3` as python is what is launched to execute in the process.
+<a id="entity.process-note-2"></a>**[2] `process.launch_path`:** This should be the path to the file which was initially launched. For example, the `python myscript.py` command would have a launch_path of `/usr/local/bin/python3` as Python is what is launched to execute in the process.
 
 On Linux based systems, the value would match `/proc/[pid]/exe` and on Windows, the value would match `GetProcessImageFileNameW`.
 
