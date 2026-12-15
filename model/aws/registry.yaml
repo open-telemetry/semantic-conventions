@@ -290,6 +290,18 @@ groups:
         stability: development
         brief: >
           The [launch type](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html) for an ECS task.
+      - id: aws.ecs.service.name
+        type: string
+        stability: development
+        brief: >
+          The name of the [ECS service](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html) that the ECS task belongs to.
+        note: >
+          The value is the `ServiceName` field of the
+          [ECS task metadata endpoint v4](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-metadata-endpoint-v4.html)
+          response, which is present only when the task belongs to an ECS service.
+          An ECS service is an AWS resource. Its name is set independently of
+          the OpenTelemetry `service.name` attribute and can differ from it.
+        examples: ["my-ecs-service", "checkout-service"]
       - id: aws.ecs.task.arn
         type: string
         stability: development

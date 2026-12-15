@@ -47,6 +47,7 @@ Attributes defined in the `aws` namespace. Application developers are encouraged
 | <a id="aws.ecs.cluster.arn">`aws.ecs.cluster.arn`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The ARN of an [ECS cluster](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/clusters.html). | `arn:aws:ecs:us-west-2:123456789123:cluster/my-cluster` |
 | <a id="aws.ecs.container.arn">`aws.ecs.container.arn`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The Amazon Resource Name (ARN) of an [ECS container](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-metadata-endpoint-v4-response.html). | `arn:aws:ecs:us-west-1:123456789123:container/32624152-9086-4f0e-acae-1a75b14fe4d9` |
 | <a id="aws.ecs.launchtype">`aws.ecs.launchtype`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The [launch type](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html) for an ECS task. | `ec2`; `fargate` [(see more)](#aws.ecs.launchtype-values) |
+| <a id="aws.ecs.service.name">`aws.ecs.service.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the [ECS service](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html) that the ECS task belongs to. [[1]](#note-1) | `my-ecs-service`; `checkout-service` |
 | <a id="aws.ecs.task.arn">`aws.ecs.task.arn`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The ARN of a running [ECS task](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-account-settings.html#ecs-resource-ids). | `arn:aws:ecs:us-west-1:123456789123:task/10838bed-421f-43ef-870a-f43feacbbb5b`; `arn:aws:ecs:us-west-1:123456789123:task/my-cluster/task-id/23ebb8ac-c18f-46c6-8bbe-d55d0e37cfbd` |
 | <a id="aws.ecs.task.family">`aws.ecs.task.family`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The family name of the [ECS task definition](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html) used to create the ECS task. | `opentelemetry-family` |
 | <a id="aws.ecs.task.id">`aws.ecs.task.id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The ID of a running ECS task. The ID MUST be extracted from `task.arn`. | `10838bed-421f-43ef-870a-f43feacbbb5b`; `23ebb8ac-c18f-46c6-8bbe-d55d0e37cfbd` |
@@ -54,48 +55,50 @@ Attributes defined in the `aws` namespace. Application developers are encouraged
 | <a id="aws.eks.cluster.arn">`aws.eks.cluster.arn`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The ARN of an EKS cluster. | `arn:aws:eks:us-west-2:123456789123:cluster/my-cluster` |
 | <a id="aws.extended_request_id">`aws.extended_request_id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The AWS extended request ID as returned in the response header `x-amz-id-2`. | `wzHcyEWfmOGDIE5QOhTAqFDoDWP3y8IUvpNINCwL9N4TEHbUw0/gZJ+VZTmCNCWR7fezEN3eCiQ=` |
 | <a id="aws.kinesis.stream_name">`aws.kinesis.stream_name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the AWS Kinesis [stream](https://docs.aws.amazon.com/streams/latest/dev/introduction.html) the request refers to. Corresponds to the `--stream-name` parameter of the Kinesis [describe-stream](https://docs.aws.amazon.com/cli/latest/reference/kinesis/describe-stream.html) operation. | `some-stream-name` |
-| <a id="aws.lambda.invoked_arn">`aws.lambda.invoked_arn`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The full invoked ARN as provided on the `Context` passed to the function (`Lambda-Runtime-Invoked-Function-Arn` header on the `/runtime/invocation/next` applicable). [[1]](#note-1) | `arn:aws:lambda:us-east-1:123456:function:myfunction:myalias` |
+| <a id="aws.lambda.invoked_arn">`aws.lambda.invoked_arn`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The full invoked ARN as provided on the `Context` passed to the function (`Lambda-Runtime-Invoked-Function-Arn` header on the `/runtime/invocation/next` applicable). [[2]](#note-2) | `arn:aws:lambda:us-east-1:123456:function:myfunction:myalias` |
 | <a id="aws.lambda.resource_mapping.id">`aws.lambda.resource_mapping.id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The UUID of the [AWS Lambda EvenSource Mapping](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-eventsourcemapping.html). An event source is mapped to a lambda function. It's contents are read by Lambda and used to trigger a function. This isn't available in the lambda execution context or the lambda runtime environment. This is going to be populated by the AWS SDK for each language when that UUID is present. Some of these operations are Create/Delete/Get/List/Update EventSourceMapping. | `587ad24b-03b9-4413-8202-bbd56b36e5b7` |
-| <a id="aws.log.group.arns">`aws.log.group.arns`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string[] | The Amazon Resource Name(s) (ARN) of the AWS log group(s). [[2]](#note-2) | `["arn:aws:logs:us-west-1:123456789012:log-group:/aws/my/group:*"]` |
-| <a id="aws.log.group.names">`aws.log.group.names`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string[] | The name(s) of the AWS log group(s) an application is writing to. [[3]](#note-3) | `["/aws/lambda/my-function", "opentelemetry-service"]` |
-| <a id="aws.log.stream.arns">`aws.log.stream.arns`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string[] | The ARN(s) of the AWS log stream(s). [[4]](#note-4) | `["arn:aws:logs:us-west-1:123456789012:log-group:/aws/my/group:log-stream:logs/main/10838bed-421f-43ef-870a-f43feacbbb5b"]` |
+| <a id="aws.log.group.arns">`aws.log.group.arns`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string[] | The Amazon Resource Name(s) (ARN) of the AWS log group(s). [[3]](#note-3) | `["arn:aws:logs:us-west-1:123456789012:log-group:/aws/my/group:*"]` |
+| <a id="aws.log.group.names">`aws.log.group.names`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string[] | The name(s) of the AWS log group(s) an application is writing to. [[4]](#note-4) | `["/aws/lambda/my-function", "opentelemetry-service"]` |
+| <a id="aws.log.stream.arns">`aws.log.stream.arns`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string[] | The ARN(s) of the AWS log stream(s). [[5]](#note-5) | `["arn:aws:logs:us-west-1:123456789012:log-group:/aws/my/group:log-stream:logs/main/10838bed-421f-43ef-870a-f43feacbbb5b"]` |
 | <a id="aws.log.stream.names">`aws.log.stream.names`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string[] | The name(s) of the AWS log stream(s) an application is writing to. | `["logs/main/10838bed-421f-43ef-870a-f43feacbbb5b"]` |
 | <a id="aws.request_id">`aws.request_id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The AWS request ID as returned in the response headers `x-amzn-requestid`, `x-amzn-request-id` or `x-amz-request-id`. | `79b9da39-b7ae-508a-a6bc-864b2829c622`; `C9ER4AJX75574TDJ` |
-| <a id="aws.s3.bucket">`aws.s3.bucket`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The S3 bucket name the request refers to. Corresponds to the `--bucket` parameter of the [S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/index.html) operations. [[5]](#note-5) | `some-bucket-name` |
-| <a id="aws.s3.copy_source">`aws.s3.copy_source`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The source object (in the form `bucket`/`key`) for the copy operation. [[6]](#note-6) | `someFile.yml` |
-| <a id="aws.s3.delete">`aws.s3.delete`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The delete request container that specifies the objects to be deleted. [[7]](#note-7) | `Objects=[{Key=string,VersionId=string},{Key=string,VersionId=string}],Quiet=boolean` |
-| <a id="aws.s3.key">`aws.s3.key`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The S3 object key the request refers to. Corresponds to the `--key` parameter of the [S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/index.html) operations. [[8]](#note-8) | `someFile.yml` |
-| <a id="aws.s3.part_number">`aws.s3.part_number`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The part number of the part being uploaded in a multipart-upload operation. This is a positive integer between 1 and 10,000. [[9]](#note-9) | `3456` |
-| <a id="aws.s3.upload_id">`aws.s3.upload_id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Upload ID that identifies the multipart upload. [[10]](#note-10) | `dfRtDYWFbkRONycy.Yxwh66Yjlx.cph0gtNBtJ` |
+| <a id="aws.s3.bucket">`aws.s3.bucket`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The S3 bucket name the request refers to. Corresponds to the `--bucket` parameter of the [S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/index.html) operations. [[6]](#note-6) | `some-bucket-name` |
+| <a id="aws.s3.copy_source">`aws.s3.copy_source`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The source object (in the form `bucket`/`key`) for the copy operation. [[7]](#note-7) | `someFile.yml` |
+| <a id="aws.s3.delete">`aws.s3.delete`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The delete request container that specifies the objects to be deleted. [[8]](#note-8) | `Objects=[{Key=string,VersionId=string},{Key=string,VersionId=string}],Quiet=boolean` |
+| <a id="aws.s3.key">`aws.s3.key`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The S3 object key the request refers to. Corresponds to the `--key` parameter of the [S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/index.html) operations. [[9]](#note-9) | `someFile.yml` |
+| <a id="aws.s3.part_number">`aws.s3.part_number`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The part number of the part being uploaded in a multipart-upload operation. This is a positive integer between 1 and 10,000. [[10]](#note-10) | `3456` |
+| <a id="aws.s3.upload_id">`aws.s3.upload_id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Upload ID that identifies the multipart upload. [[11]](#note-11) | `dfRtDYWFbkRONycy.Yxwh66Yjlx.cph0gtNBtJ` |
 | <a id="aws.secretsmanager.secret.arn">`aws.secretsmanager.secret.arn`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The ARN of the Secret stored in the Secrets Manager | `arn:aws:secretsmanager:us-east-1:123456789012:secret:SecretName-6RandomCharacters` |
 | <a id="aws.sns.topic.arn">`aws.sns.topic.arn`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The ARN of the AWS SNS Topic. An Amazon SNS [topic](https://docs.aws.amazon.com/sns/latest/dg/sns-create-topic.html) is a logical access point that acts as a communication channel. | `arn:aws:sns:us-east-1:123456789012:mystack-mytopic-NZJ5JSMVGFIE` |
 | <a id="aws.sqs.queue.url">`aws.sqs.queue.url`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The URL of the AWS SQS Queue. It's a unique identifier for a queue in Amazon Simple Queue Service (SQS) and is used to access the queue and perform actions on it. | `https://sqs.us-east-1.amazonaws.com/123456789012/MyQueue` |
 | <a id="aws.step_functions.activity.arn">`aws.step_functions.activity.arn`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The ARN of the AWS Step Functions Activity. | `arn:aws:states:us-east-1:123456789012:activity:get-greeting` |
 | <a id="aws.step_functions.state_machine.arn">`aws.step_functions.state_machine.arn`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The ARN of the AWS Step Functions State Machine. | `arn:aws:states:us-east-1:123456789012:stateMachine:myStateMachine:1` |
 
-<a id="note-1"></a>**[1] `aws.lambda.invoked_arn`:** This may be different from `cloud.resource_id` if an alias is involved.
+<a id="note-1"></a>**[1] `aws.ecs.service.name`:** The value is the `ServiceName` field of the [ECS task metadata endpoint v4](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-metadata-endpoint-v4.html) response, which is present only when the task belongs to an ECS service. An ECS service is an AWS resource. Its name is set independently of the OpenTelemetry `service.name` attribute and can differ from it.
 
-<a id="note-2"></a>**[2] `aws.log.group.arns`:** See the [log group ARN format documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/iam-access-control-overview-cwl.html#CWL_ARN_Format).
+<a id="note-2"></a>**[2] `aws.lambda.invoked_arn`:** This may be different from `cloud.resource_id` if an alias is involved.
 
-<a id="note-3"></a>**[3] `aws.log.group.names`:** Multiple log groups must be supported for cases like multi-container applications, where a single application has sidecar containers, and each write to their own log group.
+<a id="note-3"></a>**[3] `aws.log.group.arns`:** See the [log group ARN format documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/iam-access-control-overview-cwl.html#CWL_ARN_Format).
 
-<a id="note-4"></a>**[4] `aws.log.stream.arns`:** See the [log stream ARN format documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/iam-access-control-overview-cwl.html#CWL_ARN_Format). One log group can contain several log streams, so these ARNs necessarily identify both a log group and a log stream.
+<a id="note-4"></a>**[4] `aws.log.group.names`:** Multiple log groups must be supported for cases like multi-container applications, where a single application has sidecar containers, and each write to their own log group.
 
-<a id="note-5"></a>**[5] `aws.s3.bucket`:** The `bucket` attribute is applicable to all S3 operations that reference a bucket, i.e. that require the bucket name as a mandatory parameter.
+<a id="note-5"></a>**[5] `aws.log.stream.arns`:** See the [log stream ARN format documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/iam-access-control-overview-cwl.html#CWL_ARN_Format). One log group can contain several log streams, so these ARNs necessarily identify both a log group and a log stream.
+
+<a id="note-6"></a>**[6] `aws.s3.bucket`:** The `bucket` attribute is applicable to all S3 operations that reference a bucket, i.e. that require the bucket name as a mandatory parameter.
 This applies to almost all S3 operations except `list-buckets`.
 
-<a id="note-6"></a>**[6] `aws.s3.copy_source`:** The `copy_source` attribute applies to S3 copy operations and corresponds to the `--copy-source` parameter
+<a id="note-7"></a>**[7] `aws.s3.copy_source`:** The `copy_source` attribute applies to S3 copy operations and corresponds to the `--copy-source` parameter
 of the [copy-object operation within the S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/copy-object.html).
 This applies in particular to the following operations:
 
 - [copy-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/copy-object.html)
 - [upload-part-copy](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part-copy.html)
 
-<a id="note-7"></a>**[7] `aws.s3.delete`:** The `delete` attribute is only applicable to the [delete-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/delete-object.html) operation.
+<a id="note-8"></a>**[8] `aws.s3.delete`:** The `delete` attribute is only applicable to the [delete-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/delete-object.html) operation.
 The `delete` attribute corresponds to the `--delete` parameter of the
 [delete-objects operation within the S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/delete-objects.html).
 
-<a id="note-8"></a>**[8] `aws.s3.key`:** The `key` attribute is applicable to all object-related S3 operations, i.e. that require the object key as a mandatory parameter.
+<a id="note-9"></a>**[9] `aws.s3.key`:** The `key` attribute is applicable to all object-related S3 operations, i.e. that require the object key as a mandatory parameter.
 This applies in particular to the following operations:
 
 - [copy-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/copy-object.html)
@@ -112,12 +115,12 @@ This applies in particular to the following operations:
 - [upload-part](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part.html)
 - [upload-part-copy](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part-copy.html)
 
-<a id="note-9"></a>**[9] `aws.s3.part_number`:** The `part_number` attribute is only applicable to the [upload-part](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part.html)
+<a id="note-10"></a>**[10] `aws.s3.part_number`:** The `part_number` attribute is only applicable to the [upload-part](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part.html)
 and [upload-part-copy](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part-copy.html) operations.
 The `part_number` attribute corresponds to the `--part-number` parameter of the
 [upload-part operation within the S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part.html).
 
-<a id="note-10"></a>**[10] `aws.s3.upload_id`:** The `upload_id` attribute applies to S3 multipart-upload operations and corresponds to the `--upload-id` parameter
+<a id="note-11"></a>**[11] `aws.s3.upload_id`:** The `upload_id` attribute applies to S3 multipart-upload operations and corresponds to the `--upload-id` parameter
 of the [S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/index.html) multipart operations.
 This applies in particular to the following operations:
 

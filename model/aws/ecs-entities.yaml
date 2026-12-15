@@ -15,6 +15,10 @@ groups:
       - ref: aws.ecs.task.family
         role: descriptive
         requirement_level: recommended
+      - ref: aws.ecs.service.name
+        role: descriptive
+        requirement_level:
+          recommended: If the task belongs to an ECS service.
       - ref: aws.ecs.task.id
         role: descriptive
         requirement_level:
