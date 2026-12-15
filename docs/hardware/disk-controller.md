@@ -37,17 +37,17 @@ This metric is [recommended][MetricRecommended].
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`hw.id`](/docs/registry/attributes/hardware.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | An identifier for the hardware component, unique within the monitored host | `win32battery_battery_testsysa33_1` |
-| [`hw.state`](/docs/registry/attributes/hardware.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The current state of the component [1] | `ok`; `degraded`; `failed` |
-| [`hw.type`](/docs/registry/attributes/hardware.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | Type of the component [2] | `disk_controller` |
-| [`hw.bios_version`](/docs/registry/attributes/hardware.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | BIOS version of the hardware component | `1.2.3` |
-| [`hw.driver_version`](/docs/registry/attributes/hardware.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Driver version for the hardware component | `10.2.1-3` |
-| [`hw.firmware_version`](/docs/registry/attributes/hardware.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Firmware version of the hardware component | `2.0.1` |
-| [`hw.model`](/docs/registry/attributes/hardware.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Descriptive model name of the hardware component | `PERC H740P`; `Intel(R) Core(TM) i7-10700K`; `Dell XPS 15 Battery` |
-| [`hw.name`](/docs/registry/attributes/hardware.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | An easily-recognizable name for the hardware component | `eth0` |
-| [`hw.parent`](/docs/registry/attributes/hardware.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Unique identifier of the parent component (typically the `hw.id` attribute of the enclosure, or disk controller) | `dellStorage_perc_0` |
-| [`hw.serial_number`](/docs/registry/attributes/hardware.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Serial number of the hardware component | `CNFCP0123456789` |
-| [`hw.vendor`](/docs/registry/attributes/hardware.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Vendor name of the hardware component | `Dell`; `HP`; `Intel`; `AMD`; `LSI`; `Lenovo` |
+| [`hw.id`](/docs/registry/hw/README.md#hw.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | An identifier for the hardware component, unique within the monitored host | `win32battery_battery_testsysa33_1` |
+| [`hw.state`](/docs/registry/hw/README.md#hw.state) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The current state of the component [1] | `ok`; `degraded`; `failed` [(see more)](#hw-state-values) |
+| [`hw.type`](/docs/registry/hw/README.md#hw.type) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | Type of the component [2] | `disk_controller` |
+| [`hw.bios_version`](/docs/registry/hw/README.md#hw.bios_version) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | BIOS version of the hardware component | `1.2.3` |
+| [`hw.driver_version`](/docs/registry/hw/README.md#hw.driver_version) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Driver version for the hardware component | `10.2.1-3` |
+| [`hw.firmware_version`](/docs/registry/hw/README.md#hw.firmware_version) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Firmware version of the hardware component | `2.0.1` |
+| [`hw.model`](/docs/registry/hw/README.md#hw.model) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Descriptive model name of the hardware component | `PERC H740P`; `Intel(R) Core(TM) i7-10700K`; `Dell XPS 15 Battery` |
+| [`hw.name`](/docs/registry/hw/README.md#hw.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | An easily-recognizable name for the hardware component | `eth0` |
+| [`hw.parent`](/docs/registry/hw/README.md#hw.parent) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Unique identifier of the parent component (typically the `hw.id` attribute of the enclosure, or disk controller) | `dellStorage_perc_0` |
+| [`hw.serial_number`](/docs/registry/hw/README.md#hw.serial_number) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Serial number of the hardware component | `CNFCP0123456789` |
+| [`hw.vendor`](/docs/registry/hw/README.md#hw.vendor) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Vendor name of the hardware component | `Dell`; `HP`; `Intel`; `AMD`; `LSI`; `Lenovo` |
 
 **[1] `hw.state`:** MUST be set to one of the following values:
 
@@ -59,6 +59,8 @@ This metric is [recommended][MetricRecommended].
 
 ---
 
+<a id="hw-state-values"></a>
+
 `hw.state` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
 
 | Value | Description | Stability |
@@ -69,30 +71,9 @@ This metric is [recommended][MetricRecommended].
 | `ok` | OK | ![Development](https://img.shields.io/badge/-development-blue) |
 | `predicted_failure` | Predicted Failure | ![Development](https://img.shields.io/badge/-development-blue) |
 
----
-
-`hw.type` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
-
-| Value | Description | Stability |
-| --- | --- | --- |
-| `battery` | Battery | ![Development](https://img.shields.io/badge/-development-blue) |
-| `cpu` | CPU | ![Development](https://img.shields.io/badge/-development-blue) |
-| `disk_controller` | Disk controller | ![Development](https://img.shields.io/badge/-development-blue) |
-| `enclosure` | Enclosure | ![Development](https://img.shields.io/badge/-development-blue) |
-| `fan` | Fan | ![Development](https://img.shields.io/badge/-development-blue) |
-| `gpu` | GPU | ![Development](https://img.shields.io/badge/-development-blue) |
-| `logical_disk` | Logical disk | ![Development](https://img.shields.io/badge/-development-blue) |
-| `memory` | Memory | ![Development](https://img.shields.io/badge/-development-blue) |
-| `network` | Network | ![Development](https://img.shields.io/badge/-development-blue) |
-| `physical_disk` | Physical disk | ![Development](https://img.shields.io/badge/-development-blue) |
-| `power_supply` | Power supply | ![Development](https://img.shields.io/badge/-development-blue) |
-| `tape_drive` | Tape drive | ![Development](https://img.shields.io/badge/-development-blue) |
-| `temperature` | Temperature | ![Development](https://img.shields.io/badge/-development-blue) |
-| `voltage` | Voltage | ![Development](https://img.shields.io/badge/-development-blue) |
-
 <!-- prettier-ignore-end -->
 <!-- END AUTOGENERATED TEXT -->
 <!-- endsemconv -->
 
-[DocumentStatus]: https://opentelemetry.io/docs/specs/otel/document-status
+[DocumentStatus]: https://opentelemetry.io/docs/specs/otel/document-status/
 [MetricRecommended]: /docs/general/metric-requirement-level.md#recommended

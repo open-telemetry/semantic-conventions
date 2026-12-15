@@ -1,0 +1,27 @@
+groups:
+  - id: event.browser.web_vital
+    deprecated:
+      reason: uncategorized
+      note: >
+        Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
+    annotations:
+      dependency_resolution:
+        exclude: true
+    stability: development
+    type: event
+    name: browser.web_vital
+    brief: >
+      This event describes the website performance metrics introduced by Google, See [web vitals](https://web.dev/vitals).
+    attributes:
+      - ref: browser.web_vital.name
+        requirement_level: required
+      - ref: browser.web_vital.value
+        requirement_level: required
+      - ref: browser.web_vital.delta
+        requirement_level: required
+      - ref: browser.web_vital.id
+        requirement_level: required
+      - ref: browser.web_vital.rating
+        requirement_level: recommended
+      - ref: browser.web_vital.navigation_type
+        requirement_level: recommended

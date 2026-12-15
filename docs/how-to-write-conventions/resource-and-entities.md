@@ -178,7 +178,7 @@ minimal set of attributes that is sufficient for uniquely identifying that entit
 uniquely identified by (`process.pid`,`process.creation.time`)
 attributes. Adding for example `process.executable.name`
 attribute to the identity is unnecessary and violates the
-rule of having a [minimally sufficient ID](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.59.0/specification/entities/data-model.md#minimally-sufficient-identity).
+rule of having a [minimally sufficient ID](https://opentelemetry.io/docs/specs/otel/entities/data-model/#minimally-sufficient-identity).
 
 Identifying attributes generally form the lifespan of an entity. This is
 important, particularly, for metrics written against an entity. The lifespan
@@ -233,7 +233,7 @@ semantic convention namespacing rules.
 ## Background: Resource and Entities
 
 In OpenTelemetry, every signal is associated with a Resource.
-According to the [Specification](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.59.0/specification/resource/README.md#overview)
+According to the [Specification](https://opentelemetry.io/docs/specs/otel/resource/#overview)
 this is:
 
 > A Resource is a representation of the entity producing telemetry. Within
@@ -248,7 +248,7 @@ this is:
 > * It SHOULD allow users to determine where that entity resides within their
 >   infrastructure.
 
-All resources are composed of [Entities](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.59.0/specification/entities/README.md#overview).
+All resources are composed of [Entities](https://opentelemetry.io/docs/specs/otel/entities/#overview).
 An entity is specified as:
 
 > Entity represents an object of interest associated with
@@ -263,7 +263,7 @@ several key differences between the two:
   *descriptive* attributes.
   - Identifying attributes can be used to identify the entity
     within some system (See
-    [minimally sufficient ID](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.59.0/specification/entities/data-model.md#minimally-sufficient-identity)).
+    [minimally sufficient ID](https://opentelemetry.io/docs/specs/otel/entities/data-model/#minimally-sufficient-identity)).
     For Example, the `k8s.pod.uid` would be considered an
     identifying attribute for a pod within Kubernetes.
   - *Descriptive* attributes can be used to provide additional labels for
@@ -275,12 +275,9 @@ several key differences between the two:
     but also another entity, like `k8s.container`, `host`, etc.
 - An Entity may be conceptually similar to another (which we
   call an "is-a" relationship).
-  - For example, the `k8s.cluster` entity generically
-    represents Kubernetes clusters, while the `aws.eks.cluster`
-    entity would represent the AWS specific concept of an
-    Elastic Kubernetes cluster.
-  - In this case, a Resource from EKS could contain both the
-    `aws.eks.cluster` entity and the `k8s.cluster` entity.
+  - For example, a company might define an `acme.compute.cluster` entity with additional company-specific identifying attributes for Kubernetes clusters managed by its platform.
+  - In this case, a Resource could contain both the
+    `acme.compute.cluster` entity and the `k8s.cluster` entity.
 
 There are two key principles that are important for Entities
 and Resource in OpenTelemetry:
@@ -313,8 +310,8 @@ namespace when modelling concepts on top of `k8s`.
 Expansion to existing concepts is done through "is-a" relationships.
 These are relationships where one entity is known to represent the same
 concept as another entity, but in some new scoped context. For example,
-an `aws.eks.cluster` is a `k8s.cluster`, but not all `k8s.cluster`
-entities are `aws.eks.cluster` entities.
+an `acme.compute.cluster` is a `k8s.cluster`, but not all `k8s.cluster`
+entities are `acme.compute.cluster` entities.
 
 ### Telescoping Identity
 

@@ -9,22 +9,22 @@ groups:
         type: string
         stability: development
         brief: "The ISO 3166-1 alpha-2 2-character country code associated with the mobile carrier network."
-        examples: "DE"
+        examples: ["DE"]
       - id: network.carrier.mcc
         type: string
         stability: development
         brief: "The mobile carrier country code."
-        examples: "310"
+        examples: ["310"]
       - id: network.carrier.mnc
         type: string
         stability: development
         brief: "The mobile carrier network code."
-        examples: "001"
+        examples: ["001"]
       - id: network.carrier.name
         type: string
         stability: development
         brief: "The name of the mobile carrier."
-        examples: "sprint"
+        examples: ["sprint"]
       - id: network.connection.subtype
         type:
           members:
@@ -114,7 +114,7 @@ groups:
               stability: development
         stability: development
         brief: 'This describes more details regarding the connection.type. It may be the type of cell technology connection, but it could be used for describing details about a Wi-Fi connection.'
-        examples: 'LTE'
+        examples: ['LTE']
       - id: network.connection.type
         type:
           members:
@@ -136,12 +136,71 @@ groups:
               stability: development
         stability: development
         brief: 'The internet connection type.'
-        examples: 'wifi'
+        examples: ['wifi']
       - id: network.local.address
         stability: stable
         type: string
         brief: Local address of the network connection - IP address or UNIX domain socket name.
         examples: ['10.1.2.80', '/tmp/my.sock']
+      - id: network.local.prefix
+        stability: development
+        type: string
+        brief: "The IP prefix associated with the local IP address, in CIDR notation."
+        note: |
+          > [!WARNING]
+          >
+          > This attribute may contain sensitive (PII) information. A `/32` IPv4 prefix
+          > or `/128` IPv6 prefix preserves the complete endpoint IP address.
+          > Using CIDR notation does not guarantee that the data is anonymous.
+
+          The value MUST be an IPv4 or IPv6 network prefix in CIDR notation, as defined in
+          [RFC 4632](https://www.rfc-editor.org/rfc/rfc4632.html) for IPv4 and
+          [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.3) for IPv6.
+          IPv4 prefixes MUST use a dotted-decimal address followed by `/` and a decimal
+          prefix length from 0 to 32. IPv6 prefixes MUST use the canonical address text
+          representation defined in [RFC 5952](https://www.rfc-editor.org/rfc/rfc5952.html),
+          followed by `/` and a decimal prefix length from 0 to 128. All host bits in
+          the address MUST be set to zero. The value MUST NOT contain a domain name,
+          UNIX domain socket name, or IPv6 zone identifier.
+
+          Instrumentation or Collector receivers that populate this attribute MUST
+          convert native representations, such as an address and subnet mask or an
+          address and prefix length, to equivalent CIDR notation before emitting it.
+
+          This attribute MAY be set whether or not `network.local.address` is set. If
+          `network.local.address` is also set to an IP address, it MUST use the same IP version
+          and be contained in this prefix.
+        examples: ['192.0.2.0/24', '2001:db8::/32']
+      - id: network.local.mac.address
+        stability: development
+        type: string
+        brief: 'Local Media Access Control (MAC) address of the network connection.'
+        note: |
+          MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
+          as hyphen-separated octets in uppercase hexadecimal form from most to least significant.
+
+          > [!WARNING]
+          >
+          > This attribute may contain sensitive (PII) information.
+        examples: ['00-00-5E-00-53-23']
+      - id: network.local.as.number
+        stability: development
+        type: int
+        brief: "The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the local IP address."
+        note: >
+          This attribute SHOULD only be set when the local address is an IP address and
+          the ASN is available from routing, enrichment, or lookup data. The value SHOULD
+          be represented as an integer without the `AS` prefix.
+        examples: [64496, 15169]
+      - id: network.local.as.organization
+        stability: development
+        type: string
+        brief: "The name of the organization associated with the autonomous system of the local IP address."
+        note: >
+          This attribute SHOULD only be set when `network.local.as.number` is set and the
+          organization name is available. The value SHOULD be the organization name as
+          provided by the lookup or enrichment source, not the AS name or short code.
+        examples: ["Example Networks Inc.", "Google LLC"]
       - id: network.local.port
         stability: stable
         type: int
@@ -152,6 +211,65 @@ groups:
         type: string
         brief: Peer address of the network connection - IP address or UNIX domain socket name.
         examples: ['10.1.2.80', '/tmp/my.sock']
+      - id: network.peer.prefix
+        stability: development
+        type: string
+        brief: "The IP prefix associated with the peer IP address, in CIDR notation."
+        note: |
+          > [!WARNING]
+          >
+          > This attribute may contain sensitive (PII) information. A `/32` IPv4 prefix
+          > or `/128` IPv6 prefix preserves the complete endpoint IP address.
+          > Using CIDR notation does not guarantee that the data is anonymous.
+
+          The value MUST be an IPv4 or IPv6 network prefix in CIDR notation, as defined in
+          [RFC 4632](https://www.rfc-editor.org/rfc/rfc4632.html) for IPv4 and
+          [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.3) for IPv6.
+          IPv4 prefixes MUST use a dotted-decimal address followed by `/` and a decimal
+          prefix length from 0 to 32. IPv6 prefixes MUST use the canonical address text
+          representation defined in [RFC 5952](https://www.rfc-editor.org/rfc/rfc5952.html),
+          followed by `/` and a decimal prefix length from 0 to 128. All host bits in
+          the address MUST be set to zero. The value MUST NOT contain a domain name,
+          UNIX domain socket name, or IPv6 zone identifier.
+
+          Instrumentation or Collector receivers that populate this attribute MUST
+          convert native representations, such as an address and subnet mask or an
+          address and prefix length, to equivalent CIDR notation before emitting it.
+
+          This attribute MAY be set whether or not `network.peer.address` is set. If
+          `network.peer.address` is also set to an IP address, it MUST use the same IP version
+          and be contained in this prefix.
+        examples: ['192.0.2.0/24', '2001:db8::/32']
+      - id: network.peer.mac.address
+        stability: development
+        type: string
+        brief: 'Peer Media Access Control (MAC) address of the network connection.'
+        note: |
+          MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
+          as hyphen-separated octets in uppercase hexadecimal form from most to least significant.
+
+          > [!WARNING]
+          >
+          > This attribute may contain sensitive (PII) information.
+        examples: ['00-00-5E-00-53-23']
+      - id: network.peer.as.number
+        stability: development
+        type: int
+        brief: "The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the peer IP address."
+        note: >
+          This attribute SHOULD only be set when the peer address is an IP address and
+          the ASN is available from routing, enrichment, or lookup data. The value SHOULD
+          be represented as an integer without the `AS` prefix.
+        examples: [64496, 15169]
+      - id: network.peer.as.organization
+        stability: development
+        type: string
+        brief: "The name of the organization associated with the autonomous system of the peer IP address."
+        note: >
+          This attribute SHOULD only be set when `network.peer.as.number` is set and the
+          organization name is available. The value SHOULD be the organization name as
+          provided by the lookup or enrichment source, not the AS name or short code.
+        examples: ["Example Networks Inc.", "Google LLC"]
       - id: network.peer.port
         stability: stable
         type: int
@@ -176,17 +294,73 @@ groups:
         stability: stable
         type:
           members:
+            - id: icmp
+              value: 'icmp'
+              brief: "ICMP (IANA protocol 1)"
+              stability: development
+            - id: igmp
+              value: 'igmp'
+              brief: "IGMP (IANA protocol 2)"
+              stability: development
+            - id: ipv4
+              value: 'ipv4'
+              brief: "IPv4 encapsulation / IP-in-IP (IANA protocol 4)."
+              stability: development
             - id: tcp
               value: 'tcp'
-              brief: "TCP"
+              brief: "TCP (IANA protocol 6)"
               stability: stable
             - id: udp
               value: 'udp'
-              brief: "UDP"
+              brief: "UDP (IANA protocol 17)"
               stability: stable
+            - id: dccp
+              value: 'dccp'
+              brief: "DCCP (IANA protocol 33)"
+              stability: development
+            - id: ipv6
+              value: 'ipv6'
+              brief: "IPv6 encapsulation (IANA protocol 41)."
+              stability: development
+            - id: gre
+              value: 'gre'
+              brief: "GRE (IANA protocol 47)"
+              stability: development
+            - id: esp
+              value: 'esp'
+              brief: "IPsec ESP (IANA protocol 50)"
+              stability: development
+            - id: ah
+              value: 'ah'
+              brief: "IPsec AH (IANA protocol 51)"
+              stability: development
+            - id: ipv6_icmp
+              value: 'ipv6-icmp'
+              brief: "ICMPv6 (IANA protocol 58, keyword IPv6-ICMP)"
+              stability: development
+            - id: eigrp
+              value: 'eigrp'
+              brief: "EIGRP (IANA protocol 88)"
+              stability: development
+            - id: ospfigp
+              value: 'ospfigp'
+              brief: "OSPF (IANA protocol 89, keyword OSPFIGP)"
+              stability: development
+            - id: pim
+              value: 'pim'
+              brief: "PIM (IANA protocol 103)"
+              stability: development
+            - id: vrrp
+              value: 'vrrp'
+              brief: "VRRP (IANA protocol 112)"
+              stability: development
+            - id: sctp
+              value: 'sctp'
+              brief: "SCTP (IANA protocol 132)"
+              stability: development
             - id: pipe
               value: "pipe"
-              brief: 'Named or anonymous pipe.'
+              brief: 'Named or anonymous pipe. Not IANA protocol 131 (Private IP Encapsulation within IP).'
               stability: stable
             - id: unix
               value: 'unix'
@@ -194,33 +368,101 @@ groups:
               stability: stable
             - id: quic
               value: 'quic'
-              brief: "QUIC"
+              brief: "QUIC transport protocol. Not an IANA protocol number; QUIC typically runs over UDP."
               stability: stable
         brief: >
-          [OSI transport layer](https://wikipedia.org/wiki/Transport_layer) or
+          [OSI transport layer](https://wikipedia.org/wiki/Transport_layer),
+          [IANA protocol number](https://www.iana.org/assignments/protocol-numbers)
+          keyword for IP packets, or
           [inter-process communication method](https://wikipedia.org/wiki/Inter-process_communication).
         note: |
           The value SHOULD be normalized to lowercase.
 
+          For IP packets, well-known values are IANA protocol-number
+          keywords, lowercased
+          ([Assigned Internet Protocol Numbers](https://www.iana.org/assignments/protocol-numbers))
+          from the IPv4 `Protocol` or IPv6 `Next Header` field. `ipv4` and
+          `ipv6` mean IP-in-IP encapsulation, not `network.type`. `pipe`,
+          `unix`, and `quic` are not IANA protocol numbers.
+
           Consider always setting the transport when setting a port number, since
           a port number is ambiguous without knowing the transport. For example
           different processes could be listening on TCP port 12345 and UDP port 12345.
-        examples: ['tcp', 'udp']
+
+          If the instrumentation unwraps IP-in-IP, GRE, or ESP, it SHOULD set
+          `network.transport` to the inner protocol. Otherwise it MAY emit
+          `ipv4`, `ipv6`, `gre`, or `esp`.
+        examples: ['tcp', 'udp', 'icmp']
       - id: network.type
         stability: stable
         type:
           members:
             - id: ipv4
               value: 'ipv4'
-              brief: "IPv4"
+              brief: "IPv4 (EtherType 0x0800)"
               stability: stable
+            - id: arp
+              value: 'arp'
+              brief: "Address Resolution Protocol (ARP). EtherType 0x0806."
+              stability: development
+            - id: ethernet
+              value: 'ethernet'
+              brief: "Transparent Ethernet Bridging. EtherType 0x6558."
+              stability: development
+            - id: vlan
+              value: 'vlan'
+              brief: "IEEE 802.1Q Customer VLAN Tag (C-Tag). EtherType 0x8100."
+              stability: development
             - id: ipv6
               value: 'ipv6'
-              brief: "IPv6"
+              brief: "IPv6 (EtherType 0x86DD)"
               stability: stable
-        brief: '[OSI network layer](https://wikipedia.org/wiki/Network_layer) or non-OSI equivalent.'
-        note: The value SHOULD be normalized to lowercase.
-        examples: ['ipv4', 'ipv6']
+            - id: qinq
+              value: 'qinq'
+              brief: "IEEE 802.1ad / 802.1Q Service VLAN Tag (S-Tag). EtherType 0x88A8."
+              stability: development
+            - id: macsec
+              value: 'macsec'
+              brief: "IEEE 802.1AE MACsec. EtherType 0x88E5."
+              stability: development
+            - id: pbb
+              value: 'pbb'
+              brief: "Provider Backbone Bridging instance tag. EtherType 0x88E7."
+              stability: development
+            - id: mvrp
+              value: 'mvrp'
+              brief: "Multiple VLAN Registration Protocol (MVRP). EtherType 0x88F5."
+              stability: development
+            - id: fcoe
+              value: 'fcoe'
+              brief: "Fibre Channel over Ethernet (FCoE). EtherType 0x8906."
+              stability: development
+            - id: roce
+              value: 'roce'
+              brief: "RDMA over Converged Ethernet (RoCE). EtherType 0x8915."
+              stability: development
+            - id: loopback
+              value: 'loopback'
+              brief: "Loopback. EtherType 0x9000."
+              stability: development
+        brief: >
+          [EtherType](https://wikipedia.org/wiki/EtherType) of the observed frame,
+          or [OSI network layer](https://wikipedia.org/wiki/Network_layer) / non-OSI
+          equivalent for non-Ethernet networks.
+        note: |
+          The value SHOULD be normalized to lowercase.
+
+          Well-known values are IEEE 802 EtherTypes. See
+          [IANA IEEE 802 Numbers](https://www.iana.org/assignments/ieee-802-numbers#ieee-802-numbers-1).
+          An EtherType may name an L2 encapsulation (`vlan`) or an L3 payload
+          (`ipv4`).
+
+          If the instrumentation unwraps L2 encapsulations (`vlan`, `qinq`,
+          `macsec`, `pbb`), it SHOULD set `network.type` to the inner EtherType.
+          Otherwise it MAY emit the encapsulation type.
+
+          `ipv4` and `ipv6` here are EtherTypes, not IANA protocol numbers.
+        examples: ['ipv4', 'ipv6', 'arp']
       - id: network.io.direction
         type:
           members:
@@ -239,44 +481,44 @@ groups:
         type: string
         brief: 'The network interface name.'
         examples: [ 'lo', 'eth0' ]
-        stability: development
+        stability: release_candidate
       - id: network.connection.state
         type:
           members:
             - id: closed
               value: 'closed'
-              stability: development
+              stability: release_candidate
             - id: close_wait
               value: 'close_wait'
-              stability: development
+              stability: release_candidate
             - id: closing
               value: 'closing'
-              stability: development
+              stability: release_candidate
             - id: established
               value: 'established'
-              stability: development
+              stability: release_candidate
             - id: fin_wait_1
               value: 'fin_wait_1'
-              stability: development
+              stability: release_candidate
             - id: fin_wait_2
               value: 'fin_wait_2'
-              stability: development
+              stability: release_candidate
             - id: last_ack
               value: 'last_ack'
-              stability: development
+              stability: release_candidate
             - id: listen
               value: 'listen'
-              stability: development
+              stability: release_candidate
             - id: syn_received
               value: 'syn_received'
-              stability: development
+              stability: release_candidate
             - id: syn_sent
               value: 'syn_sent'
-              stability: development
+              stability: release_candidate
             - id: time_wait
               value: 'time_wait'
-              stability: development
-        stability: development
+              stability: release_candidate
+        stability: release_candidate
         brief: "The state of network connection"
         note: "Connection states are defined as part of the [rfc9293](https://datatracker.ietf.org/doc/html/rfc9293#section-3.3.2)"
         examples: [ "close_wait" ]

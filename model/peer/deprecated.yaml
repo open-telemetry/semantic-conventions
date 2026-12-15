@@ -12,8 +12,8 @@ groups:
         type: string
         stability: development
         deprecated:
-          reason: renamed
-          renamed_to: service.peer.name
+          reason: uncategorized
+          note: Use `server.service.name` on the client side or `client.service.name` on the server side.
         brief: >
           The [`service.name`](/docs/resource/README.md#service)
           of the remote service. SHOULD be equal to the actual `service.name`
@@ -25,4 +25,4 @@ groups:
           - A Redis cache of auth tokens as `peer.service="AuthTokenCache"`.
 
           - A gRPC service `rpc.service="io.opentelemetry.AuthService"` may be hosted in both a gateway, `peer.service="ExternalApiService"` and a backend, `peer.service="AuthService"`.
-        examples: "AuthTokenCache"
+        examples: ["AuthTokenCache"]

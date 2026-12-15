@@ -90,6 +90,7 @@ This section describes how to do code-generation with weaver.
 > Weaver supports Semantic Conventions version starting from [1.26.0](https://github.com/open-telemetry/semantic-conventions/tree/v1.26.0).
 
 Code-generation is based on YAML definitions in the specific version of semantic conventions.
+See [model annotations](/model/README.md#annotations) for annotations used by code generators and templates, such as `code_generation.metric_value_type` and `code_generation.exclude`.
 Usually, it involves several steps where some can be semi-automated:
 
 1. Manually update the Semantic Conventions version in config
