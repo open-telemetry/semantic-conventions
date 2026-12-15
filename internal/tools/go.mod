@@ -4,7 +4,7 @@ go 1.26.0
 
 toolchain go1.27.4
 
-require go.opentelemetry.io/build-tools/chloggen v0.31.0
+require go.opentelemetry.io/build-tools/chloggen v0.32.0
 
 require (
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
