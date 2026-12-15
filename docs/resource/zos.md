@@ -1,5 +1,5 @@
 ---
-title: z/OS software
+title: z/OS
 ---
 
 # z/OS
