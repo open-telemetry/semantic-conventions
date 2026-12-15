@@ -1,0 +1,4 @@
+change_type: deprecation
+component: mainframe
+note: Deprecate `mainframe.lpar.name` in core in favor of `open-telemetry/semantic-conventions-mainframe`.
+issues: [4479]
