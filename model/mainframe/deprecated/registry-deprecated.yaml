@@ -1,0 +1,20 @@
+groups:
+  - id: registry.mainframe.lpar
+    type: attribute_group
+    display_name: Mainframe LPAR Attributes (Moved)
+    brief: >
+      Mainframe LPAR attributes have moved to the
+      [OpenTelemetry Mainframe semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-mainframe).
+    attributes:
+      - id: mainframe.lpar.name
+        deprecated:
+          reason: uncategorized
+          note: >
+            Moved to the [OpenTelemetry Mainframe semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-mainframe).
+        annotations:
+          dependency_resolution:
+            exclude: true
+        type: string
+        stability: development
+        brief: "Name of the logical partition that hosts a systems with a mainframe operating system."
+        examples: ["LPAR01"]
