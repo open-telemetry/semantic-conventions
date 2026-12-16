@@ -20,6 +20,7 @@ Only checks that are **not** available upstream are kept here:
   This is a semantic-conventions editorial requirement rather than a general
   registry rule.
 - `reference_attributes.rego` - requires attributes ending with `_ref` to have type `string` and to have a counterpart attribute without `_ref`.
+- `metric_instrument_async.rego` - rejects `code_generation.metric_instrument_async: true` on histogram metrics, which have no asynchronous counterpart.
 - `unbounded_attributes.rego` - requires attributes marked with `unbounded_size: true` to never have requirement level `required`.
 - `namespace_ownership.rego` - rejects non-deprecated attributes and signals in
   namespaces owned by another registry (see

@@ -10,7 +10,7 @@ groups:
         stability: development
         brief: >
           Linux: one of "hit" (NFSD_STATS_RC_HITS), "miss" (NFSD_STATS_RC_MISSES), or "nocache" (NFSD_STATS_RC_NOCACHE -- uncacheable)
-        examples: 'hit'
+        examples: ['hit']
       - id: nfs.operation.name
         type: string
         stability: development

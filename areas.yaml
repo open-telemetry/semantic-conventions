@@ -77,8 +77,11 @@ areas:
     labels:
       - area:browser
     status:
-      - accepting_contributions
-      - active
+      - not_accepting_changes
+    notes: >-
+      Browser conventions have moved to the
+      [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
+      Only deprecated definitions remain here.
 
   - name: "Semantic Conventions: Client Instrumentation"
     owner:
@@ -92,10 +95,12 @@ areas:
       - area:device
       - area:mobile
       - area:session
-
     status:
-      - accepting_contributions
-      - active
+      - not_accepting_changes
+    notes: >-
+      Client instrumentation conventions have moved to the
+      [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
+      Only deprecated definitions remain here.
 
   - name: "Semantic Conventions: Resources and Entities"
     owner:
@@ -225,8 +230,11 @@ areas:
       - area:mainframe
       - area:zos
     status:
-      - accepting_contributions
-      - active
+      - not_accepting_changes
+    notes: >-
+      Mainframe conventions have moved to the
+      [OpenTelemetry Mainframe semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-mainframe).
+      Only deprecated definitions remain here.
 
   - name: "Semantic Conventions: Profiling"
     owner:
