@@ -1,0 +1,6 @@
+change_type: deprecation
+component: otel
+note: Deprecate `zipkin_http_span_exporter` in `otel.component.type`.
+issues: [2229]
+subtext: |
+  To send traces to Zipkin over OTLP, see the [Zipkin exporter migration guide](https://opentelemetry.io/blog/2025/deprecating-zipkin-exporters/).
