@@ -8,7 +8,7 @@ linkTitle: URL
 
 This document defines semantic conventions for URL.
 
-* [Attributes](../registry/attributes/url.md)
+* [Attributes](../registry/url/README.md)
 
 ## Sensitive information
 

@@ -79,7 +79,7 @@ groups:
         type: int
         brief: >
           Deprecated, use `messaging.destination.partition.id` instead.
-        examples: 2
+        examples: [2]
         deprecated:
           reason: uncategorized
           note: Record string representation of the partition ID in `messaging.destination.partition.id` attribute.
@@ -113,13 +113,13 @@ groups:
           reason: renamed
           renamed_to: messaging.consumer.group.name
         stability: development
-        examples: 'my-group'
+        examples: ['my-group']
       - id: messaging.rocketmq.client_group
         type: string
         brief: >
           Deprecated, use `messaging.consumer.group.name` instead.
         stability: development
-        examples: 'myConsumerGroup'
+        examples: ['myConsumerGroup']
         deprecated:
           reason: uncategorized
           note: >
@@ -129,7 +129,7 @@ groups:
         brief: >
           Deprecated, use `messaging.consumer.group.name` instead.
         stability: development
-        examples: '$Default'
+        examples: ['$Default']
         deprecated:
           reason: renamed
           renamed_to: messaging.consumer.group.name
@@ -138,7 +138,7 @@ groups:
         brief: >
           Deprecated, use `messaging.destination.subscription.name` instead.
         stability: development
-        examples: 'subscription-a'
+        examples: ['subscription-a']
         deprecated:
           reason: renamed
           renamed_to: messaging.destination.subscription.name
@@ -147,7 +147,7 @@ groups:
         stability: development
         brief: >
           Deprecated, use `kafka.offset` instead.
-        examples: 42
+        examples: [42]
         deprecated:
           reason: renamed
           renamed_to: kafka.offset
@@ -173,7 +173,7 @@ groups:
         note: >
           If the key type is not string, it's string representation has to be supplied for the attribute.
           If the key has no unambiguous, canonical string form, don't include its value.
-        examples: 'myKey'
+        examples: ['myKey']
         deprecated:
           reason: renamed
           renamed_to: kafka.message.key
@@ -181,7 +181,7 @@ groups:
         type: int
         stability: development
         brief: 'Deprecated, use `kafka.offset` instead.'
-        examples: 42
+        examples: [42]
         deprecated:
           reason: renamed
           renamed_to: kafka.offset
@@ -208,7 +208,7 @@ groups:
         type: string
         stability: development
         brief: 'Deprecated, use `rabbitmq.destination.routing_key` instead.'
-        examples: 'myKey'
+        examples: ['myKey']
         deprecated:
           reason: renamed
           renamed_to: rabbitmq.destination.routing_key
@@ -216,7 +216,7 @@ groups:
         type: int
         stability: development
         brief: 'Deprecated, use `rabbitmq.message.delivery_tag` instead.'
-        examples: 123
+        examples: [123]
         deprecated:
           reason: renamed
           renamed_to: rabbitmq.message.delivery_tag
@@ -240,7 +240,7 @@ groups:
         type: int
         stability: development
         brief: 'Deprecated, use `rocketmq.message.delay_time_level` instead.'
-        examples: 3
+        examples: [3]
         deprecated:
           reason: renamed
           renamed_to: rocketmq.message.delay_time_level
@@ -248,7 +248,7 @@ groups:
         type: int
         stability: development
         brief: 'Deprecated, use `rocketmq.message.delivery_timestamp` instead.'
-        examples: 1665987217045
+        examples: [1665987217045]
         deprecated:
           reason: renamed
           renamed_to: rocketmq.message.delivery_timestamp
@@ -256,7 +256,7 @@ groups:
         type: string
         stability: development
         brief: 'Deprecated, use `rocketmq.message.group` instead.'
-        examples: 'myMessageGroup'
+        examples: ['myMessageGroup']
         deprecated:
           reason: renamed
           renamed_to: rocketmq.message.group
@@ -273,7 +273,7 @@ groups:
         type: string
         stability: development
         brief: 'Deprecated, use `rocketmq.message.tag` instead.'
-        examples: tagA
+        examples: [tagA]
         deprecated:
           reason: renamed
           renamed_to: rocketmq.message.tag
@@ -305,7 +305,7 @@ groups:
         type: string
         stability: development
         brief: 'Deprecated, use `rocketmq.namespace` instead.'
-        examples: 'myNamespace'
+        examples: ['myNamespace']
         deprecated:
           reason: renamed
           renamed_to: rocketmq.namespace
@@ -313,7 +313,7 @@ groups:
         type: string
         stability: development
         brief: 'Deprecated, use `gcp.pubsub.message.ordering_key` instead.'
-        examples: 'ordering_key'
+        examples: ['ordering_key']
         deprecated:
           reason: renamed
           renamed_to: gcp.pubsub.message.ordering_key
@@ -321,7 +321,7 @@ groups:
         type: string
         stability: development
         brief: 'Deprecated, use `gcp.pubsub.message.ack_id` instead.'
-        examples: 'ack_id'
+        examples: ['ack_id']
         deprecated:
           reason: renamed
           renamed_to: gcp.pubsub.message.ack_id
@@ -329,7 +329,7 @@ groups:
         type: int
         stability: development
         brief: 'Deprecated, use `gcp.pubsub.message.ack_deadline` instead.'
-        examples: 10
+        examples: [10]
         deprecated:
           reason: renamed
           renamed_to: gcp.pubsub.message.ack_deadline
@@ -337,7 +337,7 @@ groups:
         type: int
         stability: development
         brief: 'Deprecated, use `gcp.pubsub.message.delivery_attempt` instead.'
-        examples: 2
+        examples: [2]
         deprecated:
           reason: renamed
           renamed_to: gcp.pubsub.message.delivery_attempt
@@ -345,7 +345,7 @@ groups:
         type: int
         stability: development
         brief: 'Deprecated, use `azure.servicebus.message.delivery_count` instead.'
-        examples: 2
+        examples: [2]
         deprecated:
           reason: renamed
           renamed_to: azure.servicebus.message.delivery_count
@@ -353,7 +353,7 @@ groups:
         type: int
         stability: development
         brief: 'Deprecated, use `azure.servicebus.message.enqueued_time` instead.'
-        examples: 1701393730
+        examples: [1701393730]
         deprecated:
           reason: renamed
           renamed_to: azure.servicebus.message.enqueued_time
@@ -385,7 +385,7 @@ groups:
         type: int
         stability: development
         brief: 'Deprecated, use `azure.eventhubs.message.enqueued_time` instead.'
-        examples: 1701393730
+        examples: [1701393730]
         deprecated:
           reason: renamed
           renamed_to: azure.eventhubs.message.enqueued_time
