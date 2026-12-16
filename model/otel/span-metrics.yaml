@@ -1,7 +1,7 @@
 groups:
-  - id: metric.otel.span.duration
+  - id: metric.traces.span.metrics.duration
     type: metric
-    metric_name: otel.span.duration
+    metric_name: traces.span.metrics.duration
     annotations:
       code_generation:
         metric_value_type: double

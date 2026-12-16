@@ -2,7 +2,7 @@ change_type: new_component
 
 component: otel
 
-note: Add `otel.span.duration` metric and `otel.span.name`, `otel.span.kind` attributes for span-derived metrics.
+note: Add `traces.span.metrics.duration` metric and `otel.span.name`, `otel.span.kind` attributes for span-derived metrics.
 
 issues: [4240]
 
