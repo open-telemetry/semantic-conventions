@@ -69,14 +69,14 @@ groups:
         stability: development
         brief: >
           The identifier of the partition messages are sent to or received from, unique within the `messaging.destination.name`.
-        examples: '1'
+        examples: ['1']
       - id: messaging.message.conversation_id
         type: string
         stability: development
         brief: >
           The conversation ID identifying the conversation to which the message belongs,
           represented as a string. Sometimes called "Correlation ID".
-        examples: 'MyConversationId'
+        examples: ['MyConversationId']
       - id: messaging.message.envelope.size
         type: int
         stability: development
@@ -85,12 +85,12 @@ groups:
         note: |
           This can refer to both the compressed or uncompressed size. If both sizes are known, the uncompressed
           size should be used.
-        examples: 2738
+        examples: [2738]
       - id: messaging.message.id
         type: string
         stability: development
         brief: 'A value used by the messaging system as an identifier for the message, represented as a string.'
-        examples: '452a7c7c7c7048c2f887f61572b18fc2'
+        examples: ['452a7c7c7c7048c2f887f61572b18fc2']
       - id: messaging.message.body.size
         type: int
         stability: development
@@ -99,7 +99,7 @@ groups:
         note: |
           This can refer to both the compressed or uncompressed body size. If both sizes are known, the uncompressed
           body size should be used.
-        examples: 1439
+        examples: [1439]
       - id: messaging.operation.type
         type:
           members:

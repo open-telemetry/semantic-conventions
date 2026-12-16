@@ -15,7 +15,7 @@ ignorePaths:
   - '**.rego'
   - 'package.json'
   - '**/deprecated/*.yaml'
-  - 'docs/registry/attributes/gen-ai.md'
+  - 'docs/registry/gen-ai/README.md'
 patterns:
   - name: CodeBlock
     pattern: |

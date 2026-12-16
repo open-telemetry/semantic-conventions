@@ -17,6 +17,7 @@ owned_namespaces := {
     "openai": "https://github.com/open-telemetry/semantic-conventions-genai",
     "a2a": "https://github.com/open-telemetry/semantic-conventions-genai",
     "zos": "https://github.com/open-telemetry/semantic-conventions-mainframe",
+    "mainframe": "https://github.com/open-telemetry/semantic-conventions-mainframe",
     "enduser": "https://github.com/open-telemetry/semantic-conventions-client-side",
     "device": "https://github.com/open-telemetry/semantic-conventions-client-side",
     "app": "https://github.com/open-telemetry/semantic-conventions-client-side",

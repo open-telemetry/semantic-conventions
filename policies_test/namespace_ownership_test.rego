@@ -31,13 +31,14 @@ test_fails_on_each_federated_owner if {
     findings := deny with input as {"registry": {
         "attributes": [
             {"key": "zos.sysplex.name", "type": "string", "brief": "Sysplex."},
+            {"key": "mainframe.lpar.name", "type": "string", "brief": "LPAR."},
             {"key": "enduser.id", "type": "string", "brief": "End user."},
             {"key": "a2a.task.id", "type": "string", "brief": "Task."},
         ],
         "spans": [{"type": "a2a.client", "brief": "Client."}],
         "entities": [{"type": "zos.software", "brief": "Software."}],
     }}
-    count(findings) == 5
+    count(findings) == 6
     owners := {f.context.owner | some f in findings}
     owners == {
         "https://github.com/open-telemetry/semantic-conventions-mainframe",
