@@ -86,8 +86,8 @@ attribute_groups:
           Semantic conventions for individual database systems SHOULD document what
           `db.response.status_code` means in the context of that system.
 
-          If a signal does not require a status code on success, unstable
-          instrumentations MAY record an available code by default instead of requiring
+          If a status code is available on success but the signal does not require it,
+          unstable instrumentations MAY record it by default instead of requiring
           [opt-in](/docs/general/attribute-requirement-level.md#opt-in).
           Stable instrumentations MAY switch to this default only in a new major
           version, subject to their own compatibility rules.
