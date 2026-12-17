@@ -117,7 +117,7 @@ A Kubernetes CronJob object.
 
 This attribute aligns with the `creationTimestamp` field of the
 [K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
-in UTC RFC 3339 format.
+in UTC ISO 8601 (RFC 3339 compatible) format.
 
 <a id="entity.k8s.cronjob-note-3"></a>**[3] `k8s.cronjob.label.<key>`:** Examples:
 
@@ -159,7 +159,7 @@ A Kubernetes DaemonSet object.
 
 This attribute aligns with the `creationTimestamp` field of the
 [K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
-in UTC RFC 3339 format.
+in UTC ISO 8601 (RFC 3339 compatible) format.
 
 <a id="entity.k8s.daemonset-note-3"></a>**[3] `k8s.daemonset.label.<key>`:** Examples:
 
@@ -201,7 +201,7 @@ A Kubernetes Deployment object.
 
 This attribute aligns with the `creationTimestamp` field of the
 [K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
-in UTC RFC 3339 format.
+in UTC ISO 8601 (RFC 3339 compatible) format.
 
 <a id="entity.k8s.deployment-note-3"></a>**[3] `k8s.deployment.label.<key>`:** Examples:
 
@@ -295,7 +295,7 @@ A Kubernetes Job object.
 
 This attribute aligns with the `creationTimestamp` field of the
 [K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
-in UTC RFC 3339 format.
+in UTC ISO 8601 (RFC 3339 compatible) format.
 
 <a id="entity.k8s.job-note-3"></a>**[3] `k8s.job.label.<key>`:** Examples:
 
@@ -336,7 +336,7 @@ A Kubernetes Namespace.
 
 This attribute aligns with the `creationTimestamp` field of the
 [K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
-in UTC RFC 3339 format.
+in UTC ISO 8601 (RFC 3339 compatible) format.
 
 <a id="entity.k8s.namespace-note-3"></a>**[3] `k8s.namespace.label.<key>`:** Examples:
 
@@ -378,7 +378,7 @@ A Kubernetes Node object.
 
 This attribute aligns with the `creationTimestamp` field of the
 [K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
-in UTC RFC 3339 format.
+in UTC ISO 8601 (RFC 3339 compatible) format.
 
 <a id="entity.k8s.node-note-3"></a>**[3] `k8s.node.label.<key>`:** Examples:
 
@@ -441,7 +441,7 @@ A Kubernetes [PersistentVolume](https://kubernetes.io/docs/concepts/storage/pers
 
 This attribute aligns with the `creationTimestamp` field of the
 [K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
-in UTC RFC 3339 format.
+in UTC ISO 8601 (RFC 3339 compatible) format.
 
 <a id="entity.k8s.persistentvolume-note-3"></a>**[3] `k8s.persistentvolume.label.<key>`:** Examples:
 
@@ -516,7 +516,7 @@ A Kubernetes [PersistentVolumeClaim](https://kubernetes.io/docs/concepts/storage
 
 This attribute aligns with the `creationTimestamp` field of the
 [K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
-in UTC RFC 3339 format.
+in UTC ISO 8601 (RFC 3339 compatible) format.
 
 <a id="entity.k8s.persistentvolumeclaim-note-3"></a>**[3] `k8s.persistentvolumeclaim.label.<key>`:** Examples:
 
@@ -565,7 +565,7 @@ at which the Pod was acknowledged by the Kubelet.
 
 This attribute aligns with the `creationTimestamp` field of the
 [K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
-in UTC RFC 3339 format.
+in UTC ISO 8601 (RFC 3339 compatible) format.
 
 <a id="entity.k8s.pod-note-3"></a>**[3] `k8s.pod.hostname`:** The K8s Pod spec has an optional hostname field, which can be used to specify a hostname.
 Refer to [K8s docs](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-hostname-and-subdomain-field)
@@ -626,7 +626,7 @@ A Kubernetes ReplicaSet object.
 
 This attribute aligns with the `creationTimestamp` field of the
 [K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
-in UTC RFC 3339 format.
+in UTC ISO 8601 (RFC 3339 compatible) format.
 
 <a id="entity.k8s.replicaset-note-3"></a>**[3] `k8s.replicaset.label.<key>`:** Examples:
 
@@ -782,7 +782,7 @@ A Kubernetes StatefulSet object.
 
 This attribute aligns with the `creationTimestamp` field of the
 [K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
-in UTC RFC 3339 format.
+in UTC ISO 8601 (RFC 3339 compatible) format.
 
 <a id="entity.k8s.statefulset-note-3"></a>**[3] `k8s.statefulset.label.<key>`:** Examples:
 
