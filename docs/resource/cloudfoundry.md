@@ -134,8 +134,8 @@ as reported by `cf apps`.
 | Description | [`cloudfoundry.process.type`](/docs/registry/cloudfoundry/README.md#cloudfoundry.process.type) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The type of process. [2] | `web` |
 
 **[1] `cloudfoundry.process.id`:** Application instrumentation should use the value from environment
-variable `VCAP_APPLICATION.process_id`. It is supposed to be equal to
-`VCAP_APPLICATION.app_id` for applications deployed to the runtime.
+variable `VCAP_APPLICATION.process_id`, which identifies the process.
+The application is identified by `VCAP_APPLICATION.application_id`.
 For system components, this could be the actual PID.
 
 **[2] `cloudfoundry.process.type`:** CloudFoundry applications can consist of multiple jobs. Usually the
