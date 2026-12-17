@@ -382,7 +382,7 @@ groups:
             Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).
         type: string
         brief: The name of the GenAI model a request is being made to.
-        examples: 'gpt-4'
+        examples: ['gpt-4']
 
       - id: gen_ai.request.max_tokens
         stability: development

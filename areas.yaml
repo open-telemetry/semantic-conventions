@@ -77,8 +77,11 @@ areas:
     labels:
       - area:browser
     status:
-      - accepting_contributions
-      - active
+      - not_accepting_changes
+    notes: >-
+      Browser conventions have moved to the
+      [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
+      Only deprecated definitions remain here.
 
   - name: "Semantic Conventions: Client Instrumentation"
     owner:
@@ -92,10 +95,12 @@ areas:
       - area:device
       - area:mobile
       - area:session
-
     status:
-      - accepting_contributions
-      - active
+      - not_accepting_changes
+    notes: >-
+      Client instrumentation conventions have moved to the
+      [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
+      Only deprecated definitions remain here.
 
   - name: "Semantic Conventions: Resources and Entities"
     owner:
@@ -225,8 +230,11 @@ areas:
       - area:mainframe
       - area:zos
     status:
-      - accepting_contributions
-      - active
+      - not_accepting_changes
+    notes: >-
+      Mainframe conventions have moved to the
+      [OpenTelemetry Mainframe semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-mainframe).
+      Only deprecated definitions remain here.
 
   - name: "Semantic Conventions: Profiling"
     owner:
@@ -258,7 +266,7 @@ areas:
     notes: "SIG is driven by members of the .NET runtime team. Contributions are welcomed but must be aligned with the .NET runtime features/roadmap"
 
   - name: "Semantic Conventions: RPC"
-    project: "https://github.com/open-telemetry/community/blob/main/projects/rpc-semconv.md"
+    project: "https://github.com/open-telemetry/community/blob/main/projects/completed-projects/rpc-semconv.md"
     board: "https://github.com/orgs/open-telemetry/projects/161"
     owner:
       - name: "semconv-rpc-approvers"
@@ -267,8 +275,7 @@ areas:
       - area:rpc
       - area:jsonrpc
     status:
-      - accepting_contributions
-      - active
+      - inactive
 
   - name: "Semantic Conventions: Service and Deployment"
     owner:
