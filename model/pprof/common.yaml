@@ -1,7 +1,9 @@
-groups:
-
+# yaml-language-server: $schema=https://raw.githubusercontent.com/open-telemetry/weaver/v0.29.0/schemas/semconv.schema.v2.json
+file_format: definition/2
+attribute_groups:
   - id: pprof
-    type: attribute_group
+    visibility: public
+    stability: development
     brief: >
       Attributes specific to pprof that help convert from pprof to Profiling signal.
     attributes:

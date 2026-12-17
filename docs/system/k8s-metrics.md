@@ -2436,10 +2436,13 @@ This metric is [opt-in](/docs/general/signal-requirement-level.md#opt-in).
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `k8s.hpa.metric.target.cpu.average_utilization` | Gauge | `1` | Target average utilization, in percentage, for CPU resource in HPA config. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`k8s.hpa`](/docs/registry/k8s/entities.md#k8shpa); [`k8s.namespace`](/docs/registry/k8s/entities.md#k8snamespace) |
+| `k8s.hpa.metric.target.cpu.average_utilization` | Gauge | `1` | Target average utilization, as a fraction, for CPU resource in HPA config. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`k8s.hpa`](/docs/registry/k8s/entities.md#k8shpa); [`k8s.namespace`](/docs/registry/k8s/entities.md#k8snamespace) |
 
 **[1]:** This metric aligns with the `averageUtilization` field of the
 [K8s HPA MetricTarget](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#metrictarget-v2-autoscaling).
+That field is a percentage of the requested CPU, so its value MUST be divided by 100.
+For example, an `averageUtilization` of `80` is recorded as `0.8`.
+This makes the target comparable with `k8s.pod.cpu.request.utilization` and `k8s.container.cpu.request.utilization`.
 If the type of the metric is [`ContainerResource`](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#support-for-metrics-apis),
 the `k8s.container.name` attribute MUST be set to identify the specific container within the pod to which the metric applies.
 

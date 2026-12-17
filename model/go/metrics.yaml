@@ -146,10 +146,11 @@ groups:
     metric_name: go.config.gogc
     annotations:
       code_generation:
-        metric_value_type: double
+        metric_value_type: int
     brief: "Heap size target percentage configured by the user, otherwise 100."
     note: >
-      The value range is [0.0,100.0].
+      The value is the percentage as configured, not a fraction, and can exceed 100.
+      For example, `GOGC=200` is recorded as `200`.
       Computed from `/gc/gogc:percent`.
       This metric is excluded if the value obtained from the Go runtime is `math.MaxUint64`
       (when garbage collection is disabled, for example via `GOGC=off` or `runtime/debug.SetGCPercent(-1)`).
