@@ -1,7 +1,7 @@
-groups:
-  - id: event.feature_flag.evaluation
-    type: event
-    name: feature_flag.evaluation
+# yaml-language-server: $schema=https://raw.githubusercontent.com/open-telemetry/weaver/v0.29.0/schemas/semconv.schema.v2.json
+file_format: definition/2
+events:
+  - name: feature_flag.evaluation
     stability: release_candidate
     brief: >
       Defines feature flag evaluation as an event.
