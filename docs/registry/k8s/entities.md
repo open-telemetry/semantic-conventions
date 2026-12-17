@@ -103,7 +103,8 @@ A Kubernetes CronJob object.
 | Identity | [`k8s.cronjob.uid`](/docs/registry/k8s/README.md#k8s.cronjob.uid) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | The UID of the CronJob. | `275ecb36-5aa8-4c2a-9c47-d8bb681b9aff` |
 | Description | [`k8s.cronjob.name`](/docs/registry/k8s/README.md#k8s.cronjob.name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | The name of the CronJob. | `opentelemetry` |
 | Description | [`k8s.cronjob.annotation.<key>`](/docs/registry/k8s/README.md#k8s.cronjob.annotation) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The cronjob annotation placed on the CronJob, the `<key>` being the annotation name, the value being the annotation value. [[1]](#entity.k8s.cronjob-note-1) | `4`; `""` |
-| Description | [`k8s.cronjob.label.<key>`](/docs/registry/k8s/README.md#k8s.cronjob.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the CronJob, the `<key>` being the label name, the value being the label value. [[2]](#entity.k8s.cronjob-note-2) | `weekly`; `""` |
+| Description | [`k8s.cronjob.creation_time`](/docs/registry/k8s/README.md#k8s.cronjob.creation_time) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The creation timestamp of the CronJob. [[2]](#entity.k8s.cronjob-note-2) | `2025-12-04T08:41:03Z` |
+| Description | [`k8s.cronjob.label.<key>`](/docs/registry/k8s/README.md#k8s.cronjob.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the CronJob, the `<key>` being the label name, the value being the label value. [[3]](#entity.k8s.cronjob-note-3) | `weekly`; `""` |
 
 <a id="entity.k8s.cronjob-note-1"></a>**[1] `k8s.cronjob.annotation.<key>`:** Examples:
 
@@ -112,7 +113,13 @@ A Kubernetes CronJob object.
 - An annotation `data` with empty string value SHOULD be recorded as
   the `k8s.cronjob.annotation.data` attribute with value `""`.
 
-<a id="entity.k8s.cronjob-note-2"></a>**[2] `k8s.cronjob.label.<key>`:** Examples:
+<a id="entity.k8s.cronjob-note-2"></a>**[2] `k8s.cronjob.creation_time`:** Date and time at which the object was created in the K8s API server.
+
+This attribute aligns with the `creationTimestamp` field of the
+[K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
+in UTC ISO 8601 (RFC 3339 compatible) format.
+
+<a id="entity.k8s.cronjob-note-3"></a>**[3] `k8s.cronjob.label.<key>`:** Examples:
 
 - A label `type` with value `weekly` SHOULD be recorded as the
   `k8s.cronjob.label.type` attribute with value `"weekly"`.
@@ -138,7 +145,8 @@ A Kubernetes DaemonSet object.
 | Identity | [`k8s.daemonset.uid`](/docs/registry/k8s/README.md#k8s.daemonset.uid) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | The UID of the DaemonSet. | `275ecb36-5aa8-4c2a-9c47-d8bb681b9aff` |
 | Description | [`k8s.daemonset.name`](/docs/registry/k8s/README.md#k8s.daemonset.name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | The name of the DaemonSet. | `opentelemetry` |
 | Description | [`k8s.daemonset.annotation.<key>`](/docs/registry/k8s/README.md#k8s.daemonset.annotation) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The annotation placed on the DaemonSet, the `<key>` being the annotation name, the value being the annotation value, even if the value is empty. [[1]](#entity.k8s.daemonset-note-1) | `1`; `""` |
-| Description | [`k8s.daemonset.label.<key>`](/docs/registry/k8s/README.md#k8s.daemonset.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the DaemonSet, the `<key>` being the label name, the value being the label value, even if the value is empty. [[2]](#entity.k8s.daemonset-note-2) | `guestbook`; `""` |
+| Description | [`k8s.daemonset.creation_time`](/docs/registry/k8s/README.md#k8s.daemonset.creation_time) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The creation timestamp of the DaemonSet. [[2]](#entity.k8s.daemonset-note-2) | `2025-12-04T08:41:03Z` |
+| Description | [`k8s.daemonset.label.<key>`](/docs/registry/k8s/README.md#k8s.daemonset.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the DaemonSet, the `<key>` being the label name, the value being the label value, even if the value is empty. [[3]](#entity.k8s.daemonset-note-3) | `guestbook`; `""` |
 
 <a id="entity.k8s.daemonset-note-1"></a>**[1] `k8s.daemonset.annotation.<key>`:** Examples:
 
@@ -147,7 +155,13 @@ A Kubernetes DaemonSet object.
 - An annotation `data` with empty string value SHOULD be recorded as
   the `k8s.daemonset.annotation.data` attribute with value `""`.
 
-<a id="entity.k8s.daemonset-note-2"></a>**[2] `k8s.daemonset.label.<key>`:** Examples:
+<a id="entity.k8s.daemonset-note-2"></a>**[2] `k8s.daemonset.creation_time`:** Date and time at which the object was created in the K8s API server.
+
+This attribute aligns with the `creationTimestamp` field of the
+[K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
+in UTC ISO 8601 (RFC 3339 compatible) format.
+
+<a id="entity.k8s.daemonset-note-3"></a>**[3] `k8s.daemonset.label.<key>`:** Examples:
 
 - A label `app` with value `guestbook` SHOULD be recorded
   as the `k8s.daemonset.label.app` attribute with value `"guestbook"`.
@@ -173,7 +187,8 @@ A Kubernetes Deployment object.
 | Identity | [`k8s.deployment.uid`](/docs/registry/k8s/README.md#k8s.deployment.uid) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | The UID of the Deployment. | `275ecb36-5aa8-4c2a-9c47-d8bb681b9aff` |
 | Description | [`k8s.deployment.name`](/docs/registry/k8s/README.md#k8s.deployment.name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | The name of the Deployment. | `opentelemetry` |
 | Description | [`k8s.deployment.annotation.<key>`](/docs/registry/k8s/README.md#k8s.deployment.annotation) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The annotation placed on the Deployment, the `<key>` being the annotation name, the value being the annotation value, even if the value is empty. [[1]](#entity.k8s.deployment-note-1) | `1`; `""` |
-| Description | [`k8s.deployment.label.<key>`](/docs/registry/k8s/README.md#k8s.deployment.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the Deployment, the `<key>` being the label name, the value being the label value, even if the value is empty. [[2]](#entity.k8s.deployment-note-2) | `guestbook`; `""` |
+| Description | [`k8s.deployment.creation_time`](/docs/registry/k8s/README.md#k8s.deployment.creation_time) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The creation timestamp of the Deployment. [[2]](#entity.k8s.deployment-note-2) | `2025-12-04T08:41:03Z` |
+| Description | [`k8s.deployment.label.<key>`](/docs/registry/k8s/README.md#k8s.deployment.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the Deployment, the `<key>` being the label name, the value being the label value, even if the value is empty. [[3]](#entity.k8s.deployment-note-3) | `guestbook`; `""` |
 
 <a id="entity.k8s.deployment-note-1"></a>**[1] `k8s.deployment.annotation.<key>`:** Examples:
 
@@ -182,7 +197,13 @@ A Kubernetes Deployment object.
 - An annotation `data` with empty string value SHOULD be recorded as
   the `k8s.deployment.annotation.data` attribute with value `""`.
 
-<a id="entity.k8s.deployment-note-2"></a>**[2] `k8s.deployment.label.<key>`:** Examples:
+<a id="entity.k8s.deployment-note-2"></a>**[2] `k8s.deployment.creation_time`:** Date and time at which the object was created in the K8s API server.
+
+This attribute aligns with the `creationTimestamp` field of the
+[K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
+in UTC ISO 8601 (RFC 3339 compatible) format.
+
+<a id="entity.k8s.deployment-note-3"></a>**[3] `k8s.deployment.label.<key>`:** Examples:
 
 - A label `app` with value `guestbook` SHOULD be recorded
   as the `k8s.deployment.label.app` attribute with value `"guestbook"`.
@@ -260,7 +281,8 @@ A Kubernetes Job object.
 | Identity | [`k8s.job.uid`](/docs/registry/k8s/README.md#k8s.job.uid) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | The UID of the Job. | `275ecb36-5aa8-4c2a-9c47-d8bb681b9aff` |
 | Description | [`k8s.job.name`](/docs/registry/k8s/README.md#k8s.job.name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | The name of the Job. | `opentelemetry` |
 | Description | [`k8s.job.annotation.<key>`](/docs/registry/k8s/README.md#k8s.job.annotation) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The annotation placed on the Job, the `<key>` being the annotation name, the value being the annotation value, even if the value is empty. [[1]](#entity.k8s.job-note-1) | `1`; `""` |
-| Description | [`k8s.job.label.<key>`](/docs/registry/k8s/README.md#k8s.job.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the Job, the `<key>` being the label name, the value being the label value, even if the value is empty. [[2]](#entity.k8s.job-note-2) | `ci`; `""` |
+| Description | [`k8s.job.creation_time`](/docs/registry/k8s/README.md#k8s.job.creation_time) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The creation timestamp of the Job. [[2]](#entity.k8s.job-note-2) | `2025-12-04T08:41:03Z` |
+| Description | [`k8s.job.label.<key>`](/docs/registry/k8s/README.md#k8s.job.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the Job, the `<key>` being the label name, the value being the label value, even if the value is empty. [[3]](#entity.k8s.job-note-3) | `ci`; `""` |
 
 <a id="entity.k8s.job-note-1"></a>**[1] `k8s.job.annotation.<key>`:** Examples:
 
@@ -269,7 +291,13 @@ A Kubernetes Job object.
 - An annotation `data` with empty string value SHOULD be recorded as
   the `k8s.job.annotation.data` attribute with value `""`.
 
-<a id="entity.k8s.job-note-2"></a>**[2] `k8s.job.label.<key>`:** Examples:
+<a id="entity.k8s.job-note-2"></a>**[2] `k8s.job.creation_time`:** Date and time at which the object was created in the K8s API server.
+
+This attribute aligns with the `creationTimestamp` field of the
+[K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
+in UTC ISO 8601 (RFC 3339 compatible) format.
+
+<a id="entity.k8s.job-note-3"></a>**[3] `k8s.job.label.<key>`:** Examples:
 
 - A label `jobtype` with value `ci` SHOULD be recorded
   as the `k8s.job.label.jobtype` attribute with value `"ci"`.
@@ -294,7 +322,8 @@ A Kubernetes Namespace.
 | --- | --- | --- | --- | --- | --- | --- |
 | Identity | [`k8s.namespace.name`](/docs/registry/k8s/README.md#k8s.namespace.name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | The name of the namespace that the pod is running in. | `default` |
 | Description | [`k8s.namespace.annotation.<key>`](/docs/registry/k8s/README.md#k8s.namespace.annotation) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The annotation placed on the Namespace, the `<key>` being the annotation name, the value being the annotation value, even if the value is empty. [[1]](#entity.k8s.namespace-note-1) | `0`; `""` |
-| Description | [`k8s.namespace.label.<key>`](/docs/registry/k8s/README.md#k8s.namespace.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the Namespace, the `<key>` being the label name, the value being the label value, even if the value is empty. [[2]](#entity.k8s.namespace-note-2) | `default`; `""` |
+| Description | [`k8s.namespace.creation_time`](/docs/registry/k8s/README.md#k8s.namespace.creation_time) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The creation timestamp of the Namespace. [[2]](#entity.k8s.namespace-note-2) | `2025-12-04T08:41:03Z` |
+| Description | [`k8s.namespace.label.<key>`](/docs/registry/k8s/README.md#k8s.namespace.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the Namespace, the `<key>` being the label name, the value being the label value, even if the value is empty. [[3]](#entity.k8s.namespace-note-3) | `default`; `""` |
 
 <a id="entity.k8s.namespace-note-1"></a>**[1] `k8s.namespace.annotation.<key>`:** Examples:
 
@@ -303,7 +332,13 @@ A Kubernetes Namespace.
 - An annotation `data` with empty string value SHOULD be recorded as
   the `k8s.namespace.annotation.data` attribute with value `""`.
 
-<a id="entity.k8s.namespace-note-2"></a>**[2] `k8s.namespace.label.<key>`:** Examples:
+<a id="entity.k8s.namespace-note-2"></a>**[2] `k8s.namespace.creation_time`:** Date and time at which the object was created in the K8s API server.
+
+This attribute aligns with the `creationTimestamp` field of the
+[K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
+in UTC ISO 8601 (RFC 3339 compatible) format.
+
+<a id="entity.k8s.namespace-note-3"></a>**[3] `k8s.namespace.label.<key>`:** Examples:
 
 - A label `kubernetes.io/metadata.name` with value `default` SHOULD be recorded
   as the `k8s.namespace.label.kubernetes.io/metadata.name` attribute with value `"default"`.
@@ -329,7 +364,8 @@ A Kubernetes Node object.
 | Identity | [`k8s.node.uid`](/docs/registry/k8s/README.md#k8s.node.uid) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | The UID of the Node. | `1eb3a0c6-0477-4080-a9cb-0cb7db65c6a2` |
 | Description | [`k8s.node.name`](/docs/registry/k8s/README.md#k8s.node.name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | The name of the Node. | `node-1` |
 | Description | [`k8s.node.annotation.<key>`](/docs/registry/k8s/README.md#k8s.node.annotation) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The annotation placed on the Node, the `<key>` being the annotation name, the value being the annotation value, even if the value is empty. [[1]](#entity.k8s.node-note-1) | `0`; `""` |
-| Description | [`k8s.node.label.<key>`](/docs/registry/k8s/README.md#k8s.node.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the Node, the `<key>` being the label name, the value being the label value, even if the value is empty. [[2]](#entity.k8s.node-note-2) | `arm64`; `""` |
+| Description | [`k8s.node.creation_time`](/docs/registry/k8s/README.md#k8s.node.creation_time) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The creation timestamp of the Node. [[2]](#entity.k8s.node-note-2) | `2025-12-04T08:41:03Z` |
+| Description | [`k8s.node.label.<key>`](/docs/registry/k8s/README.md#k8s.node.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the Node, the `<key>` being the label name, the value being the label value, even if the value is empty. [[3]](#entity.k8s.node-note-3) | `arm64`; `""` |
 
 <a id="entity.k8s.node-note-1"></a>**[1] `k8s.node.annotation.<key>`:** Examples:
 
@@ -338,7 +374,13 @@ A Kubernetes Node object.
 - An annotation `data` with empty string value SHOULD be recorded as
   the `k8s.node.annotation.data` attribute with value `""`.
 
-<a id="entity.k8s.node-note-2"></a>**[2] `k8s.node.label.<key>`:** Examples:
+<a id="entity.k8s.node-note-2"></a>**[2] `k8s.node.creation_time`:** Date and time at which the object was created in the K8s API server.
+
+This attribute aligns with the `creationTimestamp` field of the
+[K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
+in UTC ISO 8601 (RFC 3339 compatible) format.
+
+<a id="entity.k8s.node-note-3"></a>**[3] `k8s.node.label.<key>`:** Examples:
 
 - A label `kubernetes.io/arch` with value `arm64` SHOULD be recorded
   as the `k8s.node.label.kubernetes.io/arch` attribute with value `"arm64"`.
@@ -383,9 +425,10 @@ A Kubernetes [PersistentVolume](https://kubernetes.io/docs/concepts/storage/pers
 | Description | [`k8s.persistentvolume.name`](/docs/registry/k8s/README.md#k8s.persistentvolume.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The name of the PersistentVolume. | `pv-data-01` |
 | Description | [`k8s.storageclass.name`](/docs/registry/k8s/README.md#k8s.storageclass.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The name of K8s [StorageClass](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#storageclass-v1-storage-k8s-io) object. | `gold.storageclass.storage.k8s.io` |
 | Description | [`k8s.persistentvolume.annotation.<key>`](/docs/registry/k8s/README.md#k8s.persistentvolume.annotation) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The annotation placed on the PersistentVolume, the `<key>` being the annotation name, the value being the annotation value, even if the value is empty. [[1]](#entity.k8s.persistentvolume-note-1) | `kubernetes.io/aws-ebs`; `""` |
-| Description | [`k8s.persistentvolume.label.<key>`](/docs/registry/k8s/README.md#k8s.persistentvolume.label) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The label placed on the PersistentVolume, the `<key>` being the label name, the value being the label value, even if the value is empty. [[2]](#entity.k8s.persistentvolume-note-2) | `ssd`; `""` |
-| Description | [`k8s.persistentvolume.reclaim_policy`](/docs/registry/k8s/README.md#k8s.persistentvolume.reclaim_policy) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The reclaim policy of the PersistentVolume. [[3]](#entity.k8s.persistentvolume-note-3) | `Delete`; `Retain`; `Recycle` [(see more)](#entity.k8s.persistentvolume:k8s.persistentvolume.reclaim_policy-values) |
-| Description | [`k8s.persistentvolume.type`](/docs/registry/k8s/README.md#k8s.persistentvolume.type) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The type (volume source) of the PersistentVolume. [[4]](#entity.k8s.persistentvolume-note-4) | `csi`; `local` [(see more)](#entity.k8s.persistentvolume:k8s.persistentvolume.type-values) |
+| Description | [`k8s.persistentvolume.creation_time`](/docs/registry/k8s/README.md#k8s.persistentvolume.creation_time) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The creation timestamp of the PersistentVolume. [[2]](#entity.k8s.persistentvolume-note-2) | `2025-12-04T08:41:03Z` |
+| Description | [`k8s.persistentvolume.label.<key>`](/docs/registry/k8s/README.md#k8s.persistentvolume.label) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The label placed on the PersistentVolume, the `<key>` being the label name, the value being the label value, even if the value is empty. [[3]](#entity.k8s.persistentvolume-note-3) | `ssd`; `""` |
+| Description | [`k8s.persistentvolume.reclaim_policy`](/docs/registry/k8s/README.md#k8s.persistentvolume.reclaim_policy) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The reclaim policy of the PersistentVolume. [[4]](#entity.k8s.persistentvolume-note-4) | `Delete`; `Retain`; `Recycle` [(see more)](#entity.k8s.persistentvolume:k8s.persistentvolume.reclaim_policy-values) |
+| Description | [`k8s.persistentvolume.type`](/docs/registry/k8s/README.md#k8s.persistentvolume.type) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The type (volume source) of the PersistentVolume. [[5]](#entity.k8s.persistentvolume-note-5) | `csi`; `local` [(see more)](#entity.k8s.persistentvolume:k8s.persistentvolume.type-values) |
 
 <a id="entity.k8s.persistentvolume-note-1"></a>**[1] `k8s.persistentvolume.annotation.<key>`:** Examples:
 
@@ -394,17 +437,23 @@ A Kubernetes [PersistentVolume](https://kubernetes.io/docs/concepts/storage/pers
 - An annotation `data` with empty string value SHOULD be recorded as
   the `k8s.persistentvolume.annotation.data` attribute with value `""`.
 
-<a id="entity.k8s.persistentvolume-note-2"></a>**[2] `k8s.persistentvolume.label.<key>`:** Examples:
+<a id="entity.k8s.persistentvolume-note-2"></a>**[2] `k8s.persistentvolume.creation_time`:** Date and time at which the object was created in the K8s API server.
+
+This attribute aligns with the `creationTimestamp` field of the
+[K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
+in UTC ISO 8601 (RFC 3339 compatible) format.
+
+<a id="entity.k8s.persistentvolume-note-3"></a>**[3] `k8s.persistentvolume.label.<key>`:** Examples:
 
 - A label `type` with value `ssd` SHOULD be recorded as
   the `k8s.persistentvolume.label.type` attribute with value `"ssd"`.
 - A label `data` with empty string value SHOULD be recorded as
   the `k8s.persistentvolume.label.data` attribute with value `""`.
 
-<a id="entity.k8s.persistentvolume-note-3"></a>**[3] `k8s.persistentvolume.reclaim_policy`:** This attribute aligns with the `persistentVolumeReclaimPolicy` field of the
+<a id="entity.k8s.persistentvolume-note-4"></a>**[4] `k8s.persistentvolume.reclaim_policy`:** This attribute aligns with the `persistentVolumeReclaimPolicy` field of the
 [K8s PersistentVolumeSpec](https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-v1/#PersistentVolumeSpec).
 
-<a id="entity.k8s.persistentvolume-note-4"></a>**[4] `k8s.persistentvolume.type`:** This attribute aligns with the volume source field set in the
+<a id="entity.k8s.persistentvolume-note-5"></a>**[5] `k8s.persistentvolume.type`:** This attribute aligns with the volume source field set in the
 [K8s PersistentVolumeSpec](https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-v1/#PersistentVolumeSpec).
 
 The set of possible values is not limited to those listed here.
@@ -453,7 +502,8 @@ A Kubernetes [PersistentVolumeClaim](https://kubernetes.io/docs/concepts/storage
 | Description | [`k8s.persistentvolumeclaim.name`](/docs/registry/k8s/README.md#k8s.persistentvolumeclaim.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The name of the PersistentVolumeClaim. | `pvc-data-01` |
 | Description | [`k8s.storageclass.name`](/docs/registry/k8s/README.md#k8s.storageclass.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The name of K8s [StorageClass](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#storageclass-v1-storage-k8s-io) object. | `gold.storageclass.storage.k8s.io` |
 | Description | [`k8s.persistentvolumeclaim.annotation.<key>`](/docs/registry/k8s/README.md#k8s.persistentvolumeclaim.annotation) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The annotation placed on the PersistentVolumeClaim, the `<key>` being the annotation name, the value being the annotation value, even if the value is empty. [[1]](#entity.k8s.persistentvolumeclaim-note-1) | `kubernetes.io/aws-ebs`; `""` |
-| Description | [`k8s.persistentvolumeclaim.label.<key>`](/docs/registry/k8s/README.md#k8s.persistentvolumeclaim.label) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The label placed on the PersistentVolumeClaim, the `<key>` being the label name, the value being the label value, even if the value is empty. [[2]](#entity.k8s.persistentvolumeclaim-note-2) | `my-app`; `""` |
+| Description | [`k8s.persistentvolumeclaim.creation_time`](/docs/registry/k8s/README.md#k8s.persistentvolumeclaim.creation_time) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The creation timestamp of the PersistentVolumeClaim. [[2]](#entity.k8s.persistentvolumeclaim-note-2) | `2025-12-04T08:41:03Z` |
+| Description | [`k8s.persistentvolumeclaim.label.<key>`](/docs/registry/k8s/README.md#k8s.persistentvolumeclaim.label) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The label placed on the PersistentVolumeClaim, the `<key>` being the label name, the value being the label value, even if the value is empty. [[3]](#entity.k8s.persistentvolumeclaim-note-3) | `my-app`; `""` |
 
 <a id="entity.k8s.persistentvolumeclaim-note-1"></a>**[1] `k8s.persistentvolumeclaim.annotation.<key>`:** Examples:
 
@@ -462,7 +512,13 @@ A Kubernetes [PersistentVolumeClaim](https://kubernetes.io/docs/concepts/storage
 - An annotation `data` with empty string value SHOULD be recorded as
   the `k8s.persistentvolumeclaim.annotation.data` attribute with value `""`.
 
-<a id="entity.k8s.persistentvolumeclaim-note-2"></a>**[2] `k8s.persistentvolumeclaim.label.<key>`:** Examples:
+<a id="entity.k8s.persistentvolumeclaim-note-2"></a>**[2] `k8s.persistentvolumeclaim.creation_time`:** Date and time at which the object was created in the K8s API server.
+
+This attribute aligns with the `creationTimestamp` field of the
+[K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
+in UTC ISO 8601 (RFC 3339 compatible) format.
+
+<a id="entity.k8s.persistentvolumeclaim-note-3"></a>**[3] `k8s.persistentvolumeclaim.label.<key>`:** Examples:
 
 - A label `app` with value `my-app` SHOULD be recorded as
   the `k8s.persistentvolumeclaim.label.app` attribute with value `"my-app"`.
@@ -488,10 +544,11 @@ A Kubernetes Pod object.
 | Identity | [`k8s.pod.uid`](/docs/registry/k8s/README.md#k8s.pod.uid) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | The UID of the Pod. | `275ecb36-5aa8-4c2a-9c47-d8bb681b9aff` |
 | Description | [`k8s.pod.name`](/docs/registry/k8s/README.md#k8s.pod.name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | The name of the Pod. | `opentelemetry-pod-autoconf` |
 | Description | [`k8s.pod.annotation.<key>`](/docs/registry/k8s/README.md#k8s.pod.annotation) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The annotation placed on the Pod, the `<key>` being the annotation name, the value being the annotation value. [[1]](#entity.k8s.pod-note-1) | `true`; `x64`; `""` |
-| Description | [`k8s.pod.hostname`](/docs/registry/k8s/README.md#k8s.pod.hostname) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | Specifies the hostname of the Pod. [[2]](#entity.k8s.pod-note-2) | `collector-gateway` |
-| Description | [`k8s.pod.ip`](/docs/registry/k8s/README.md#k8s.pod.ip) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | IP address allocated to the Pod. [[3]](#entity.k8s.pod-note-3) | `172.18.0.2` |
-| Description | [`k8s.pod.label.<key>`](/docs/registry/k8s/README.md#k8s.pod.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the Pod, the `<key>` being the label name, the value being the label value. [[4]](#entity.k8s.pod-note-4) | `my-app`; `x64`; `""` |
-| Description | [`k8s.pod.start_time`](/docs/registry/k8s/README.md#k8s.pod.start_time) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The start timestamp of the Pod. [[5]](#entity.k8s.pod-note-5) | `2025-12-04T08:41:03Z` |
+| Description | [`k8s.pod.creation_time`](/docs/registry/k8s/README.md#k8s.pod.creation_time) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The creation timestamp of the Pod. [[2]](#entity.k8s.pod-note-2) | `2025-12-04T08:41:03Z` |
+| Description | [`k8s.pod.hostname`](/docs/registry/k8s/README.md#k8s.pod.hostname) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | Specifies the hostname of the Pod. [[3]](#entity.k8s.pod-note-3) | `collector-gateway` |
+| Description | [`k8s.pod.ip`](/docs/registry/k8s/README.md#k8s.pod.ip) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | IP address allocated to the Pod. [[4]](#entity.k8s.pod-note-4) | `172.18.0.2` |
+| Description | [`k8s.pod.label.<key>`](/docs/registry/k8s/README.md#k8s.pod.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the Pod, the `<key>` being the label name, the value being the label value. [[5]](#entity.k8s.pod-note-5) | `my-app`; `x64`; `""` |
+| Description | [`k8s.pod.start_time`](/docs/registry/k8s/README.md#k8s.pod.start_time) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The start timestamp of the Pod. [[6]](#entity.k8s.pod-note-6) | `2025-12-04T08:41:03Z` |
 
 <a id="entity.k8s.pod-note-1"></a>**[1] `k8s.pod.annotation.<key>`:** Examples:
 
@@ -502,17 +559,25 @@ A Kubernetes Pod object.
 - An annotation `data` with empty string value SHOULD be recorded as
   the `k8s.pod.annotation.data` attribute with value `""`.
 
-<a id="entity.k8s.pod-note-2"></a>**[2] `k8s.pod.hostname`:** The K8s Pod spec has an optional hostname field, which can be used to specify a hostname.
+<a id="entity.k8s.pod-note-2"></a>**[2] `k8s.pod.creation_time`:** Date and time at which the object was created in the K8s API server.
+This can deviate significantly from `k8s.pod.start_time`, which is the time
+at which the Pod was acknowledged by the Kubelet.
+
+This attribute aligns with the `creationTimestamp` field of the
+[K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
+in UTC ISO 8601 (RFC 3339 compatible) format.
+
+<a id="entity.k8s.pod-note-3"></a>**[3] `k8s.pod.hostname`:** The K8s Pod spec has an optional hostname field, which can be used to specify a hostname.
 Refer to [K8s docs](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-hostname-and-subdomain-field)
 for more information about this field.
 
 This attribute aligns with the `hostname` field of the
 [K8s PodSpec](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#podspec-v1-core).
 
-<a id="entity.k8s.pod-note-3"></a>**[3] `k8s.pod.ip`:** This attribute aligns with the `podIP` field of the
+<a id="entity.k8s.pod-note-4"></a>**[4] `k8s.pod.ip`:** This attribute aligns with the `podIP` field of the
 [K8s PodStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#podstatus-v1-core).
 
-<a id="entity.k8s.pod-note-4"></a>**[4] `k8s.pod.label.<key>`:** Examples:
+<a id="entity.k8s.pod-note-5"></a>**[5] `k8s.pod.label.<key>`:** Examples:
 
 - A label `app` with value `my-app` SHOULD be recorded as
   the `k8s.pod.label.app` attribute with value `"my-app"`.
@@ -521,7 +586,7 @@ This attribute aligns with the `hostname` field of the
 - A label `data` with empty string value SHOULD be recorded as
   the `k8s.pod.label.data` attribute with value `""`.
 
-<a id="entity.k8s.pod-note-5"></a>**[5] `k8s.pod.start_time`:** Date and time at which the object was acknowledged by the Kubelet.
+<a id="entity.k8s.pod-note-6"></a>**[6] `k8s.pod.start_time`:** Date and time at which the object was acknowledged by the Kubelet.
 This is before the Kubelet pulled the container image(s) for the pod.
 
 This attribute aligns with the `startTime` field of the
@@ -547,7 +612,8 @@ A Kubernetes ReplicaSet object.
 | Identity | [`k8s.replicaset.uid`](/docs/registry/k8s/README.md#k8s.replicaset.uid) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | The UID of the ReplicaSet. | `275ecb36-5aa8-4c2a-9c47-d8bb681b9aff` |
 | Description | [`k8s.replicaset.name`](/docs/registry/k8s/README.md#k8s.replicaset.name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | The name of the ReplicaSet. | `opentelemetry` |
 | Description | [`k8s.replicaset.annotation.<key>`](/docs/registry/k8s/README.md#k8s.replicaset.annotation) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The annotation placed on the ReplicaSet, the `<key>` being the annotation name, the value being the annotation value, even if the value is empty. [[1]](#entity.k8s.replicaset-note-1) | `0`; `""` |
-| Description | [`k8s.replicaset.label.<key>`](/docs/registry/k8s/README.md#k8s.replicaset.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the ReplicaSet, the `<key>` being the label name, the value being the label value, even if the value is empty. [[2]](#entity.k8s.replicaset-note-2) | `guestbook`; `""` |
+| Description | [`k8s.replicaset.creation_time`](/docs/registry/k8s/README.md#k8s.replicaset.creation_time) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The creation timestamp of the ReplicaSet. [[2]](#entity.k8s.replicaset-note-2) | `2025-12-04T08:41:03Z` |
+| Description | [`k8s.replicaset.label.<key>`](/docs/registry/k8s/README.md#k8s.replicaset.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the ReplicaSet, the `<key>` being the label name, the value being the label value, even if the value is empty. [[3]](#entity.k8s.replicaset-note-3) | `guestbook`; `""` |
 
 <a id="entity.k8s.replicaset-note-1"></a>**[1] `k8s.replicaset.annotation.<key>`:** Examples:
 
@@ -556,7 +622,13 @@ A Kubernetes ReplicaSet object.
 - An annotation `data` with empty string value SHOULD be recorded as
   the `k8s.replicaset.annotation.data` attribute with value `""`.
 
-<a id="entity.k8s.replicaset-note-2"></a>**[2] `k8s.replicaset.label.<key>`:** Examples:
+<a id="entity.k8s.replicaset-note-2"></a>**[2] `k8s.replicaset.creation_time`:** Date and time at which the object was created in the K8s API server.
+
+This attribute aligns with the `creationTimestamp` field of the
+[K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
+in UTC ISO 8601 (RFC 3339 compatible) format.
+
+<a id="entity.k8s.replicaset-note-3"></a>**[3] `k8s.replicaset.label.<key>`:** Examples:
 
 - A label `app` with value `guestbook` SHOULD be recorded
   as the `k8s.replicaset.label.app` attribute with value `"guestbook"`.
@@ -696,7 +768,8 @@ A Kubernetes StatefulSet object.
 | Identity | [`k8s.statefulset.uid`](/docs/registry/k8s/README.md#k8s.statefulset.uid) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | The UID of the StatefulSet. | `275ecb36-5aa8-4c2a-9c47-d8bb681b9aff` |
 | Description | [`k8s.statefulset.name`](/docs/registry/k8s/README.md#k8s.statefulset.name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | The name of the StatefulSet. | `opentelemetry` |
 | Description | [`k8s.statefulset.annotation.<key>`](/docs/registry/k8s/README.md#k8s.statefulset.annotation) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The annotation placed on the StatefulSet, the `<key>` being the annotation name, the value being the annotation value, even if the value is empty. [[1]](#entity.k8s.statefulset-note-1) | `1`; `""` |
-| Description | [`k8s.statefulset.label.<key>`](/docs/registry/k8s/README.md#k8s.statefulset.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the StatefulSet, the `<key>` being the label name, the value being the label value, even if the value is empty. [[2]](#entity.k8s.statefulset-note-2) | `guestbook`; `""` |
+| Description | [`k8s.statefulset.creation_time`](/docs/registry/k8s/README.md#k8s.statefulset.creation_time) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The creation timestamp of the StatefulSet. [[2]](#entity.k8s.statefulset-note-2) | `2025-12-04T08:41:03Z` |
+| Description | [`k8s.statefulset.label.<key>`](/docs/registry/k8s/README.md#k8s.statefulset.label) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Opt-In` | string | The label placed on the StatefulSet, the `<key>` being the label name, the value being the label value, even if the value is empty. [[3]](#entity.k8s.statefulset-note-3) | `guestbook`; `""` |
 
 <a id="entity.k8s.statefulset-note-1"></a>**[1] `k8s.statefulset.annotation.<key>`:** Examples:
 
@@ -705,7 +778,13 @@ A Kubernetes StatefulSet object.
 - An annotation `data` with empty string value SHOULD be recorded as
   the `k8s.statefulset.annotation.data` attribute with value `""`.
 
-<a id="entity.k8s.statefulset-note-2"></a>**[2] `k8s.statefulset.label.<key>`:** Examples:
+<a id="entity.k8s.statefulset-note-2"></a>**[2] `k8s.statefulset.creation_time`:** Date and time at which the object was created in the K8s API server.
+
+This attribute aligns with the `creationTimestamp` field of the
+[K8s ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#objectmeta-v1-meta),
+in UTC ISO 8601 (RFC 3339 compatible) format.
+
+<a id="entity.k8s.statefulset-note-3"></a>**[3] `k8s.statefulset.label.<key>`:** Examples:
 
 - A label `app` with value `guestbook` SHOULD be recorded
   as the `k8s.statefulset.label.app` attribute with value `"guestbook"`.
