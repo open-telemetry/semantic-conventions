@@ -20,8 +20,6 @@ Indicates that a session has ended.
 
 For instrumentation that tracks user behavior during user sessions, a `session.end` event SHOULD be emitted every time a session ends. When a session ends and continues as a new session, this event SHOULD be emitted prior to the `session.start` event.
 
-**Requirement Level:** `Recommended`
-
 **Attributes:**
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
@@ -40,8 +38,6 @@ Indicates that a new session has been started, optionally linking to the prior s
 
 For instrumentation that tracks user behavior during user sessions, a `session.start` event MUST be emitted every time a session is created. When a new session is created as a continuation of a prior session, the `session.previous_id` MUST be included in the event. The values of `session.id` and `session.previous_id` MUST be different.
 When the `session.start` event contains both `session.id` and `session.previous_id` fields, the event indicates that the previous session has ended. If the session ID in `session.previous_id` has not yet ended via explicit `session.end` event, then the consumer SHOULD treat this continuation event as semantically equivalent to `session.end(session.previous_id)` and `session.start(session.id)`.
-
-**Requirement Level:** `Recommended`
 
 **Attributes:**
 

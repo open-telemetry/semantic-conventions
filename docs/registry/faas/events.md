@@ -19,8 +19,6 @@ This event SHOULD be recorded when an exception occurs during FaaS function invo
 Instrumentations SHOULD set the severity to ERROR (severity number 17) when recording this event.
 Instrumentations MAY provide a configuration option to populate exception events with the attributes captured on the corresponding FaaS span.
 
-**Requirement Level:** `Recommended`
-
 **Attributes:**
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |

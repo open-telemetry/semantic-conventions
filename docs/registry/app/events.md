@@ -34,8 +34,6 @@ How the instrumentation will determine whether an instance of a crash has
 already been reported and how the necessary data will be retrieved is left up
 to the instrumentation. Providing enough data to dedupe is NOT REQUIRED.
 
-**Requirement Level:** `Recommended`
-
 **Attributes:**
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
@@ -81,8 +79,6 @@ This event indicates that the application has detected substandard UI rendering 
 
 Jank happens when the UI is rendered slowly enough for the user to experience some disruption or sluggishness.
 
-**Requirement Level:** `Recommended`
-
 **Attributes:**
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
@@ -104,8 +100,6 @@ Jank happens when the UI is rendered slowly enough for the user to experience so
 This event represents an instantaneous click on the screen of an application.
 
 The `app.screen.click` event can be used to indicate that a user has clicked or tapped on the screen portion of an application. Clicks outside of an application's active area SHOULD NOT generate this event. This event does not differentiate between touch/mouse down and touch/mouse up. Implementations SHOULD give preference to generating this event at the time the click is complete, typically on touch release or mouse up. The location of the click event MUST be provided in absolute screen pixels.
-
-**Requirement Level:** `Recommended`
 
 **Attributes:**
 
@@ -131,8 +125,6 @@ The `app.screen.click` event can be used to indicate that a user has clicked or 
 This event indicates that an application widget has been clicked.
 
 Use this event to indicate that visual application component has been clicked, typically through a user's manual interaction.
-
-**Requirement Level:** `Recommended`
 
 **Attributes:**
 

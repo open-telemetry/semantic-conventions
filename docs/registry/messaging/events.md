@@ -23,8 +23,6 @@ This event SHOULD be recorded when an exception occurs during a messaging create
 Instrumentations SHOULD set the severity to WARN (severity number 13) when recording this event.
 Instrumentations MAY provide a configuration option to populate exception events with the attributes captured on the corresponding messaging create span.
 
-**Requirement Level:** `Recommended`
-
 **Attributes:**
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
@@ -66,8 +64,6 @@ This event represents an exception that occurred during messaging process operat
 This event SHOULD be recorded when an exception occurs during messaging process operations.
 Instrumentations SHOULD set the severity to ERROR (severity number 17) when recording this event.
 Instrumentations MAY provide a configuration option to populate exception events with the attributes captured on the corresponding messaging process span.
-
-**Requirement Level:** `Recommended`
 
 **Attributes:**
 
@@ -111,8 +107,6 @@ This event SHOULD be recorded when an exception occurs during a messaging receiv
 Instrumentations SHOULD set the severity to WARN (severity number 13) when recording this event.
 Instrumentations MAY provide a configuration option to populate exception events with the attributes captured on the corresponding messaging receive span.
 
-**Requirement Level:** `Recommended`
-
 **Attributes:**
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
@@ -155,8 +149,6 @@ This event SHOULD be recorded when an exception occurs during a messaging send o
 Instrumentations SHOULD set the severity to WARN (severity number 13) when recording this event.
 Instrumentations MAY provide a configuration option to populate exception events with the attributes captured on the corresponding messaging send span.
 
-**Requirement Level:** `Recommended`
-
 **Attributes:**
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
@@ -198,8 +190,6 @@ This event represents an exception that occurred during a messaging settle opera
 This event SHOULD be recorded when an exception occurs during a messaging settle operation.
 Instrumentations SHOULD set the severity to WARN (severity number 13) when recording this event.
 Instrumentations MAY provide a configuration option to populate exception events with the attributes captured on the corresponding messaging settle span.
-
-**Requirement Level:** `Recommended`
 
 **Attributes:**
 

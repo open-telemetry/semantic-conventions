@@ -24,8 +24,6 @@
 
 This event describes the assistant message passed to GenAI system.
 
-**Requirement Level:** `Recommended`
-
 **Attributes:**
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
@@ -73,8 +71,6 @@ This event describes the assistant message passed to GenAI system.
 **Event name:** MUST be `gen_ai.choice`.
 
 This event describes the Gen AI response message.
-
-**Requirement Level:** `Recommended`
 
 **Attributes:**
 
@@ -125,8 +121,6 @@ This event describes the Gen AI response message.
 Describes the details of a GenAI completion request including chat history and parameters.
 
 This event is opt-in and could be used to store input and output details independently from traces.
-
-**Requirement Level:** `Recommended`
 
 **Attributes:**
 
@@ -317,8 +311,6 @@ This event SHOULD be recorded when an exception occurs during Generative AI clie
 Instrumentations SHOULD set the severity to WARN (severity number 13) when recording this event.
 Instrumentations MAY provide a configuration option to populate exception events with the attributes captured on the corresponding Generative AI client span.
 
-**Requirement Level:** `Recommended`
-
 **Attributes:**
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
@@ -357,8 +349,6 @@ classify the failure.
 
 This event captures the result of evaluating GenAI output for quality, accuracy, or other characteristics. This event SHOULD be parented to GenAI operation span being evaluated when possible or set `gen_ai.response.id` when span ID is not available.
 
-**Requirement Level:** `Recommended`
-
 **Attributes:**
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
@@ -389,8 +379,6 @@ event with the corresponding operation when span ID is not available.
 **Event name:** MUST be `gen_ai.system.message`.
 
 This event describes the system instructions passed to the GenAI model.
-
-**Requirement Level:** `Recommended`
 
 **Attributes:**
 
@@ -440,8 +428,6 @@ This event describes the system instructions passed to the GenAI model.
 
 This event describes the response from a tool or function call passed to the GenAI model.
 
-**Requirement Level:** `Recommended`
-
 **Attributes:**
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
@@ -489,8 +475,6 @@ This event describes the response from a tool or function call passed to the Gen
 **Event name:** MUST be `gen_ai.user.message`.
 
 This event describes the user message passed to the GenAI model.
-
-**Requirement Level:** `Recommended`
 
 **Attributes:**
 

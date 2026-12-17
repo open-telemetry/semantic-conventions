@@ -17,8 +17,6 @@
 
 This event describes the website performance metrics introduced by Google, See [web vitals](https://web.dev/vitals).
 
-**Requirement Level:** `Recommended`
-
 **Attributes:**
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |

@@ -20,8 +20,6 @@ This event SHOULD be recorded when an exception occurs during RPC client call op
 Instrumentations SHOULD set the severity to WARN (severity number 13) when recording this event.
 Instrumentations MAY provide a configuration option to populate exception events with the attributes captured on the corresponding RPC client span.
 
-**Requirement Level:** `Recommended`
-
 **Attributes:**
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
@@ -63,8 +61,6 @@ This event represents an exception that occurred during incoming RPC call proces
 This event SHOULD be recorded when an exception occurs during RPC server call processing.
 Instrumentations SHOULD set the severity to ERROR (severity number 17) when recording this event.
 Instrumentations MAY provide a configuration option to populate exception events with the attributes captured on the corresponding RPC server span.
-
-**Requirement Level:** `Recommended`
 
 **Attributes:**
 
@@ -109,8 +105,6 @@ classify the failure.
 Describes a message sent or received within the context of an RPC call.
 
 In the lifetime of an RPC stream, an event for each message sent/received on client and server spans SHOULD be created. In case of unary calls message events SHOULD NOT be recorded.
-
-**Requirement Level:** `Recommended`
 
 **Attributes:**
 
