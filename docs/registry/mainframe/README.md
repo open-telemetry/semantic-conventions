@@ -3,12 +3,13 @@
 
 # Mainframe
 
-- [Attributes](#attributes)
+- [Deprecated](#deprecated)
+  - [Attributes](#attributes)
 
-## Attributes
+## Deprecated
 
-Attributes defined in the `mainframe` namespace. Application developers are encouraged to reuse existing attributes; see these [naming recommendations](https://opentelemetry.io/docs/specs/semconv/general/naming/#recommendations-for-application-developers) regarding attribute selection and naming for custom use cases.
+### Attributes
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="mainframe.lpar.name">`mainframe.lpar.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Name of the logical partition that hosts a systems with a mainframe operating system. | `LPAR01` |
+| <a id="mainframe.lpar.name">`mainframe.lpar.name`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Moved to the [OpenTelemetry Mainframe semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-mainframe). | string | Name of the logical partition that hosts a systems with a mainframe operating system. | `LPAR01` |
