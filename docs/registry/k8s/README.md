@@ -678,8 +678,10 @@ in UTC ISO 8601 (RFC 3339 compatible) format.
 | `configMap` | A [configMap](https://kubernetes.io/docs/concepts/storage/volumes/#configmap) volume | ![Development](https://img.shields.io/badge/-development-blue) |
 | `downwardAPI` | A [downwardAPI](https://kubernetes.io/docs/concepts/storage/volumes/#downwardapi) volume | ![Development](https://img.shields.io/badge/-development-blue) |
 | `emptyDir` | An [emptyDir](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir) volume | ![Development](https://img.shields.io/badge/-development-blue) |
+| `ephemeral` | An [ephemeral](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes) volume | ![Development](https://img.shields.io/badge/-development-blue) |
 | `local` | A [local](https://kubernetes.io/docs/concepts/storage/volumes/#local) volume | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>`local` is a PersistentVolume source, not a Pod volume source. Use `k8s.persistentvolume.type` with the value `local` instead. |
 | `persistentVolumeClaim` | A [persistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/volumes/#persistentvolumeclaim) volume | ![Development](https://img.shields.io/badge/-development-blue) |
+| `projected` | A [projected](https://kubernetes.io/docs/concepts/storage/projected-volumes/) volume | ![Development](https://img.shields.io/badge/-development-blue) |
 | `secret` | A [secret](https://kubernetes.io/docs/concepts/storage/volumes/#secret) volume | ![Development](https://img.shields.io/badge/-development-blue) |
 
 <a id="k8s.service.endpoint.address_type-values"></a>
