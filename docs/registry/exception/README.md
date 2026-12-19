@@ -3,9 +3,16 @@
 
 # Exception
 
+- [Events](#events)
 - [Attributes](#attributes)
 - [Deprecated](#deprecated)
   - [Attributes](#attributes-1)
+
+## Events
+
+| Name | Stability | Description |
+| --- | --- | --- |
+| [`exception`](/docs/registry/exception/events.md#exception) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | This event describes a single exception. |
 
 ## Attributes
 

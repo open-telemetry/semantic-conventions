@@ -4,9 +4,16 @@
 # Device
 
 - [Deprecated](#deprecated)
+  - [Events](#events)
   - [Attributes](#attributes)
 
 ## Deprecated
+
+### Events
+
+| Name | Stability | Description |
+| --- | --- | --- |
+| [`device.app.lifecycle`](/docs/registry/device/events.md#deviceapplifecycle) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side). | This event represents an occurrence of a lifecycle transition on Android or iOS platform. |
 
 ### Attributes
 

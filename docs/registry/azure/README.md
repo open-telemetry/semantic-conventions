@@ -3,7 +3,14 @@
 
 # Azure
 
+- [Events](#events)
 - [Attributes](#attributes)
+
+## Events
+
+| Name | Stability | Description |
+| --- | --- | --- |
+| [`azure.resource.log`](/docs/registry/azure/events.md#azureresourcelog) | ![Development](https://img.shields.io/badge/-development-blue) | Describes Azure Resource Log event, see [Azure Resource Log Top-level Schema](https://learn.microsoft.com/azure/azure-monitor/essentials/resource-logs-schema#top-level-common-schema) for more details. |
 
 ## Attributes
 
