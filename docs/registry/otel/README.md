@@ -20,6 +20,8 @@ Attributes defined in the `otel` namespace. Application developers are encourage
 | <a id="otel.scope.name">`otel.scope.name`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | The name of the instrumentation scope - (`InstrumentationScope.Name` in OTLP). | `io.opentelemetry.contrib.mongodb` |
 | <a id="otel.scope.schema_url">`otel.scope.schema_url`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The schema URL of the instrumentation scope. | `https://opentelemetry.io/schemas/1.31.0` |
 | <a id="otel.scope.version">`otel.scope.version`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | The version of the instrumentation scope - (`InstrumentationScope.Version` in OTLP). | `1.0.0` |
+| <a id="otel.span.kind">`otel.span.kind`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The [SpanKind](https://opentelemetry.io/docs/specs/otel/trace/api/#spankind) of the span a measurement was derived from. [[4]](#note-4) | `SERVER`; `CLIENT`; `PRODUCER` [(see more)](#otel.span.kind-values) |
+| <a id="otel.span.name">`otel.span.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the span a measurement was derived from. [[5]](#note-5) | `GET /orders/{id}`; `SELECT orders`; `process orders-queue` |
 | <a id="otel.span.parent.origin">`otel.span.parent.origin`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Determines whether the span has a parent span, and if so, [whether it is a remote parent](https://opentelemetry.io/docs/specs/otel/trace/api/#isremote) | `none`; `local`; `remote` [(see more)](#otel.span.parent.origin-values) |
 | <a id="otel.span.sampling_result">`otel.span.sampling_result`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The result value of the sampler for this span | `DROP`; `RECORD_ONLY`; `RECORD_AND_SAMPLE` [(see more)](#otel.span.sampling_result-values) |
 | <a id="otel.status_code">`otel.status_code`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Name of the code, either "OK" or "ERROR". MUST NOT be set if the status code is UNSET. | `OK`; `ERROR` [(see more)](#otel.status_code-values) |
@@ -44,6 +46,21 @@ E.g. for Java the fully qualified classname SHOULD be used in this case.
 
 <a id="note-3"></a>**[3] `otel.event.name`:** This attribute SHOULD be used by non-OTLP exporters when destination does not support `EventName` or equivalent field. This attribute MAY be used by applications using existing logging libraries so that it can be used to set the `EventName` field by Collector or SDK components.
 
+<a id="note-4"></a>**[4] `otel.span.kind`:** Values are the SpanKind names defined by the Trace API, not the OTLP protobuf enum names
+(for example `SERVER`, not `SPAN_KIND_SERVER`).
+
+<a id="note-5"></a>**[5] `otel.span.name`:** The value MUST be the span name as reported by the instrumentation, unchanged.
+
+Span names are not guaranteed to be low cardinality. Instrumentations that don't
+follow span naming conventions can produce span names that contain identifiers,
+for example `GET /orders/8812`.
+
+> [!WARNING]
+>
+> Span names can contain sensitive information, such as personal data embedded in
+> URL paths or query text. Because the value is copied unchanged, enabling this
+> attribute can expose that information in metrics.
+
 <a id="otel.component.type-values"></a>
 
 `otel.component.type` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
@@ -66,6 +83,18 @@ E.g. for Java the fully qualified classname SHOULD be used in this case.
 | `simple_log_processor` | The built-in SDK simple log record processor | ![Development](https://img.shields.io/badge/-development-blue) |
 | `simple_span_processor` | The built-in SDK simple span processor | ![Development](https://img.shields.io/badge/-development-blue) |
 | `zipkin_http_span_exporter` | Zipkin span exporter over HTTP | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>The Zipkin exporter was removed from the OpenTelemetry specification. |
+
+<a id="otel.span.kind-values"></a>
+
+`otel.span.kind` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
+
+| Value | Description | Stability |
+| --- | --- | --- |
+| `CLIENT` | The span describes a request to a remote service where the client awaits a response | ![Development](https://img.shields.io/badge/-development-blue) |
+| `CONSUMER` | The span represents the processing of an operation initiated by a producer, where the producer does not wait for the outcome | ![Development](https://img.shields.io/badge/-development-blue) |
+| `INTERNAL` | The span represents an internal operation within an application, as opposed to an operation with remote parents or children | ![Development](https://img.shields.io/badge/-development-blue) |
+| `PRODUCER` | The span describes the initiation or scheduling of a local or remote operation | ![Development](https://img.shields.io/badge/-development-blue) |
+| `SERVER` | The span covers server-side handling of a remote request while the client awaits a response | ![Development](https://img.shields.io/badge/-development-blue) |
 
 <a id="otel.span.parent.origin-values"></a>
 
