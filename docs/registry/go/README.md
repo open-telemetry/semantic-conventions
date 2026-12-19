@@ -13,6 +13,7 @@ Attributes defined in the `go` namespace. Application developers are encouraged 
 | --- | --- | --- | --- | --- |
 | <a id="go.cpu.detailed_state">`go.cpu.detailed_state`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The detailed state of the CPU. [[1]](#note-1) | `gc/pause`; `gc/mark/assist` |
 | <a id="go.cpu.state">`go.cpu.state`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The state of the CPU. | `user`; `gc` [(see more)](#go.cpu.state-values) |
+| <a id="go.goroutine.state">`go.goroutine.state`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The state of a goroutine. | `running`; `waiting` [(see more)](#go.goroutine.state-values) |
 | <a id="go.memory.detailed_type">`go.memory.detailed_type`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The detailed type of memory. [[2]](#note-2) | `heap/objects`; `heap/free` |
 | <a id="go.memory.type">`go.memory.type`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The type of memory. | `other`; `stack` [(see more)](#go.memory.type-values) |
 
@@ -31,6 +32,25 @@ Attributes defined in the `go` namespace. Application developers are encouraged 
 | `scavenge` | CPU time spent returning unused memory to the underlying platform. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `user` | CPU time spent running user Go code. | ![Development](https://img.shields.io/badge/-development-blue) |
 
+<a id="go.goroutine.state-values"></a>
+
+`go.goroutine.state` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
+
+| Value | Description | Stability |
+| --- | --- | --- |
+| `not_in_go` | State of a goroutine running or blocked in a system call or cgo call. [[3]](#note-3) | ![Development](https://img.shields.io/badge/-development-blue) |
+| `runnable` | State of a goroutine ready to execute, but not executing. [[4]](#note-4) | ![Development](https://img.shields.io/badge/-development-blue) |
+| `running` | State of a goroutine currently executing. [[5]](#note-5) | ![Development](https://img.shields.io/badge/-development-blue) |
+| `waiting` | State of a goroutine waiting on a resource (I/O or synchronization primitives). [[6]](#note-6) | ![Development](https://img.shields.io/badge/-development-blue) |
+
+<a id="note-3"></a>**[3]:** Corresponds to `/sched/goroutines/not-in-go:goroutines`.
+
+<a id="note-4"></a>**[4]:** Corresponds to `/sched/goroutines/runnable:goroutines`.
+
+<a id="note-5"></a>**[5]:** Corresponds to `/sched/goroutines/running:goroutines`.
+
+<a id="note-6"></a>**[6]:** Corresponds to `/sched/goroutines/waiting:goroutines`.
+
 <a id="go.memory.type-values"></a>
 
 `go.memory.type` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
@@ -38,6 +58,6 @@ Attributes defined in the `go` namespace. Application developers are encouraged 
 | Value | Description | Stability |
 | --- | --- | --- |
 | `other` | Memory used by the Go runtime, excluding other categories of memory usage described in this enumeration. | ![Development](https://img.shields.io/badge/-development-blue) |
-| `stack` | Memory allocated from the heap that is reserved for stack space, whether or not it is currently in-use. [[3]](#note-3) | ![Development](https://img.shields.io/badge/-development-blue) |
+| `stack` | Memory allocated from the heap that is reserved for stack space, whether or not it is currently in-use. [[7]](#note-7) | ![Development](https://img.shields.io/badge/-development-blue) |
 
-<a id="note-3"></a>**[3]:** Computed from `/memory/classes/heap/stacks:bytes`.
+<a id="note-7"></a>**[7]:** Computed from `/memory/classes/heap/stacks:bytes`.
