@@ -1,0 +1,4 @@
+change_type: bug_fix
+component: go
+note: Exclude `go.config.gogc` when `/gc/gogc:percent` is `math.MaxUint64` (for example via `GOGC=off` or `runtime/debug.SetGCPercent(-1)`).
+issues: [4493]
