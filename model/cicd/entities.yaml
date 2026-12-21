@@ -16,6 +16,10 @@ groups:
     name: cicd.pipeline.run
     brief: >
       A pipeline run is a singular execution of a given pipeline's tasks.
+    note: >
+      Using the CI/CD pipeline run entity with metrics inherently causes high cardinality
+      and may increase costs with some metric storage backends. Thus, using this entity
+      for metrics MUST be [opt-in](/docs/general/signal-requirement-level.md#opt-in).
     attributes:
       - ref: cicd.pipeline.run.id
         role: identifying

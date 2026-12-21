@@ -27,7 +27,6 @@ body:
         - area:aspnetcore
         - area:aws
         - area:azure
-        - area:browser
         - area:cassandra
         - area:cicd
         - area:client
@@ -64,7 +63,6 @@ body:
         - area:k8s
         - area:kafka
         - area:log
-        - area:mainframe
         - area:messaging
         - area:network
         - area:nfs

@@ -99,7 +99,7 @@ attribute_groups:
 
             Parameterized query text SHOULD be collected by default
             (the query parameter values themselves are opt-in,
-            see [`db.query.parameter.<key>`](/docs/registry/attributes/db.md)).
+            see [`db.query.parameter.<key>`](/docs/registry/db/README.md)).
       - ref: db.query.summary
         requirement_level:
           recommended: if available through instrumentation hooks or if the instrumentation supports generating a query summary.

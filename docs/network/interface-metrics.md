@@ -32,7 +32,7 @@ This metric is [recommended](../general/metric-requirement-level.md#recommended)
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `network.io` | Counter | `By` | The number of bytes received and transmitted by a network interface. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/entities/host.md#host) |
+| `network.io` | Counter | `By` | The number of bytes received and transmitted by a network interface. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/host/entities.md#host) |
 
 **[1]:** Count bytes at the observed interface layer, including framing bytes where applicable.
 
@@ -51,9 +51,9 @@ cannot be mapped reliably to this definition.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`network.interface.name`](/docs/registry/attributes/network.md) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Required` | string | The network interface name. | `lo`; `eth0` |
-| [`network.io.direction`](/docs/registry/attributes/network.md) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Required` | string | The direction of traffic from the perspective of the observing host's physical or virtual network interface. It should not be used to represent the logical direction of a stateful connection or network flow. | `receive`; `transmit` |
-| [`host.id`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Unique host ID, determined by the first matching source in the priority order. [1] | `fdbf79e8af94cb7f9e8df36789187052` |
+| [`network.interface.name`](/docs/registry/network/README.md#network.interface.name) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Required` | string | The network interface name. | `lo`; `eth0` |
+| [`network.io.direction`](/docs/registry/network/README.md#network.io.direction) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Required` | string | The direction of traffic from the perspective of the observing host's physical or virtual network interface. It should not be used to represent the logical direction of a stateful connection or network flow. | `receive`; `transmit` |
+| [`host.id`](/docs/registry/host/README.md#host.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Unique host ID, determined by the first matching source in the priority order. [1] | `fdbf79e8af94cb7f9e8df36789187052` |
 
 **[1] `host.id`:** Identifies the monitored device, not the collector. Use this data point attribute only when the monitored device's ID is known but cannot be reported on the resource. Do not report the ID in both places. A data point `host.id` does not identify a `host` entity.
 
@@ -76,7 +76,7 @@ reporting zero.
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `network.packets` | Counter | `{packet}` | The number of packets transferred or dropped by a network interface. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/entities/host.md#host) |
+| `network.packets` | Counter | `{packet}` | The number of packets transferred or dropped by a network interface. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/host/entities.md#host) |
 
 **[1]:** A transferred packet is one delivered to the next layer on receive or sent by the
 interface on transmit. A dropped packet does not complete that transfer because it was
@@ -93,12 +93,12 @@ that it includes.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`network.interface.name`](/docs/registry/attributes/network.md) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Required` | string | The network interface name. | `lo`; `eth0` |
-| [`network.io.direction`](/docs/registry/attributes/network.md) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Required` | string | The direction of traffic from the perspective of the observing host's physical or virtual network interface. It should not be used to represent the logical direction of a stateful connection or network flow. | `receive`; `transmit` |
-| [`error.type`](/docs/registry/attributes/error.md) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` When `network.packet.drop.reason` is `error`. | string | Describes a class of error the operation ended with. [1] | `crc`; `frame_too_long` |
-| [`network.packet.addressing`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [2] | string | The destination addressing category of the packet at the observed interface layer. [3] | `unicast`; `multicast`; `broadcast` [(see more)](#network-packet-addressing-values) |
-| [`network.packet.drop.reason`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` When counting dropped packets. | string | The reason a network packet was dropped. [4] | `discarded`; `error`; `unknown_protocol`; `unknown` [(see more)](#network-packet-drop-reason-values) |
-| [`host.id`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Unique host ID, determined by the first matching source in the priority order. [5] | `fdbf79e8af94cb7f9e8df36789187052` |
+| [`network.interface.name`](/docs/registry/network/README.md#network.interface.name) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Required` | string | The network interface name. | `lo`; `eth0` |
+| [`network.io.direction`](/docs/registry/network/README.md#network.io.direction) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Required` | string | The direction of traffic from the perspective of the observing host's physical or virtual network interface. It should not be used to represent the logical direction of a stateful connection or network flow. | `receive`; `transmit` |
+| [`error.type`](/docs/registry/error/README.md#error.type) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` When `network.packet.drop.reason` is `error`. | string | Describes a class of error the operation ended with. [1] | `crc`; `frame_too_long` |
+| [`network.packet.addressing`](/docs/registry/network/README.md#network.packet.addressing) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [2] | string | The destination addressing category of the packet at the observed interface layer. [3] | `unicast`; `multicast`; `broadcast` [(see more)](#network-packet-addressing-values) |
+| [`network.packet.drop.reason`](/docs/registry/network/README.md#network.packet.drop.reason) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` When counting dropped packets. | string | The reason a network packet was dropped. [4] | `discarded`; `error`; `unknown_protocol`; `unknown` [(see more)](#network-packet-drop-reason-values) |
+| [`host.id`](/docs/registry/host/README.md#host.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Unique host ID, determined by the first matching source in the priority order. [5] | `fdbf79e8af94cb7f9e8df36789187052` |
 
 **[1] `error.type`:** Use a low-cardinality error type when known. Use `_OTHER` when the specific error type is unknown. MUST NOT be set when `network.packet.drop.reason` is unset or has a value other than `error`.
 
@@ -156,7 +156,7 @@ them on `eth0`, report `network.interface.queue.size` with a value of `12`,
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `network.interface.queue.size` | UpDownCounter | `{packet}` | The current number of packets queued on a network interface in each direction. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/entities/host.md#host) |
+| `network.interface.queue.size` | UpDownCounter | `{packet}` | The current number of packets queued on a network interface in each direction. [1] | ![Development](https://img.shields.io/badge/-development-blue) | [`host`](/docs/registry/host/entities.md#host) |
 
 **[1]:** Report one packet occupancy total per interface and direction at a single queueing layer.
 Use the source's total or sum a complete set of non-overlapping queues at that layer.
@@ -174,9 +174,9 @@ omit the measurement rather than estimating from bytes or reporting zero.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`network.interface.name`](/docs/registry/attributes/network.md) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Required` | string | The network interface name. | `lo`; `eth0` |
-| [`network.io.direction`](/docs/registry/attributes/network.md) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Required` | string | The direction of traffic from the perspective of the observing host's physical or virtual network interface. It should not be used to represent the logical direction of a stateful connection or network flow. | `receive`; `transmit` |
-| [`host.id`](/docs/registry/attributes/host.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Unique host ID, determined by the first matching source in the priority order. [1] | `fdbf79e8af94cb7f9e8df36789187052` |
+| [`network.interface.name`](/docs/registry/network/README.md#network.interface.name) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Required` | string | The network interface name. | `lo`; `eth0` |
+| [`network.io.direction`](/docs/registry/network/README.md#network.io.direction) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Required` | string | The direction of traffic from the perspective of the observing host's physical or virtual network interface. It should not be used to represent the logical direction of a stateful connection or network flow. | `receive`; `transmit` |
+| [`host.id`](/docs/registry/host/README.md#host.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | Unique host ID, determined by the first matching source in the priority order. [1] | `fdbf79e8af94cb7f9e8df36789187052` |
 
 **[1] `host.id`:** Identifies the monitored device, not the collector. Use this data point attribute only when the monitored device's ID is known but cannot be reported on the resource. Do not report the ID in both places. A data point `host.id` does not identify a `host` entity.
 
