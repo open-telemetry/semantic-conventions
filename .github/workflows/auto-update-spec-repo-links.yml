@@ -82,6 +82,10 @@ jobs:
           branch="otelbot/update-spec-repo-links-to-$VERSION"
 
           git checkout -b "$branch"
+          if git diff --quiet; then
+            echo "No changes to commit; spec repo links already up to date."
+            exit 0
+          fi
           git commit -a -m "$message"
           git push --set-upstream origin "$branch"
           gh pr create --title "[chore] $message" \
