@@ -21,12 +21,12 @@ that owns an interface.
 
 | Role | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Identity | [`network.interface.name`](/docs/registry/attributes/network.md) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Required` | string | The network interface name. [1] | `eth0`; `ge-0/0/8.0`; `GigabitEthernet1/0/7` |
-| Description | [`network.interface.index`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The device-assigned index of the network interface. [2] | `1`; `2147483647` |
-| Description | [`network.interface.type`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The IANA interface type of the network interface. [3] | `ethernetCsmacd`; `softwareLoopback`; `ieee80211` |
-| Description | [`network.interface.alias`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The user-assigned alias for the network interface. [4] | `WAN to HQ` |
-| Description | [`network.interface.description`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | A system-generated description of the network interface. [5] | `Nortel Ethernet Routing Switch 2550T Module - Port 3` |
-| Description | [`network.interface.mtu`](/docs/registry/attributes/network.md) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The maximum transmission unit (MTU) of the network interface, in bytes. [6] | `1500`; `9000` |
+| Identity | [`network.interface.name`](/docs/registry/network/README.md#network.interface.name) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Required` | string | The network interface name. [1] | `eth0`; `ge-0/0/8.0`; `GigabitEthernet1/0/7` |
+| Description | [`network.interface.index`](/docs/registry/network/README.md#network.interface.index) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The device-assigned index of the network interface. [2] | `1`; `2147483647` |
+| Description | [`network.interface.type`](/docs/registry/network/README.md#network.interface.type) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The IANA interface type of the network interface. [3] | `ethernetCsmacd`; `softwareLoopback`; `ieee80211` |
+| Description | [`network.interface.alias`](/docs/registry/network/README.md#network.interface.alias) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The user-assigned alias for the network interface. [4] | `WAN to HQ` |
+| Description | [`network.interface.description`](/docs/registry/network/README.md#network.interface.description) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | A system-generated description of the network interface. [5] | `Nortel Ethernet Routing Switch 2550T Module - Port 3` |
+| Description | [`network.interface.mtu`](/docs/registry/network/README.md#network.interface.mtu) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The maximum transmission unit (MTU) of the network interface, in bytes. [6] | `1500`; `9000` |
 
 **[1] `network.interface.name`:** Use the non-empty name assigned by the monitored host or device, as it appears
 in its interface commands. A device may use a port number as its interface name.

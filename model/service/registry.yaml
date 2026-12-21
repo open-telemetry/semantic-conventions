@@ -16,7 +16,7 @@ groups:
           If the process executable name is not available, the value MUST be set to `unknown_service`.
 
           The process executable name is the name of the process executable,
-          the same value as described by the [`process.executable.name`](process.md) resource attribute.
+          the same value as described by the [`process.executable.name`](/docs/registry/process/README.md#process.executable.name) resource attribute.
         examples: ["shoppingcart"]
         stability: stable
       - id: service.version
