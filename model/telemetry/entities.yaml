@@ -23,7 +23,7 @@ groups:
       The distribution of telemetry SDK used to capture data recorded by the instrumentation libraries.
     attributes:
       - ref: telemetry.distro.name
-        requirement_level: recommended
+        requirement_level: required
         role: identifying
       - ref: telemetry.distro.version
         requirement_level: recommended

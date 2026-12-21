@@ -55,7 +55,6 @@ body:
         - area:k8s
         - area:kafka
         - area:log
-        - area:mainframe
         - area:messaging
         - area:network
         - area:nfs

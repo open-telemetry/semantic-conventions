@@ -39,9 +39,8 @@ filters:
 rules:
   common-misspellings:
     # Misspellings to be ignored (case-insensitive)
-    ignore: [
-      GAE
-    ]
+    ignore:
+      - GAE
   period-in-header: true
   terminology:
     defaultTerms: true
