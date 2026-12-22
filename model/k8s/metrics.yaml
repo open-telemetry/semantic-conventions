@@ -81,6 +81,8 @@ groups:
     entity_associations:
       - k8s.pod
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     stability: release_candidate
@@ -95,6 +97,8 @@ groups:
     type: metric
     metric_name: k8s.pod.cpu.limit.desired
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     stability: development
@@ -134,16 +138,20 @@ groups:
     type: metric
     metric_name: k8s.pod.cpu.limit.utilization
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
-    stability: development
+    stability: release_candidate
     brief: "The ratio of Pod CPU usage to its current CPU limit."
     entity_associations:
       - k8s.pod
     note: |
-      The current CPU limit reflects the actual resources applied at the Pod level, as reported by
+      The numerator is the Pod CPU usage rate over the collection interval, as reported by `k8s.pod.cpu.usage`. The current CPU limit
+      reflects the actual resources applied at the Pod level, as reported by
       [PodStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#podstatus-v1-core).
-      The value range is [0.0,1.0]. A value of 1.0 means the Pod is using 100% of its actual CPU limit.
+      A value of 1.0 means the Pod is using 100% of its actual CPU limit. Values above 1.0 can occur transiently,
+      for example during in-place resource scale-downs or with CFS bursting.
       If the CPU limit is not set, this metric SHOULD NOT be emitted for that Pod.
     instrument: gauge
     unit: "1"
@@ -151,6 +159,8 @@ groups:
     type: metric
     metric_name: k8s.pod.cpu.request.desired
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     stability: development
@@ -190,14 +200,17 @@ groups:
     type: metric
     metric_name: k8s.pod.cpu.request.utilization
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
-    stability: development
+    stability: release_candidate
     brief: "The ratio of Pod CPU usage to its current CPU request."
     entity_associations:
       - k8s.pod
     note: |
-      The current CPU request reflects the request applied at the Pod level, as reported by
+      The numerator is the Pod CPU usage rate over the collection interval, as reported by `k8s.pod.cpu.usage`. The current CPU request
+      reflects the request applied at the Pod level, as reported by
       [PodStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#podstatus-v1-core).
       A value of 1.0 means the Pod is using exactly its CPU request. Since a CPU request is a scheduling
       reservation and not a hard cap, values above 1.0 are possible and indicate the Pod is using more CPU
@@ -293,6 +306,8 @@ groups:
     type: metric
     metric_name: k8s.pod.memory.limit.desired
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     stability: development
@@ -332,6 +347,8 @@ groups:
     type: metric
     metric_name: k8s.pod.memory.request.desired
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     stability: development
@@ -371,9 +388,11 @@ groups:
     type: metric
     metric_name: k8s.pod.memory.limit.utilization
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
-    stability: development
+    stability: release_candidate
     brief: "The ratio of Pod memory working set to its current memory limit."
     entity_associations:
       - k8s.pod
@@ -389,9 +408,11 @@ groups:
     type: metric
     metric_name: k8s.pod.memory.request.utilization
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
-    stability: development
+    stability: release_candidate
     brief: "The ratio of Pod memory working set to its current memory request."
     entity_associations:
       - k8s.pod
@@ -560,10 +581,17 @@ groups:
       of the [PodStats](https://pkg.go.dev/k8s.io/kubelet@v0.34.0/pkg/apis/stats/v1alpha1#PodStats) of the
       Kubelet's stats API.
     attributes:
-      - ref: k8s.volume.name
+      - ref: k8s.pod.volume.name
         requirement_level: required
-      - ref: k8s.volume.type
+      - ref: k8s.pod.volume.type
         requirement_level: recommended
+      - ref: k8s.persistentvolumeclaim.name
+        requirement_level:
+          conditionally_required: If the volume is backed by a PersistentVolumeClaim.
+      - ref: k8s.persistentvolume.name
+        requirement_level: opt_in
+      - ref: k8s.persistentvolume.type
+        requirement_level: opt_in
   - id: metric.k8s.pod.volume.capacity
     type: metric
     metric_name: k8s.pod.volume.capacity
@@ -582,10 +610,17 @@ groups:
       of the [PodStats](https://pkg.go.dev/k8s.io/kubelet@v0.34.0/pkg/apis/stats/v1alpha1#PodStats) of the
       Kubelet's stats API.
     attributes:
-      - ref: k8s.volume.name
+      - ref: k8s.pod.volume.name
         requirement_level: required
-      - ref: k8s.volume.type
+      - ref: k8s.pod.volume.type
         requirement_level: recommended
+      - ref: k8s.persistentvolumeclaim.name
+        requirement_level:
+          conditionally_required: If the volume is backed by a PersistentVolumeClaim.
+      - ref: k8s.persistentvolume.name
+        requirement_level: opt_in
+      - ref: k8s.persistentvolume.type
+        requirement_level: opt_in
   - id: metric.k8s.pod.volume.usage
     type: metric
     metric_name: k8s.pod.volume.usage
@@ -606,10 +641,17 @@ groups:
       of the [PodStats](https://pkg.go.dev/k8s.io/kubelet@v0.34.0/pkg/apis/stats/v1alpha1#PodStats) of the
       Kubelet's stats API.
     attributes:
-      - ref: k8s.volume.name
+      - ref: k8s.pod.volume.name
         requirement_level: required
-      - ref: k8s.volume.type
+      - ref: k8s.pod.volume.type
         requirement_level: recommended
+      - ref: k8s.persistentvolumeclaim.name
+        requirement_level:
+          conditionally_required: If the volume is backed by a PersistentVolumeClaim.
+      - ref: k8s.persistentvolume.name
+        requirement_level: opt_in
+      - ref: k8s.persistentvolume.type
+        requirement_level: opt_in
   - id: metric.k8s.pod.volume.inode.count
     type: metric
     metric_name: k8s.pod.volume.inode.count
@@ -628,10 +670,17 @@ groups:
       of the [PodStats](https://pkg.go.dev/k8s.io/kubelet@v0.34.0/pkg/apis/stats/v1alpha1#PodStats) of the
       Kubelet's stats API.
     attributes:
-      - ref: k8s.volume.name
+      - ref: k8s.pod.volume.name
         requirement_level: required
-      - ref: k8s.volume.type
+      - ref: k8s.pod.volume.type
         requirement_level: recommended
+      - ref: k8s.persistentvolumeclaim.name
+        requirement_level:
+          conditionally_required: If the volume is backed by a PersistentVolumeClaim.
+      - ref: k8s.persistentvolume.name
+        requirement_level: opt_in
+      - ref: k8s.persistentvolume.type
+        requirement_level: opt_in
   - id: metric.k8s.pod.volume.inode.used
     type: metric
     metric_name: k8s.pod.volume.inode.used
@@ -652,10 +701,17 @@ groups:
 
       This may not be equal to `inodes - free` because filesystem may share inodes with other filesystems.
     attributes:
-      - ref: k8s.volume.name
+      - ref: k8s.pod.volume.name
         requirement_level: required
-      - ref: k8s.volume.type
+      - ref: k8s.pod.volume.type
         requirement_level: recommended
+      - ref: k8s.persistentvolumeclaim.name
+        requirement_level:
+          conditionally_required: If the volume is backed by a PersistentVolumeClaim.
+      - ref: k8s.persistentvolume.name
+        requirement_level: opt_in
+      - ref: k8s.persistentvolume.type
+        requirement_level: opt_in
   - id: metric.k8s.pod.volume.inode.free
     type: metric
     metric_name: k8s.pod.volume.inode.free
@@ -674,10 +730,17 @@ groups:
       of the [PodStats](https://pkg.go.dev/k8s.io/kubelet@v0.34.0/pkg/apis/stats/v1alpha1#PodStats) of the
       Kubelet's stats API.
     attributes:
-      - ref: k8s.volume.name
+      - ref: k8s.pod.volume.name
         requirement_level: required
-      - ref: k8s.volume.type
+      - ref: k8s.pod.volume.type
         requirement_level: recommended
+      - ref: k8s.persistentvolumeclaim.name
+        requirement_level:
+          conditionally_required: If the volume is backed by a PersistentVolumeClaim.
+      - ref: k8s.persistentvolume.name
+        requirement_level: opt_in
+      - ref: k8s.persistentvolume.type
+        requirement_level: opt_in
 
   # k8s.container.* metrics
   - id: metric.k8s.container.status.state
@@ -828,6 +891,8 @@ groups:
     type: metric
     metric_name: k8s.node.cpu.usage
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     stability: release_candidate
@@ -1422,6 +1487,9 @@ groups:
   - id: metric.k8s.hpa.metric.target.cpu.value
     type: metric
     metric_name: k8s.hpa.metric.target.cpu.value
+    annotations:
+      advisory:
+        opt_in: true
     stability: development
     brief: "Target value for CPU resource in HPA config."
     note: |
@@ -1442,6 +1510,9 @@ groups:
   - id: metric.k8s.hpa.metric.target.cpu.average_value
     type: metric
     metric_name: k8s.hpa.metric.target.cpu.average_value
+    annotations:
+      advisory:
+        opt_in: true
     stability: development
     brief: "Target average value for CPU resource in HPA config."
     note: |
@@ -1462,11 +1533,19 @@ groups:
   - id: metric.k8s.hpa.metric.target.cpu.average_utilization
     type: metric
     metric_name: k8s.hpa.metric.target.cpu.average_utilization
+    annotations:
+      code_generation:
+        metric_value_type: double
+      advisory:
+        opt_in: true
     stability: development
-    brief: "Target average utilization, in percentage, for CPU resource in HPA config."
+    brief: "Target average utilization, as a fraction, for CPU resource in HPA config."
     note: |
       This metric aligns with the `averageUtilization` field of the
       [K8s HPA MetricTarget](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#metrictarget-v2-autoscaling).
+      That field is a percentage of the requested CPU, so its value MUST be divided by 100.
+      For example, an `averageUtilization` of `80` is recorded as `0.8`.
+      This makes the target comparable with `k8s.pod.cpu.request.utilization` and `k8s.container.cpu.request.utilization`.
       If the type of the metric is [`ContainerResource`](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#support-for-metrics-apis),
       the `k8s.container.name` attribute MUST be set to identify the specific container within the pod to which the metric applies.
     instrument: gauge
@@ -1658,6 +1737,8 @@ groups:
     type: metric
     metric_name: k8s.container.cpu.limit.desired
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     stability: development
@@ -1694,16 +1775,20 @@ groups:
     type: metric
     metric_name: k8s.container.cpu.limit.utilization
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
-    stability: development
+    stability: release_candidate
     brief: "The ratio of container CPU usage to its current CPU limit."
     entity_associations:
       - k8s.container
     note: |
-      The current CPU limit reflects the actual resources applied to the container, as reported by
+      The numerator is the container CPU usage rate over the collection interval, as reported by `container.cpu.usage`. The current CPU limit
+      reflects the actual resources applied to the container, as reported by
       [ContainerStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#containerstatus-v1-core).
-      The value range is [0.0,1.0]. A value of 1.0 means the container is using 100% of its actual CPU limit.
+      A value of 1.0 means the container is using 100% of its actual CPU limit. Values above 1.0 can occur transiently,
+      for example during in-place resource scale-downs or with CFS bursting.
       If the CPU limit is not set, this metric SHOULD NOT be emitted for that container.
     instrument: gauge
     unit: "1"
@@ -1711,6 +1796,8 @@ groups:
     type: metric
     metric_name: k8s.container.cpu.request.desired
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
     stability: development
@@ -1747,14 +1834,17 @@ groups:
     type: metric
     metric_name: k8s.container.cpu.request.utilization
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
-    stability: development
+    stability: release_candidate
     brief: "The ratio of container CPU usage to its current CPU request."
     entity_associations:
       - k8s.container
     note: |
-      The current CPU request reflects the request applied to the running container, as reported by
+      The numerator is the container CPU usage rate over the collection interval, as reported by `container.cpu.usage`. The current CPU request
+      reflects the request applied to the running container, as reported by
       [ContainerStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#containerstatus-v1-core).
       A value of 1.0 means the container is using exactly its CPU request. Since a CPU request is a scheduling
       reservation and not a hard cap, values above 1.0 are possible and indicate the container is using more CPU
@@ -1765,6 +1855,8 @@ groups:
     type: metric
     metric_name: k8s.container.memory.limit.desired
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     stability: development
@@ -1801,9 +1893,11 @@ groups:
     type: metric
     metric_name: k8s.container.memory.limit.utilization
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
-    stability: development
+    stability: release_candidate
     brief: "The ratio of container memory working set to its current memory limit."
     entity_associations:
       - k8s.container
@@ -1819,6 +1913,8 @@ groups:
     type: metric
     metric_name: k8s.container.memory.request.desired
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     stability: development
@@ -1855,9 +1951,11 @@ groups:
     type: metric
     metric_name: k8s.container.memory.request.utilization
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: double
-    stability: development
+    stability: release_candidate
     brief: "The ratio of container memory working set to its current memory request."
     entity_associations:
       - k8s.container
@@ -2387,6 +2485,8 @@ groups:
     type: metric
     metric_name: k8s.service.endpoint.count
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     stability: development
@@ -2426,6 +2526,8 @@ groups:
     type: metric
     metric_name: k8s.service.load_balancer.ingress.count
     annotations:
+      advisory:
+        opt_in: true
       code_generation:
         metric_value_type: int
     stability: development
