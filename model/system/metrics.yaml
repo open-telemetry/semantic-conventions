@@ -742,7 +742,7 @@ groups:
       code_generation:
         metric_value_type: double
     stability: development
-    brief: "Percentage of hugepages in use by state."
+    brief: "Fraction of hugepages in use by state."
     instrument: gauge
     unit: "1"
     attributes:
