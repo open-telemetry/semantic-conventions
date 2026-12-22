@@ -47,8 +47,9 @@ see [Open questions](#open-questions).
 ## Overview
 
 The [pipeline run and pipeline task run spans](cicd-spans.md) may run for a long time.
-Instrumentation MAY emit the following lifecycle events for them, with severity
-DEBUG, so that users opt in to them with the minimum severity:
+Instrumentation MAY emit the following lifecycle events for them. Their severity
+is DEBUG, so that users can keep or drop them with a minimum severity. If no
+minimum severity is configured, they are exported.
 
 | Span | Started | Progress | Ended |
 | --- | --- | --- | --- |
@@ -100,28 +101,31 @@ exported span (see [Export and duplicates](#export-and-duplicates)) and accept
 
 ### Why `ended` when the span is exported
 
-The exported span also marks the end of the span and carries the same data. A
-consumer that receives both the lifecycle events and the exported span can match
-them by trace ID and span ID, so it doesn't strictly need `ended`. `ended` is
-useful in these cases:
+The exported span also marks the end of the span and carries largely the same
+data. A consumer that receives both the lifecycle events and the exported span
+can match them by trace ID and span ID, so it doesn't strictly need `ended`.
+`ended` is useful in these cases:
 
 - A consumer receives only the events, for example because tracing isn't
   configured to export spans, or because the exported spans are dropped. Without
-  `ended`, it can't tell a finished span from an abandoned one.
+  `ended`, it can't tell a finished span from an abandoned one. The trace SDK is
+  still needed, because it assigns the span's IDs.
 - A deployment wants to route a single signal. To match events with exported
   spans, a consumer has to receive both signals, and with several consumer
   instances both have to reach the same instance.
 - Another process ends the span, for example after a controller restart. The
   trace API can't resume a span or set its span ID, so exporting the original
   span from the new process needs SDK-specific code. Emitting `ended` needs only
-  the Logs API.
+  the public APIs: the trace API to restore the span context, and the Logs API.
 
 ## Emitting the events
 
-Instrumentation that emits lifecycle events for a span type MUST emit all three.
-It SHOULD set their severity to DEBUG (severity number 5), also for the `ended`
-event of a failed span, so that a minimum severity keeps or drops all lifecycle
-events of a span together.
+Instrumentation that emits lifecycle events for a span type MUST support all
+three, and emit each one when its definition calls for it. For example, a span
+that ends within the heartbeat interval without changing has no `progress`
+event. Instrumentation SHOULD set their severity to DEBUG (severity number 5),
+also for the `ended` event of a failed span, so that a minimum severity keeps or
+drops all lifecycle events of a span together.
 
 The lifecycle events supplement the span, they don't replace it:
 
@@ -302,12 +306,13 @@ and export delays.
 
 A consumer SHOULD end an abandoned span at the time it declared it abandoned,
 and set its status to `Error` with a description that says no `ended` arrived,
-for example `abandoned: no ended event within 30m`. It SHOULD also set
-`error.type` to `abandoned`, as
-[Recording errors](/docs/general/recording-errors.md#recording-errors-on-spans)
-recommends for spans with an error status. It MUST NOT add a
-`cicd.pipeline.result` or `cicd.pipeline.task.run.result`, because the result
-isn't known. A late `ended` for an abandoned span is lost.
+for example `no ended event within 30m`. If no earlier event carried
+`error.type`, the consumer SHOULD set it to `abandoned`, as [Recording
+errors](/docs/general/recording-errors.md#recording-errors-on-spans) recommends
+for spans with an error status. The consumer keeps a `cicd.pipeline.result` or
+`cicd.pipeline.task.run.result` that an earlier event carried, and MUST NOT add
+one otherwise, because the result isn't known. A late `ended` for an abandoned
+span is lost.
 
 A pipeline run span that a restarted controller re-creates has a new span ID,
 so it's a separate span. The original span is abandoned, and its earlier
@@ -336,7 +341,7 @@ events, with two exceptions: `ended` can lack the parent origin, which is only
 recommended, and after a takeover it can lack attributes and the parent span ID
 that only earlier events carried. An abandoned span also lacks its result
 (`cicd.pipeline.result` or `cicd.pipeline.task.run.result`), which the span
-definitions require.
+definitions require, unless an earlier event carried it.
 
 ### Export and duplicates
 
@@ -368,12 +373,12 @@ span ID, so backends need to tolerate such duplicates.
 Deployments that don't rebuild spans keep the exported span, and can use the
 lifecycle events as the live status of running pipeline runs and task runs.
 
-Severity is the opt-in mechanism for the lifecycle events. Deployments that
-rebuild spans or show live status set the minimum severity to DEBUG or lower, for
-example in the Logs SDK configuration, and can limit that to the instrumentation
-scope that emits the events. Other deployments set a minimum severity above
-DEBUG, which drops all lifecycle events. If no minimum severity is configured,
-the events are exported.
+Severity is the opt-in mechanism for the lifecycle events. If no minimum severity
+is configured, the events are exported. Deployments that don't want them set a
+minimum severity above DEBUG, for example in the Logs SDK configuration or with
+the Collector `filter` processor. Deployments that rebuild spans or show live
+status keep DEBUG events, and can limit that to the instrumentation scope that
+emits the lifecycle events.
 
 ## Pipeline run events
 

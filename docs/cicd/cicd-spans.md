@@ -45,7 +45,7 @@ The `{action}` SHOULD be the [`cicd.pipeline.action.name`](/docs/registry/cicd/R
 The `{pipeline}` SHOULD be the [`cicd.pipeline.name`](/docs/registry/cicd/README.md#cicd.pipeline.name).
 
 This span may run for a long time. Instrumentation MAY emit the [CI/CD span lifecycle events](/docs/cicd/cicd-events.md) for it, in addition to the span.
-Instrumentation that emits them MUST emit all three lifecycle events of the span. Their severity is DEBUG, so users opt in to them with the minimum severity.
+Instrumentation that emits them MUST support all three event types, as described in [Emitting the events](/docs/cicd/cicd-events.md#emitting-the-events). Their severity is DEBUG, so that users can keep or drop them with a minimum severity. If no minimum severity is configured, they are exported.
 
 **Span kind** SHOULD be `SERVER`.
 
@@ -128,7 +128,7 @@ it's RECOMMENDED to:
 This span describes task execution in a pipeline run.
 
 This span may run for a long time. Instrumentation MAY emit the [CI/CD span lifecycle events](/docs/cicd/cicd-events.md) for it, in addition to the span.
-Instrumentation that emits them MUST emit all three lifecycle events of the span. Their severity is DEBUG, so users opt in to them with the minimum severity.
+Instrumentation that emits them MUST support all three event types, as described in [Emitting the events](/docs/cicd/cicd-events.md#emitting-the-events). Their severity is DEBUG, so that users can keep or drop them with a minimum severity. If no minimum severity is configured, they are exported.
 
 **Span kind** SHOULD be `INTERNAL`.
 
