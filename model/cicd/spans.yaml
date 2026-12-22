@@ -16,7 +16,9 @@ groups:
       The `{pipeline}` SHOULD be the [`cicd.pipeline.name`](/docs/registry/cicd/README.md#cicd.pipeline.name).
 
       This span may run for a long time. Instrumentation MAY emit the [CI/CD span lifecycle events](/docs/cicd/cicd-events.md) for it, in addition to the span.
-      Instrumentation that emits them MUST support all three event types, as described in [Emitting the events](/docs/cicd/cicd-events.md#emitting-the-events). Their severity is DEBUG, so that users can keep or drop them with a minimum severity. If no minimum severity is configured, they are exported.
+      Instrumentation that emits them MUST support all three event types, as described in [Emitting the events](/docs/cicd/cicd-events.md#emitting-the-events).
+      Their severity is DEBUG, so that users can keep or drop them with a minimum severity.
+      If no minimum severity is configured, they are exported.
     stability: release_candidate
     annotations:
       duration:
@@ -35,7 +37,9 @@ groups:
     brief: This span describes task execution in a pipeline run.
     note: |
       This span may run for a long time. Instrumentation MAY emit the [CI/CD span lifecycle events](/docs/cicd/cicd-events.md) for it, in addition to the span.
-      Instrumentation that emits them MUST support all three event types, as described in [Emitting the events](/docs/cicd/cicd-events.md#emitting-the-events). Their severity is DEBUG, so that users can keep or drop them with a minimum severity. If no minimum severity is configured, they are exported.
+      Instrumentation that emits them MUST support all three event types, as described in [Emitting the events](/docs/cicd/cicd-events.md#emitting-the-events).
+      Their severity is DEBUG, so that users can keep or drop them with a minimum severity.
+      If no minimum severity is configured, they are exported.
     stability: release_candidate
     annotations:
       duration:
