@@ -20,7 +20,7 @@ events:
       span's. Its timestamp MUST be the span's start time.
 
       The event SHOULD only be emitted for sampled spans. Instrumentations
-      SHOULD set the severity to INFO (severity number 9) when recording this
+      SHOULD set the severity to DEBUG (severity number 5) when recording this
       event.
 
       Besides the attributes listed below, the event MAY carry the span's other
@@ -61,7 +61,7 @@ events:
       It SHOULD be emitted when the span changes, and as a heartbeat without
       attributes when no lifecycle event was emitted for the span during the
       heartbeat interval. The event SHOULD only be emitted for sampled spans.
-      Instrumentations SHOULD set the severity to INFO (severity number 9) when
+      Instrumentations SHOULD set the severity to DEBUG (severity number 5) when
       recording this event.
 
       The event SHOULD carry only what changed since the previous lifecycle
@@ -99,10 +99,9 @@ events:
       event, also after a takeover.
 
       The event SHOULD only be emitted for sampled spans. Instrumentations
-      SHOULD set the severity to ERROR (severity number 17) if
-      `otel.status_code` is `ERROR`, and to INFO (severity number 9)
-      otherwise, following the
-      [event severity guidance](/docs/general/events.md#severity).
+      SHOULD set the severity to DEBUG (severity number 5) when recording this
+      event, also if `otel.status_code` is `ERROR`, so that a minimum severity
+      keeps or drops all lifecycle events of a span together.
       [Recording errors](/docs/general/recording-errors.md) defines when the
       span status is `Error`.
 
@@ -161,7 +160,7 @@ events:
       span's. Its timestamp MUST be the span's start time.
 
       The event SHOULD only be emitted for sampled spans. Instrumentations
-      SHOULD set the severity to INFO (severity number 9) when recording this
+      SHOULD set the severity to DEBUG (severity number 5) when recording this
       event.
 
       Besides the attributes listed below, the event MAY carry the span's other
@@ -201,7 +200,7 @@ events:
       It SHOULD be emitted when the span changes, and as a heartbeat without
       attributes when no lifecycle event was emitted for the span during the
       heartbeat interval. The event SHOULD only be emitted for sampled spans.
-      Instrumentations SHOULD set the severity to INFO (severity number 9) when
+      Instrumentations SHOULD set the severity to DEBUG (severity number 5) when
       recording this event.
 
       The event SHOULD carry only what changed since the previous lifecycle
@@ -234,10 +233,9 @@ events:
       event, also after a takeover.
 
       The event SHOULD only be emitted for sampled spans. Instrumentations
-      SHOULD set the severity to ERROR (severity number 17) if
-      `otel.status_code` is `ERROR`, and to INFO (severity number 9)
-      otherwise, following the
-      [event severity guidance](/docs/general/events.md#severity).
+      SHOULD set the severity to DEBUG (severity number 5) when recording this
+      event, also if `otel.status_code` is `ERROR`, so that a minimum severity
+      keeps or drops all lifecycle events of a span together.
       [Recording errors](/docs/general/recording-errors.md) defines when the
       span status is `Error`.
 

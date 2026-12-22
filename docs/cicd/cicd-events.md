@@ -47,8 +47,8 @@ see [Open questions](#open-questions).
 ## Overview
 
 The [pipeline run and pipeline task run spans](cicd-spans.md) may run for a long time.
-Instrumentation MAY offer an option, off by default, to emit the following
-lifecycle events for them:
+Instrumentation MAY emit the following lifecycle events for them, with severity
+DEBUG, so that users opt in to them with the minimum severity:
 
 | Span | Started | Progress | Ended |
 | --- | --- | --- | --- |
@@ -118,7 +118,10 @@ useful in these cases:
 
 ## Emitting the events
 
-The option MUST enable all three lifecycle events of a span type together.
+Instrumentation that emits lifecycle events for a span type MUST emit all three.
+It SHOULD set their severity to DEBUG (severity number 5), also for the `ended`
+event of a failed span, so that a minimum severity keeps or drops all lifecycle
+events of a span together.
 
 The lifecycle events supplement the span, they don't replace it:
 
@@ -365,10 +368,12 @@ span ID, so backends need to tolerate such duplicates.
 Deployments that don't rebuild spans keep the exported span, and can use the
 lifecycle events as the live status of running pipeline runs and task runs.
 
-A minimum severity above INFO, for example in the Logs SDK configuration, keeps
-only the `ended` events of failed spans: `started`, `progress` and the `ended`
-events of successful spans are dropped. Deployments that rebuild spans or show
-live status keep these events at INFO.
+Severity is the opt-in mechanism for the lifecycle events. Deployments that
+rebuild spans or show live status set the minimum severity to DEBUG or lower, for
+example in the Logs SDK configuration, and can limit that to the instrumentation
+scope that emits the events. Other deployments set a minimum severity above
+DEBUG, which drops all lifecycle events. If no minimum severity is configured,
+the events are exported.
 
 ## Pipeline run events
 
@@ -389,7 +394,7 @@ The event's trace context (TraceId, SpanId and TraceFlags) MUST be the
 span's. Its timestamp MUST be the span's start time.
 
 The event SHOULD only be emitted for sampled spans. Instrumentations
-SHOULD set the severity to INFO (severity number 9) when recording this
+SHOULD set the severity to DEBUG (severity number 5) when recording this
 event.
 
 Besides the attributes listed below, the event MAY carry the span's other
@@ -477,7 +482,7 @@ the same span.
 It SHOULD be emitted when the span changes, and as a heartbeat without
 attributes when no lifecycle event was emitted for the span during the
 heartbeat interval. The event SHOULD only be emitted for sampled spans.
-Instrumentations SHOULD set the severity to INFO (severity number 9) when
+Instrumentations SHOULD set the severity to DEBUG (severity number 5) when
 recording this event.
 
 The event SHOULD carry only what changed since the previous lifecycle
@@ -542,10 +547,9 @@ emitted for the span, the producer that ends the span MUST emit this
 event, also after a takeover.
 
 The event SHOULD only be emitted for sampled spans. Instrumentations
-SHOULD set the severity to ERROR (severity number 17) if
-`otel.status_code` is `ERROR`, and to INFO (severity number 9)
-otherwise, following the
-[event severity guidance](/docs/general/events.md#severity).
+SHOULD set the severity to DEBUG (severity number 5) when recording this
+event, also if `otel.status_code` is `ERROR`, so that a minimum severity
+keeps or drops all lifecycle events of a span together.
 [Recording errors](/docs/general/recording-errors.md) defines when the
 span status is `Error`.
 
@@ -692,7 +696,7 @@ The event's trace context (TraceId, SpanId and TraceFlags) MUST be the
 span's. Its timestamp MUST be the span's start time.
 
 The event SHOULD only be emitted for sampled spans. Instrumentations
-SHOULD set the severity to INFO (severity number 9) when recording this
+SHOULD set the severity to DEBUG (severity number 5) when recording this
 event.
 
 Besides the attributes listed below, the event MAY carry the span's other
@@ -756,7 +760,7 @@ the same span.
 It SHOULD be emitted when the span changes, and as a heartbeat without
 attributes when no lifecycle event was emitted for the span during the
 heartbeat interval. The event SHOULD only be emitted for sampled spans.
-Instrumentations SHOULD set the severity to INFO (severity number 9) when
+Instrumentations SHOULD set the severity to DEBUG (severity number 5) when
 recording this event.
 
 The event SHOULD carry only what changed since the previous lifecycle
@@ -804,10 +808,9 @@ emitted for the span, the producer that ends the span MUST emit this
 event, also after a takeover.
 
 The event SHOULD only be emitted for sampled spans. Instrumentations
-SHOULD set the severity to ERROR (severity number 17) if
-`otel.status_code` is `ERROR`, and to INFO (severity number 9)
-otherwise, following the
-[event severity guidance](/docs/general/events.md#severity).
+SHOULD set the severity to DEBUG (severity number 5) when recording this
+event, also if `otel.status_code` is `ERROR`, so that a minimum severity
+keeps or drops all lifecycle events of a span together.
 [Recording errors](/docs/general/recording-errors.md) defines when the
 span status is `Error`.
 

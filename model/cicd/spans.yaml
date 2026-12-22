@@ -15,8 +15,8 @@ groups:
 
       The `{pipeline}` SHOULD be the [`cicd.pipeline.name`](/docs/registry/cicd/README.md#cicd.pipeline.name).
 
-      This span may run for a long time. Instrumentation MAY offer an option, off by default, to emit the [CI/CD span lifecycle events](/docs/cicd/cicd-events.md) for it, in addition to the span.
-      The option MUST enable all three lifecycle events of the span together.
+      This span may run for a long time. Instrumentation MAY emit the [CI/CD span lifecycle events](/docs/cicd/cicd-events.md) for it, in addition to the span.
+      Instrumentation that emits them MUST emit all three lifecycle events of the span. Their severity is DEBUG, so users opt in to them with the minimum severity.
     stability: release_candidate
     annotations:
       duration:
@@ -34,8 +34,8 @@ groups:
     span_kind: internal
     brief: This span describes task execution in a pipeline run.
     note: |
-      This span may run for a long time. Instrumentation MAY offer an option, off by default, to emit the [CI/CD span lifecycle events](/docs/cicd/cicd-events.md) for it, in addition to the span.
-      The option MUST enable all three lifecycle events of the span together.
+      This span may run for a long time. Instrumentation MAY emit the [CI/CD span lifecycle events](/docs/cicd/cicd-events.md) for it, in addition to the span.
+      Instrumentation that emits them MUST emit all three lifecycle events of the span. Their severity is DEBUG, so users opt in to them with the minimum severity.
     stability: release_candidate
     annotations:
       duration:
