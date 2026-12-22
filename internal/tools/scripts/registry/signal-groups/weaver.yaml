@@ -8,8 +8,8 @@ templates:
         (semconv_metrics({"v2": true, "exclude_deprecated": true}) | map("metric." + .name)),
         (semconv_spans({"v2": true, "exclude_deprecated": true}) | map("span." + .type)),
         (.refinements.spans // [] | map(select(.id != .type and .deprecated == null)) | map(.id)),
-        (.refinements.metrics // [] | map(select(.id != .name and .deprecated == null)) | map("metric." + .id)),
-        (.refinements.events // [] | map(select(.id != .name and .deprecated == null)) | map("event." + .id))
+        (.refinements.metrics // [] | map(select(.id != .name and .deprecated == null)) | map(if (.id | startswith("metric.")) then .id else "metric." + .id end)),
+        (.refinements.events // [] | map(select(.id != .name and .deprecated == null)) | map(if (.id | startswith("event.")) then .id else "event." + .id end))
       ] | flatten
     application_mode: single
 whitespace_control:
