@@ -108,3 +108,107 @@ groups:
       - ref: linux.memory.slab.state
     entity_associations:
       - host
+
+  - id: metric.system.memory.linux.hugepages.limit
+    type: metric
+    metric_name: system.memory.linux.hugepages.limit
+    annotations:
+      code_generation:
+        metric_value_type: int
+    stability: development
+    deprecated:
+      reason: renamed
+      renamed_to: system.memory.linux.hugepage.limit
+    brief: "Deprecated, use `system.memory.linux.hugepage.limit` instead."
+    instrument: updowncounter
+    unit: "{page}"
+    attributes: []
+    entity_associations:
+      - host
+
+  - id: metric.system.memory.linux.hugepages.page_size
+    type: metric
+    metric_name: system.memory.linux.hugepages.page_size
+    annotations:
+      code_generation:
+        metric_value_type: int
+    stability: development
+    deprecated:
+      reason: renamed
+      renamed_to: system.memory.linux.hugepage.page_size
+    brief: "Deprecated, use `system.memory.linux.hugepage.page_size` instead."
+    instrument: updowncounter
+    unit: "By"
+    attributes: []
+    entity_associations:
+      - host
+
+  - id: metric.system.memory.linux.hugepages.reserved
+    type: metric
+    metric_name: system.memory.linux.hugepages.reserved
+    annotations:
+      code_generation:
+        metric_value_type: int
+    stability: development
+    deprecated:
+      reason: renamed
+      renamed_to: system.memory.linux.hugepage.reserved
+    brief: "Deprecated, use `system.memory.linux.hugepage.reserved` instead."
+    instrument: updowncounter
+    unit: "{page}"
+    attributes: []
+    entity_associations:
+      - host
+
+  - id: metric.system.memory.linux.hugepages.surplus
+    type: metric
+    metric_name: system.memory.linux.hugepages.surplus
+    annotations:
+      code_generation:
+        metric_value_type: int
+    stability: development
+    deprecated:
+      reason: renamed
+      renamed_to: system.memory.linux.hugepage.surplus
+    brief: "Deprecated, use `system.memory.linux.hugepage.surplus` instead."
+    instrument: updowncounter
+    unit: "{page}"
+    attributes: []
+    entity_associations:
+      - host
+
+  - id: metric.system.memory.linux.hugepages.usage
+    type: metric
+    metric_name: system.memory.linux.hugepages.usage
+    annotations:
+      code_generation:
+        metric_value_type: int
+    stability: development
+    deprecated:
+      reason: renamed
+      renamed_to: system.memory.linux.hugepage.usage
+    brief: "Deprecated, use `system.memory.linux.hugepage.usage` instead."
+    instrument: updowncounter
+    unit: "{page}"
+    attributes:
+      - ref: system.memory.linux.hugepages.state
+    entity_associations:
+      - host
+
+  - id: metric.system.memory.linux.hugepages.utilization
+    type: metric
+    metric_name: system.memory.linux.hugepages.utilization
+    annotations:
+      code_generation:
+        metric_value_type: double
+    stability: development
+    deprecated:
+      reason: renamed
+      renamed_to: system.memory.linux.hugepage.utilization
+    brief: "Deprecated, use `system.memory.linux.hugepage.utilization` instead."
+    instrument: gauge
+    unit: "1"
+    attributes:
+      - ref: system.memory.linux.hugepages.state
+    entity_associations:
+      - host
