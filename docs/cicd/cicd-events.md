@@ -25,6 +25,7 @@ see [Open questions](#open-questions).
 <!-- START doctoc -->
 
 - [Overview](#overview)
+  - [Why `ended` when the span is exported](#why-ended-when-the-span-is-exported)
 - [Emitting the events](#emitting-the-events)
 - [Rebuilding spans](#rebuilding-spans)
   - [Merge rules](#merge-rules)
@@ -96,6 +97,24 @@ Use the events in one of two ways. For live status, keep the normally exported
 span and show the lifecycle events next to it. To rebuild spans, drop the
 exported span (see [Export and duplicates](#export-and-duplicates)) and accept
 [what a rebuilt span lacks](#what-a-rebuilt-span-lacks).
+
+### Why `ended` when the span is exported
+
+The exported span also marks the end of the span and carries the same data. A
+consumer that receives both the lifecycle events and the exported span can match
+them by trace ID and span ID, so it doesn't strictly need `ended`. `ended` is
+useful in these cases:
+
+- A consumer receives only the events, for example because tracing isn't
+  configured to export spans, or because the exported spans are dropped. Without
+  `ended`, it can't tell a finished span from an abandoned one.
+- A deployment wants to route a single signal. To match events with exported
+  spans, a consumer has to receive both signals, and with several consumer
+  instances both have to reach the same instance.
+- Another process ends the span, for example after a controller restart. The
+  trace API can't resume a span or set its span ID, so exporting the original
+  span from the new process needs SDK-specific code. Emitting `ended` needs only
+  the Logs API.
 
 ## Emitting the events
 
@@ -244,7 +263,10 @@ event the consumer received for it, like its other fields (rule 4); without
 the Resource of the process that ended the span.
 
 If no event gives the start time, because neither `started` nor `ended` arrived,
-the consumer uses the earliest event timestamp and SHOULD report it. A consumer
+the consumer uses the earliest event timestamp and SHOULD report it. If no event
+gives the span name, for example because only heartbeats arrived, the consumer
+uses the span type given by the event name, `cicd.server.pipeline.run` or
+`cicd.pipeline.task`, as a low-cardinality name and SHOULD report it. A consumer
 ignores a `cicd.span.*` or `otel.span.parent.origin` attribute with an invalid
 value, for example a `cicd.span.parent.id` that isn't 16 hexadecimal characters,
 SHOULD report it, and merges the rest of the event. A start time after the end
@@ -277,10 +299,12 @@ and export delays.
 
 A consumer SHOULD end an abandoned span at the time it declared it abandoned,
 and set its status to `Error` with a description that says no `ended` arrived,
-for example `abandoned: no ended event within 30m`. An abandoned span has no
-`cicd.pipeline.result` or `cicd.pipeline.task.run.result`, so the condition for
-`error.type` doesn't hold, and the consumer SHOULD NOT add it. A late `ended`
-for an abandoned span is lost.
+for example `abandoned: no ended event within 30m`. It SHOULD also set
+`error.type` to `abandoned`, as
+[Recording errors](/docs/general/recording-errors.md#recording-errors-on-spans)
+recommends for spans with an error status. It MUST NOT add a
+`cicd.pipeline.result` or `cicd.pipeline.task.run.result`, because the result
+isn't known. A late `ended` for an abandoned span is lost.
 
 A pipeline run span that a restarted controller re-creates has a new span ID,
 so it's a separate span. The original span is abandoned, and its earlier
@@ -296,11 +320,13 @@ through it puts only what it set or remembered on `ended`. Attributes that other
 code set on the span, for example the application or other instrumentation, are
 missing, and `ended` can carry attributes, or full values, that span limits
 dropped or truncated on the span. A producer built as an SDK `SpanProcessor` can
-read the span at any time, so it can carry these attributes on every lifecycle
-event, but it isn't notified of changes, so they reach consumers only with its
-next heartbeat. The span processor operations for span changes proposed in
+read the span at any time, so it can carry these attributes on lifecycle events,
+but it isn't notified of changes. It can instead compare the span with what it
+last reported at each heartbeat interval: if the span changed, it emits
+`progress` with the changes, otherwise a heartbeat without attributes. The span
+processor operations for span changes proposed in
 [spec#5002](https://github.com/open-telemetry/opentelemetry-specification/issues/5002)
-would let it emit `progress` when the span changes.
+would let it emit `progress` as soon as the span changes.
 
 Building a span from `ended` alone gives the same span as merging all of its
 events, with two exceptions: `ended` can lack the parent origin, which is only
@@ -921,6 +947,7 @@ discussion. Still open:
   proposed in
   [spec#5002](https://github.com/open-telemetry/opentelemetry-specification/issues/5002),
   to emit `progress` for changes made by any code.
-- Whether `ended` is still needed when the span itself is also exported.
+- Whether `ended` is still needed when the span itself is also exported, see
+  [Why `ended` when the span is exported](#why-ended-when-the-span-is-exported).
 
 [DocumentStatus]: https://opentelemetry.io/docs/specs/otel/document-status/
