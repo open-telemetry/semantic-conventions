@@ -4,6 +4,7 @@
 # FaaS
 
 - [Entities](#entities)
+- [Events](#events)
 - [Attributes](#attributes)
 - [Deprecated](#deprecated)
   - [Attributes](#attributes-1)
@@ -13,6 +14,12 @@
 | Type | Stability | Description |
 | --- | --- | --- |
 | [`faas.instance`](/docs/registry/faas/entities.md#faasinstance) | ![Development](https://img.shields.io/badge/-development-blue) | A serverless instance. |
+
+## Events
+
+| Name | Stability | Description |
+| --- | --- | --- |
+| [`faas.invocation.exception`](/docs/registry/faas/events.md#faasinvocationexception) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents an exception that occurred during FaaS function invocation, such as application errors, internal failures, or other exceptions that prevent the function from completing successfully. |
 
 ## Attributes
 

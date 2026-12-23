@@ -3,9 +3,16 @@
 
 # Feature Flag
 
+- [Events](#events)
 - [Attributes](#attributes)
 - [Deprecated](#deprecated)
   - [Attributes](#attributes-1)
+
+## Events
+
+| Name | Stability | Description |
+| --- | --- | --- |
+| [`feature_flag.evaluation`](/docs/registry/feature-flag/events.md#feature_flagevaluation) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | Defines feature flag evaluation as an event. |
 
 ## Attributes
 

@@ -3,9 +3,18 @@
 
 # RPC
 
+- [Events](#events)
 - [Attributes](#attributes)
 - [Deprecated](#deprecated)
+  - [Events](#events-1)
   - [Attributes](#attributes-1)
+
+## Events
+
+| Name | Stability | Description |
+| --- | --- | --- |
+| [`rpc.client.call.exception`](/docs/registry/rpc/events.md#rpcclientcallexception) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents an exception that occurred during an outgoing RPC call, such as network failures, timeouts, serialization errors, or other errors that prevent the call from completing successfully. |
+| [`rpc.server.call.exception`](/docs/registry/rpc/events.md#rpcservercallexception) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents an exception that occurred during incoming RPC call processing, such as application errors, internal failures, or other exceptions that prevent the server from successfully handling the call. |
 
 ## Attributes
 
@@ -100,6 +109,12 @@ Semantic conventions for individual RPC frameworks SHOULD document what `rpc.sta
 | `jsonrpc` | [JSON-RPC](https://www.jsonrpc.org/) | ![Development](https://img.shields.io/badge/-development-blue) |
 
 ## Deprecated
+
+### Events
+
+| Name | Stability | Description |
+| --- | --- | --- |
+| [`rpc.message`](/docs/registry/rpc/events.md#rpcmessage) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Deprecated, no replacement at this time. | Describes a message sent or received within the context of an RPC call. |
 
 ### Attributes
 

@@ -5,6 +5,7 @@
 
 - [Deprecated](#deprecated)
   - [Entities](#entities)
+  - [Events](#events)
   - [Attributes](#attributes)
 
 ## Deprecated
@@ -14,6 +15,15 @@
 | Type | Stability | Description |
 | --- | --- | --- |
 | [`app`](/docs/registry/app/entities.md#app) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side). | An app used directly by end users — like mobile, web, or desktop. |
+
+### Events
+
+| Name | Stability | Description |
+| --- | --- | --- |
+| [`app.crash`](/docs/registry/app/events.md#appcrash) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side). | This event represents a termination of a user-facing application due to<br>unrecoverable programming errors such as exceptions or signals that<br>indicate an error has happened at a lower level. |
+| [`app.jank`](/docs/registry/app/events.md#appjank) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side). | This event indicates that the application has detected substandard UI rendering performance. |
+| [`app.screen.click`](/docs/registry/app/events.md#appscreenclick) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side). | This event represents an instantaneous click on the screen of an application. |
+| [`app.widget.click`](/docs/registry/app/events.md#appwidgetclick) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side). | This event indicates that an application widget has been clicked. |
 
 ### Attributes
 

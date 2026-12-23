@@ -4,9 +4,17 @@
 # Session
 
 - [Deprecated](#deprecated)
+  - [Events](#events)
   - [Attributes](#attributes)
 
 ## Deprecated
+
+### Events
+
+| Name | Stability | Description |
+| --- | --- | --- |
+| [`session.end`](/docs/registry/session/events.md#sessionend) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side). | Indicates that a session has ended. |
+| [`session.start`](/docs/registry/session/events.md#sessionstart) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side). | Indicates that a new session has been started, optionally linking to the prior session. |
 
 ### Attributes
 

@@ -3,9 +3,16 @@
 
 # DB
 
+- [Events](#events)
 - [Attributes](#attributes)
 - [Deprecated](#deprecated)
   - [Attributes](#attributes-1)
+
+## Events
+
+| Name | Stability | Description |
+| --- | --- | --- |
+| [`db.client.operation.exception`](/docs/registry/db/events.md#dbclientoperationexception) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents an exception that occurred during a database client operation, such as connection failures, query errors, timeouts, or other errors that prevent the operation from completing successfully. |
 
 ## Attributes
 
