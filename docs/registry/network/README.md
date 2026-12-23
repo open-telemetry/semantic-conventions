@@ -3,7 +3,14 @@
 
 # Network
 
+- [Entities](#entities)
 - [Attributes](#attributes)
+
+## Entities
+
+| Type | Stability | Description |
+| --- | --- | --- |
+| [`network.interface`](/docs/registry/network/entities.md#networkinterface) | ![Development](https://img.shields.io/badge/-development-blue) | A named physical or virtual network interface on a monitored host or network device. |
 
 ## Attributes
 
@@ -18,39 +25,58 @@ Attributes defined in the `network` namespace. Application developers are encour
 | <a id="network.connection.state">`network.connection.state`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The state of network connection [[1]](#note-1) | `close_wait` [(see more)](#network.connection.state-values) |
 | <a id="network.connection.subtype">`network.connection.subtype`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | This describes more details regarding the connection.type. It may be the type of cell technology connection, but it could be used for describing details about a Wi-Fi connection. | `LTE` [(see more)](#network.connection.subtype-values) |
 | <a id="network.connection.type">`network.connection.type`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The internet connection type. | `wifi` [(see more)](#network.connection.type-values) |
+| <a id="network.interface.alias">`network.interface.alias`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The user-assigned alias for the network interface. [[2]](#note-2) | `WAN to HQ` |
+| <a id="network.interface.description">`network.interface.description`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | A system-generated description of the network interface. [[3]](#note-3) | `Nortel Ethernet Routing Switch 2550T Module - Port 3` |
+| <a id="network.interface.index">`network.interface.index`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The device-assigned index of the network interface. [[4]](#note-4) | `1`; `2147483647` |
+| <a id="network.interface.mtu">`network.interface.mtu`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The maximum transmission unit (MTU) of the network interface, in bytes. [[5]](#note-5) | `1500`; `9000` |
 | <a id="network.interface.name">`network.interface.name`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The network interface name. | `lo`; `eth0` |
+| <a id="network.interface.type">`network.interface.type`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The IANA interface type of the network interface. [[6]](#note-6) | `ethernetCsmacd`; `softwareLoopback`; `ieee80211` |
 | <a id="network.io.direction">`network.io.direction`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The direction of traffic from the perspective of the observing host's physical or virtual network interface. It should not be used to represent the logical direction of a stateful connection or network flow. | `transmit` [(see more)](#network.io.direction-values) |
 | <a id="network.local.address">`network.local.address`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Local address of the network connection - IP address or UNIX domain socket name. | `10.1.2.80`; `/tmp/my.sock` |
-| <a id="network.local.as.number">`network.local.as.number`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the local IP address. [[2]](#note-2) | `64496`; `15169` |
-| <a id="network.local.as.organization">`network.local.as.organization`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the organization associated with the autonomous system of the local IP address. [[3]](#note-3) | `Example Networks Inc.`; `Google LLC` |
-| <a id="network.local.mac.address">`network.local.mac.address`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Local Media Access Control (MAC) address of the network connection. [[4]](#note-4) | `00-00-5E-00-53-23` |
+| <a id="network.local.as.number">`network.local.as.number`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the local IP address. [[7]](#note-7) | `64496`; `15169` |
+| <a id="network.local.as.organization">`network.local.as.organization`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the organization associated with the autonomous system of the local IP address. [[8]](#note-8) | `Example Networks Inc.`; `Google LLC` |
+| <a id="network.local.mac.address">`network.local.mac.address`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Local Media Access Control (MAC) address of the network connection. [[9]](#note-9) | `00-00-5E-00-53-23` |
 | <a id="network.local.port">`network.local.port`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | int | Local port number of the network connection. | `65123` |
-| <a id="network.local.prefix">`network.local.prefix`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The IP prefix associated with the local IP address, in CIDR notation. [[5]](#note-5) | `192.0.2.0/24`; `2001:db8::/32` |
+| <a id="network.local.prefix">`network.local.prefix`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The IP prefix associated with the local IP address, in CIDR notation. [[10]](#note-10) | `192.0.2.0/24`; `2001:db8::/32` |
 | <a id="network.peer.address">`network.peer.address`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Peer address of the network connection - IP address or UNIX domain socket name. | `10.1.2.80`; `/tmp/my.sock` |
-| <a id="network.peer.as.number">`network.peer.as.number`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the peer IP address. [[6]](#note-6) | `64496`; `15169` |
-| <a id="network.peer.as.organization">`network.peer.as.organization`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the organization associated with the autonomous system of the peer IP address. [[7]](#note-7) | `Example Networks Inc.`; `Google LLC` |
-| <a id="network.peer.mac.address">`network.peer.mac.address`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Peer Media Access Control (MAC) address of the network connection. [[8]](#note-8) | `00-00-5E-00-53-23` |
+| <a id="network.peer.as.number">`network.peer.as.number`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the peer IP address. [[11]](#note-11) | `64496`; `15169` |
+| <a id="network.peer.as.organization">`network.peer.as.organization`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the organization associated with the autonomous system of the peer IP address. [[12]](#note-12) | `Example Networks Inc.`; `Google LLC` |
+| <a id="network.peer.mac.address">`network.peer.mac.address`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Peer Media Access Control (MAC) address of the network connection. [[13]](#note-13) | `00-00-5E-00-53-23` |
 | <a id="network.peer.port">`network.peer.port`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | int | Peer port number of the network connection. | `65123` |
-| <a id="network.peer.prefix">`network.peer.prefix`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The IP prefix associated with the peer IP address, in CIDR notation. [[9]](#note-9) | `192.0.2.0/24`; `2001:db8::/32` |
+| <a id="network.peer.prefix">`network.peer.prefix`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The IP prefix associated with the peer IP address, in CIDR notation. [[14]](#note-14) | `192.0.2.0/24`; `2001:db8::/32` |
 | <a id="network.protocol.name">`network.protocol.name`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | [OSI application layer](https://wikipedia.org/wiki/Application_layer) or non-OSI equivalent. The value SHOULD be normalized to lowercase. | `amqp`; `http`; `mqtt` |
-| <a id="network.protocol.version">`network.protocol.version`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | The actual version of the protocol used for network communication. [[10]](#note-10) | `1.1`; `2` |
-| <a id="network.transport">`network.transport`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | [OSI transport layer](https://wikipedia.org/wiki/Transport_layer), [IANA protocol number](https://www.iana.org/assignments/protocol-numbers) keyword for IP packets, or [inter-process communication method](https://wikipedia.org/wiki/Inter-process_communication). [[11]](#note-11) | `tcp`; `udp`; `icmp` [(see more)](#network.transport-values) |
-| <a id="network.type">`network.type`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | [EtherType](https://wikipedia.org/wiki/EtherType) of the observed frame, or [OSI network layer](https://wikipedia.org/wiki/Network_layer) / non-OSI equivalent for non-Ethernet networks. [[12]](#note-12) | `ipv4`; `ipv6`; `arp` [(see more)](#network.type-values) |
+| <a id="network.protocol.version">`network.protocol.version`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | The actual version of the protocol used for network communication. [[15]](#note-15) | `1.1`; `2` |
+| <a id="network.transport">`network.transport`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | [OSI transport layer](https://wikipedia.org/wiki/Transport_layer), [IANA protocol number](https://www.iana.org/assignments/protocol-numbers) keyword for IP packets, or [inter-process communication method](https://wikipedia.org/wiki/Inter-process_communication). [[16]](#note-16) | `tcp`; `udp`; `icmp` [(see more)](#network.transport-values) |
+| <a id="network.type">`network.type`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | [EtherType](https://wikipedia.org/wiki/EtherType) of the observed frame, or [OSI network layer](https://wikipedia.org/wiki/Network_layer) / non-OSI equivalent for non-Ethernet networks. [[17]](#note-17) | `ipv4`; `ipv6`; `arp` [(see more)](#network.type-values) |
 
 <a id="note-1"></a>**[1] `network.connection.state`:** Connection states are defined as part of the [rfc9293](https://datatracker.ietf.org/doc/html/rfc9293#section-3.3.2)
 
-<a id="note-2"></a>**[2] `network.local.as.number`:** This attribute SHOULD only be set when the local address is an IP address and the ASN is available from routing, enrichment, or lookup data. The value SHOULD be represented as an integer without the `AS` prefix.
+<a id="note-2"></a>**[2] `network.interface.alias`:**
 
-<a id="note-3"></a>**[3] `network.local.as.organization`:** This attribute SHOULD only be set when `network.local.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
+> [!WARNING]
+>
+> This attribute may contain sensitive information because it is user-defined.
 
-<a id="note-4"></a>**[4] `network.local.mac.address`:** MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
+<a id="note-3"></a>**[3] `network.interface.description`:** This can include the manufacturer, product name, and hardware or software version. Use `network.interface.alias` for operator-assigned text, even if the source labels it as a description.
+
+<a id="note-4"></a>**[4] `network.interface.index`:** Represent the positive numeric index as a decimal string. The index is scoped to the system or interface namespace that assigned it and may be reassigned after reinitialization.
+
+<a id="note-5"></a>**[5] `network.interface.mtu`:** This is the maximum packet size the interface can send or receive. For an interface that transmits network datagrams, it is the maximum size of a network datagram that can be sent on the interface.
+
+<a id="note-6"></a>**[6] `network.interface.type`:** Use the case-sensitive symbolic name from the [IANAifType-MIB](https://www.iana.org/assignments/ianaiftype-mib/ianaiftype-mib). Use the symbolic name rather than the numeric code.
+
+<a id="note-7"></a>**[7] `network.local.as.number`:** This attribute SHOULD only be set when the local address is an IP address and the ASN is available from routing, enrichment, or lookup data. The value SHOULD be represented as an integer without the `AS` prefix.
+
+<a id="note-8"></a>**[8] `network.local.as.organization`:** This attribute SHOULD only be set when `network.local.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
+
+<a id="note-9"></a>**[9] `network.local.mac.address`:** MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
 as hyphen-separated octets in uppercase hexadecimal form from most to least significant.
 
 > [!WARNING]
 >
 > This attribute may contain sensitive (PII) information.
 
-<a id="note-5"></a>**[5] `network.local.prefix`:**
+<a id="note-10"></a>**[10] `network.local.prefix`:**
 
 > [!WARNING]
 >
@@ -76,18 +102,18 @@ This attribute MAY be set whether or not `network.local.address` is set. If
 `network.local.address` is also set to an IP address, it MUST use the same IP version
 and be contained in this prefix.
 
-<a id="note-6"></a>**[6] `network.peer.as.number`:** This attribute SHOULD only be set when the peer address is an IP address and the ASN is available from routing, enrichment, or lookup data. The value SHOULD be represented as an integer without the `AS` prefix.
+<a id="note-11"></a>**[11] `network.peer.as.number`:** This attribute SHOULD only be set when the peer address is an IP address and the ASN is available from routing, enrichment, or lookup data. The value SHOULD be represented as an integer without the `AS` prefix.
 
-<a id="note-7"></a>**[7] `network.peer.as.organization`:** This attribute SHOULD only be set when `network.peer.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
+<a id="note-12"></a>**[12] `network.peer.as.organization`:** This attribute SHOULD only be set when `network.peer.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
 
-<a id="note-8"></a>**[8] `network.peer.mac.address`:** MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
+<a id="note-13"></a>**[13] `network.peer.mac.address`:** MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
 as hyphen-separated octets in uppercase hexadecimal form from most to least significant.
 
 > [!WARNING]
 >
 > This attribute may contain sensitive (PII) information.
 
-<a id="note-9"></a>**[9] `network.peer.prefix`:**
+<a id="note-14"></a>**[14] `network.peer.prefix`:**
 
 > [!WARNING]
 >
@@ -113,9 +139,9 @@ This attribute MAY be set whether or not `network.peer.address` is set. If
 `network.peer.address` is also set to an IP address, it MUST use the same IP version
 and be contained in this prefix.
 
-<a id="note-10"></a>**[10] `network.protocol.version`:** If protocol version is subject to negotiation (for example using [ALPN](https://www.rfc-editor.org/rfc/rfc7301.html)), this attribute SHOULD be set to the negotiated version. If the actual protocol version is not known, this attribute SHOULD NOT be set.
+<a id="note-15"></a>**[15] `network.protocol.version`:** If protocol version is subject to negotiation (for example using [ALPN](https://www.rfc-editor.org/rfc/rfc7301.html)), this attribute SHOULD be set to the negotiated version. If the actual protocol version is not known, this attribute SHOULD NOT be set.
 
-<a id="note-11"></a>**[11] `network.transport`:** The value SHOULD be normalized to lowercase.
+<a id="note-16"></a>**[16] `network.transport`:** The value SHOULD be normalized to lowercase.
 
 For IP packets, well-known values are IANA protocol-number
 keywords, lowercased
@@ -132,7 +158,7 @@ If the instrumentation unwraps IP-in-IP, GRE, or ESP, it SHOULD set
 `network.transport` to the inner protocol. Otherwise it MAY emit
 `ipv4`, `ipv6`, `gre`, or `esp`.
 
-<a id="note-12"></a>**[12] `network.type`:** The value SHOULD be normalized to lowercase.
+<a id="note-17"></a>**[17] `network.type`:** The value SHOULD be normalized to lowercase.
 
 Well-known values are IEEE 802 EtherTypes. See
 [IANA IEEE 802 Numbers](https://www.iana.org/assignments/ieee-802-numbers#ieee-802-numbers-1).

@@ -79,6 +79,8 @@ Currently, the following namespaces exist:
 | | [k8s.resourcequota](/docs/registry/k8s/entities.md#k8sresourcequota) | ![Development](https://img.shields.io/badge/-development-blue) |
 | | [k8s.service](/docs/registry/k8s/entities.md#k8sservice) | ![Development](https://img.shields.io/badge/-development-blue) |
 | | [k8s.statefulset](/docs/registry/k8s/entities.md#k8sstatefulset) | ![Development](https://img.shields.io/badge/-development-blue) |
+| Network | | |
+| | [network.interface](/docs/registry/network/entities.md#networkinterface) | ![Development](https://img.shields.io/badge/-development-blue) |
 | OpenShift | | |
 | | [openshift.clusterquota](/docs/registry/openshift/entities.md#openshiftclusterquota) | ![Development](https://img.shields.io/badge/-development-blue) |
 | OS | | |
