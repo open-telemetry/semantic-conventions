@@ -31,6 +31,10 @@ Attributes defined in the `cicd` namespace. Application developers are encourage
 | <a id="cicd.pipeline.task.run.result">`cicd.pipeline.task.run.result`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The result of a task run. | `success`; `failure`; `timeout`; `skip` [(see more)](#cicd.pipeline.task.run.result-values) |
 | <a id="cicd.pipeline.task.run.url.full">`cicd.pipeline.task.run.url.full`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The [URL](https://wikipedia.org/wiki/URL) of the pipeline task run, providing the complete address in order to locate and identify the pipeline task run. | `https://github.com/open-telemetry/semantic-conventions/actions/runs/9753949763/job/26920038674?pr=1075` |
 | <a id="cicd.pipeline.task.type">`cicd.pipeline.task.type`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The type of the task within a pipeline. | `build`; `test`; `deploy` [(see more)](#cicd.pipeline.task.type-values) |
+| <a id="cicd.span.name">`cicd.span.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the span that a CI/CD span lifecycle event reports on. | `RUN Build and Test`; `Go Build` |
+| <a id="cicd.span.parent.id">`cicd.span.parent.id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The span ID of the parent of the span that a CI/CD span lifecycle event reports on, as 16 lowercase hex characters. | `b7ad6b7169203331` |
+| <a id="cicd.span.start_time">`cicd.span.start_time`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The start time of the span that a CI/CD span lifecycle event reports on, in nanoseconds since the UNIX epoch. [[2]](#note-2) | `1763000000000000000` |
+| <a id="cicd.span.trace_state">`cicd.span.trace_state`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The W3C `tracestate` of the span that a CI/CD span lifecycle event reports on, in header format. | `ot=th:8` |
 | <a id="cicd.system.component">`cicd.system.component`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The name of a component of the CI/CD system. | `controller`; `scheduler`; `agent` |
 | <a id="cicd.worker.id">`cicd.worker.id`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The unique identifier of a worker within a CI/CD system. | `abc123`; `10.0.1.2`; `controller` |
 | <a id="cicd.worker.name">`cicd.worker.name`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The name of a worker within a CI/CD system. | `agent-abc`; `controller`; `Ubuntu LTS` |
@@ -38,6 +42,8 @@ Attributes defined in the `cicd` namespace. Application developers are encourage
 | <a id="cicd.worker.url.full">`cicd.worker.url.full`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The [URL](https://wikipedia.org/wiki/URL) of the worker, providing the complete address in order to locate and identify the worker. | `https://cicd.example.org/worker/abc123` |
 
 <a id="note-1"></a>**[1] `cicd.pipeline.task.run.id`:** For a given pipeline run and task, the `cicd.pipeline.task.run.id` MUST be unique within that run. For the same task across different runs of the same pipeline, the `cicd.pipeline.task.run.id` MAY remain the same, enabling correlation of `cicd.pipeline.task.run.result` values across multiple pipeline runs.
+
+<a id="note-2"></a>**[2] `cicd.span.start_time`:** It carries the span's [`StartTimestamp`](https://opentelemetry.io/docs/specs/otel/trace/data-model/#field-starttimestamp), so it uses the same representation, nanoseconds since the UNIX epoch, instead of an ISO 8601 string.
 
 <a id="cicd.pipeline.action.name-values"></a>
 
@@ -101,8 +107,8 @@ Attributes defined in the `cicd` namespace. Application developers are encourage
 
 | Value | Description | Stability |
 | --- | --- | --- |
-| `available` | The worker is not performing work for the CI/CD system. It is available to the CI/CD system to perform work on (online / idle). [[2]](#note-2) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+| `available` | The worker is not performing work for the CI/CD system. It is available to the CI/CD system to perform work on (online / idle). [[3]](#note-3) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 | `busy` | The worker is performing work for the CI/CD system. | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 | `offline` | The worker is not available to the CI/CD system (disconnected / down). | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 
-<a id="note-2"></a>**[2]:** Pipelines might have conditions on which workers they are able to run so not every worker might be available to every pipeline.
+<a id="note-3"></a>**[3]:** Pipelines might have conditions on which workers they are able to run so not every worker might be available to every pipeline.
