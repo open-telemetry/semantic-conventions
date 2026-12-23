@@ -14,7 +14,7 @@ groups:
           Garbage collector action is generally obtained via
           [GarbageCollectionNotificationInfo#getGcAction()](https://docs.oracle.com/en/java/javase/11/docs/api/jdk.management/com/sun/management/GarbageCollectionNotificationInfo.html#getGcAction()).
       - id: jvm.gc.cause
-        stability: development
+        stability: stable
         type: string
         brief: Name of the garbage collector cause.
         examples: [ "System.gc()", "Allocation Failure" ]

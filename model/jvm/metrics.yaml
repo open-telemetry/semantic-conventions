@@ -73,6 +73,15 @@ groups:
         requirement_level: recommended
       - ref: jvm.gc.cause
         requirement_level: opt_in
+        note: >
+          Garbage collector cause is generally obtained via
+          [GarbageCollectionNotificationInfo#getGcCause()](https://docs.oracle.com/en/java/javase/11/docs/api/jdk.management/com/sun/management/GarbageCollectionNotificationInfo.html#getGcCause()).
+
+          As an exception to the [Opt-In](/docs/general/attribute-requirement-level.md#opt-in)
+          rules, unstable instrumentations MAY emit `jvm.gc.cause` by default. Stable
+          instrumentations MAY switch to emitting it by default in a new major version.
+          Changing the default is a breaking change because the attribute can split
+          existing time series.
     stability: stable
 
   - id: metric.jvm.thread.count
