@@ -13,7 +13,14 @@ groups:
     unit: "s"
     attributes:
       - ref: dns.question.name
-        requirement_level: required
+        requirement_level: opt_in
+        note: >
+          The name represents the queried domain name as it appears in the DNS query
+          without any additional normalization.
+          Enable this attribute to tell which names resolve slowly or fail. Without it,
+          the metric still shows overall lookup latency and error rate, but a slow name
+          looks the same as a slow resolver. The attribute is opt-in because the set of
+          queried names is unbounded, so it can produce a high number of time series.
         examples: ["www.example.com", "dot.net"]
       - ref: error.type
         requirement_level:
