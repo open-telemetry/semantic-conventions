@@ -49,4 +49,4 @@ span_refinements:
         brief: Protocol-specific response code recorded as a string.
         examples: ["200", "409", "14"]
         requirement_level:
-          conditionally_required: If response was received.
+          conditionally_required: If available.
