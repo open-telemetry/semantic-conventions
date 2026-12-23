@@ -1,0 +1,6 @@
+change_type: enhancement
+component: messaging
+note: >
+  Add IBM MQ messaging conventions: the `ibm.mq` value for `messaging.system.name`
+  and the producer, receive and process spans.
+issues: [4081]

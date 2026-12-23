@@ -56,6 +56,7 @@ Currently, the following namespaces exist:
 - [Host](/docs/registry/host/README.md)
 - [HTTP](/docs/registry/http/README.md)
 - [Hardware](/docs/registry/hw/README.md)
+- [IBM](/docs/registry/ibm/README.md)
 - [iOS](/docs/registry/ios/README.md)
 - [JSON-RPC](/docs/registry/jsonrpc/README.md)
 - [JVM](/docs/registry/jvm/README.md)
