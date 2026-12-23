@@ -80,7 +80,9 @@ containing a path segment of exactly 64 lowercase hexadecimal characters.
 | containerd | `/var/lib/containerd/io.containerd.grpc.v1.cri/sandboxes/<sandbox-id>/hostname` |
 
 SDK resource detector implementations MUST NOT collect `host.id` from the machine ID in a
-container identified by this rule.
+container identified by this rule, unless the host's `/etc/machine-id`, `/etc` or root
+file system is mounted into the container, in which case they SHOULD read the host's
+machine ID from that mount instead.
 
 **Non-privileged Machine ID Lookup:** When collecting `host.id` for non-containerized
 systems, non-privileged lookups of the machine ID are preferred. SDK detector
