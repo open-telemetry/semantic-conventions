@@ -3,7 +3,14 @@
 
 # Azure
 
+- [Entities](#entities)
 - [Attributes](#attributes)
+
+## Entities
+
+| Type | Stability | Description |
+| --- | --- | --- |
+| [`azure.app_service.instance`](/docs/registry/azure/entities.md#azureapp_serviceinstance) | ![Development](https://img.shields.io/badge/-development-blue) | A compute instance in an Azure App Service plan, hosting one or more of the plan's apps. |
 
 ## Attributes
 
@@ -11,10 +18,11 @@ Attributes defined in the `azure` namespace. Application developers are encourag
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
+| <a id="azure.app_service.instance.name">`azure.app_service.instance.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the App Service [instance](https://learn.microsoft.com/azure/app-service/overview-hosting-plans) running the app. [[1]](#note-1) | `ln0xsdlwk0002TS`; `wn0xsdwk00010C`; `0--13377339-6ebe-4309-b59c-eac2c54213f0` |
 | <a id="azure.client.id">`azure.client.id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The unique identifier of the client instance. | `3ba4827d-4422-483f-b59f-85b74211c11d`; `storage-client-1` |
 | <a id="azure.cosmosdb.connection.mode">`azure.cosmosdb.connection.mode`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Cosmos client connection mode. | `gateway`; `direct` [(see more)](#azure.cosmosdb.connection.mode-values) |
 | <a id="azure.cosmosdb.consistency.level">`azure.cosmosdb.consistency.level`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Account or request [consistency level](https://learn.microsoft.com/azure/cosmos-db/consistency-levels). | `Eventual`; `ConsistentPrefix`; `BoundedStaleness`; `Strong`; `Session` [(see more)](#azure.cosmosdb.consistency.level-values) |
-| <a id="azure.cosmosdb.operation.contacted_regions">`azure.cosmosdb.operation.contacted_regions`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string[] | List of regions contacted during operation in the order that they were contacted. If there is more than one region listed, it indicates that the operation was performed on multiple regions i.e. cross-regional call. [[1]](#note-1) | `["North Central US", "Australia East", "Australia Southeast"]` |
+| <a id="azure.cosmosdb.operation.contacted_regions">`azure.cosmosdb.operation.contacted_regions`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string[] | List of regions contacted during operation in the order that they were contacted. If there is more than one region listed, it indicates that the operation was performed on multiple regions i.e. cross-regional call. [[2]](#note-2) | `["North Central US", "Australia East", "Australia Southeast"]` |
 | <a id="azure.cosmosdb.operation.request_charge">`azure.cosmosdb.operation.request_charge`</a> | ![Development](https://img.shields.io/badge/-development-blue) | double | The number of request units consumed by the operation. | `46.18`; `1.0` |
 | <a id="azure.cosmosdb.request.body.size">`azure.cosmosdb.request.body.size`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | Request payload size in bytes. | |
 | <a id="azure.cosmosdb.response.sub_status_code">`azure.cosmosdb.response.sub_status_code`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | Cosmos DB sub status code. | `1000`; `1002` |
@@ -26,7 +34,17 @@ Attributes defined in the `azure` namespace. Application developers are encourag
 | <a id="azure.servicebus.message.delivery_count">`azure.servicebus.message.delivery_count`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | Number of deliveries that have been attempted for this message. | `2` |
 | <a id="azure.servicebus.message.enqueued_time">`azure.servicebus.message.enqueued_time`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The UTC epoch seconds at which the message has been accepted and stored in the entity. | `1701393730` |
 
-<a id="note-1"></a>**[1] `azure.cosmosdb.operation.contacted_regions`:** Region name matches the format of `displayName` in [Azure Location API](https://learn.microsoft.com/rest/api/resources/subscriptions/list-locations)
+<a id="note-1"></a>**[1] `azure.app_service.instance.name`:** Applies to Azure apps hosted on App Service plans, including, but not limited to,
+App Service web apps and some Azure Functions. Detectors SHOULD set it following the same
+logic as Azure from the host-specific environment variables used for metric instance
+names. Azure sets this in `COMPUTERNAME` on Windows plans and dedicated Linux plans, and
+in `WEBSITE_POD_NAME` on Flex and Linux Consumption. Apps on the same plan that run on
+the same instance report the same value.
+
+When App Service platform metrics are available, this value is reported in their
+[`Instance` dimension](https://learn.microsoft.com/azure/app-service/monitor-app-service-reference#metric-dimensions).
+
+<a id="note-2"></a>**[2] `azure.cosmosdb.operation.contacted_regions`:** Region name matches the format of `displayName` in [Azure Location API](https://learn.microsoft.com/rest/api/resources/subscriptions/list-locations)
 
 <a id="azure.cosmosdb.connection.mode-values"></a>
 
