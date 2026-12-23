@@ -14,6 +14,29 @@ attributes:
       capture the available address and SHOULD NOT try to resolve the address behind intermediaries
       such as proxies or load balancers, or perform a reverse DNS lookup to obtain a domain name.
     examples: ['10.1.2.80', 'source.example.com', '/tmp/my.sock']
+  - key: source.host.name
+    type: string
+    stability: development
+    brief: The hostname associated with the source endpoint observed at the point of instrumentation.
+    note: |
+      The value MAY be a fully qualified domain name or a short hostname, as described in
+      [RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html#section-2).
+      It MAY be obtained from reverse DNS, configuration, or other endpoint metadata.
+      Populating this attribute does not require an additional DNS lookup.
+
+      This attribute MAY be set whether or not `source.address` is set. When
+      `source.address` is set, both attributes MUST describe the same observed source endpoint.
+      This attribute MUST NOT replace `source.address`.
+      This attribute MUST NOT describe a different endpoint behind an intermediary.
+      If the hostname is unknown, this attribute MUST NOT be set.
+      Do not use an IP address as a fallback.
+
+      A hostname does not, by itself, authenticate the endpoint.
+
+      > [!WARNING]
+      >
+      > This attribute may contain sensitive (PII) information.
+    examples: ['source.example.com', 'source']
   - key: source.prefix
     type: string
     stability: development
