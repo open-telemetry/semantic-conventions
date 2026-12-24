@@ -120,8 +120,8 @@ groups:
           The UID identifying the process.
         note: |
           Application instrumentation should use the value from environment
-          variable `VCAP_APPLICATION.process_id`. It is supposed to be equal to
-          `VCAP_APPLICATION.app_id` for applications deployed to the runtime.
+          variable `VCAP_APPLICATION.process_id`, which identifies the process.
+          The application is identified by `VCAP_APPLICATION.application_id`.
           For system components, this could be the actual PID.
         examples: ['218fc5a9-a5f1-4b54-aa05-46717d0ab26d']
       - id: cloudfoundry.process.type

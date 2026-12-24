@@ -60,8 +60,8 @@ variable `VCAP_APPLICATION.org_name`. This is the same value as
 reported by `cf orgs`.
 
 <a id="note-6"></a>**[6] `cloudfoundry.process.id`:** Application instrumentation should use the value from environment
-variable `VCAP_APPLICATION.process_id`. It is supposed to be equal to
-`VCAP_APPLICATION.app_id` for applications deployed to the runtime.
+variable `VCAP_APPLICATION.process_id`, which identifies the process.
+The application is identified by `VCAP_APPLICATION.application_id`.
 For system components, this could be the actual PID.
 
 <a id="note-7"></a>**[7] `cloudfoundry.process.type`:** CloudFoundry applications can consist of multiple jobs. Usually the
