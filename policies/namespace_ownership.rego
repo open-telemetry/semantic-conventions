@@ -23,6 +23,7 @@ owned_namespaces := {
     "app": "https://github.com/open-telemetry/semantic-conventions-client-side",
     "session": "https://github.com/open-telemetry/semantic-conventions-client-side",
     "browser": "https://github.com/open-telemetry/semantic-conventions-client-side",
+    "focus": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/focus-otel-semconv",
 }
 
 # attributes

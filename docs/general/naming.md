@@ -248,6 +248,7 @@ definitions are kept here to point users to the new owner.
 | `app.*` | [OpenTelemetry Client-Side semantic conventions](https://github.com/open-telemetry/semantic-conventions-client-side) |
 | `session.*` | [OpenTelemetry Client-Side semantic conventions](https://github.com/open-telemetry/semantic-conventions-client-side) |
 | `browser.*` | [OpenTelemetry Client-Side semantic conventions](https://github.com/open-telemetry/semantic-conventions-client-side) |
+| `focus.*` | [FinOps FOCUS semantic conventions](https://github.com/FinOps-Open-Cost-and-Usage-Spec/focus-otel-semconv) |
 
 This rule is enforced for this repository by the `namespace_ownership` policy
 in [`policies/`](/policies/README.md).
