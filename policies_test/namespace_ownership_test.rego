@@ -31,19 +31,48 @@ test_fails_on_each_federated_owner if {
     findings := deny with input as {"registry": {
         "attributes": [
             {"key": "zos.sysplex.name", "type": "string", "brief": "Sysplex."},
+            {"key": "mainframe.lpar.name", "type": "string", "brief": "LPAR."},
             {"key": "enduser.id", "type": "string", "brief": "End user."},
             {"key": "a2a.task.id", "type": "string", "brief": "Task."},
         ],
         "spans": [{"type": "a2a.client", "brief": "Client."}],
         "entities": [{"type": "zos.software", "brief": "Software."}],
     }}
-    count(findings) == 5
+    count(findings) == 6
     owners := {f.context.owner | some f in findings}
     owners == {
         "https://github.com/open-telemetry/semantic-conventions-mainframe",
         "https://github.com/open-telemetry/semantic-conventions-client-side",
         "https://github.com/open-telemetry/semantic-conventions-genai",
     }
+}
+
+test_fails_on_browser_definitions_owned_by_client_side if {
+    findings := deny with input as {"registry": {
+        "attributes": [{"key": "browser.brands", "type": "string[]", "brief": "Brands."}],
+        "events": [{"name": "browser.web_vital", "brief": "Web vital."}],
+        "entities": [{"type": "browser.document", "brief": "Document."}],
+    }}
+    count(findings) == 3
+    every f in findings {
+        f.id == "namespace_owned_by_other_registry"
+        f.context.namespace == "browser"
+        f.context.owner == "https://github.com/open-telemetry/semantic-conventions-client-side"
+    }
+}
+
+test_passes_on_deprecated_browser_definitions if {
+    count(deny) == 0 with input as {"registry": {
+        "attributes": [
+            {"key": "browser.brands", "type": "string[]", "brief": "Brands.", "deprecated": {"reason": "uncategorized", "note": "Moved."}},
+        ],
+        "events": [
+            {"name": "browser.web_vital", "brief": "Web vital.", "deprecated": {"reason": "uncategorized", "note": "Moved."}},
+        ],
+        "entities": [
+            {"type": "browser.document", "brief": "Document.", "deprecated": {"reason": "uncategorized", "note": "Moved."}},
+        ],
+    }}
 }
 
 test_passes_on_deprecated_definitions if {

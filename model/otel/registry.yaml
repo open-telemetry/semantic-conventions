@@ -141,6 +141,9 @@ groups:
               brief: >
                 Zipkin span exporter over HTTP
               stability: development
+              deprecated:
+                reason: obsoleted
+                note: The Zipkin exporter was removed from the OpenTelemetry specification.
             - id: otlp_grpc_log_exporter
               value: "otlp_grpc_log_exporter"
               brief: >

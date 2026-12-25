@@ -52,7 +52,7 @@ groups:
           renamed_to: network.peer.address
         stability: development
         brief: Deprecated, use `network.peer.address`.
-        examples: '127.0.0.1'
+        examples: ['127.0.0.1']
       - id: net.host.name
         type: string
         deprecated:
@@ -68,7 +68,7 @@ groups:
           renamed_to: network.local.address
         stability: development
         brief: Deprecated, use `network.local.address`.
-        examples: '192.168.0.1'
+        examples: ['192.168.0.1']
       - id: net.host.port
         type: int
         deprecated:
@@ -138,7 +138,7 @@ groups:
           renamed_to: network.protocol.version
         stability: development
         brief: Deprecated, use `network.protocol.version`.
-        examples: '3.1.1'
+        examples: ['3.1.1']
       - id: net.sock.family
         type:
           members:

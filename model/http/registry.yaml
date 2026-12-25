@@ -10,7 +10,7 @@ groups:
           The size of the request payload body in bytes. This is the number of bytes transferred excluding headers and
           is often, but not always, present as the [Content-Length](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-length)
           header. For requests using transport encoding, this should be the compressed size.
-        examples: 3495
+        examples: [3495]
         stability: development  # this should not be marked stable with other HTTP attributes
       - id: http.request.header
         stability: stable
@@ -79,7 +79,7 @@ groups:
             - id: query
               value: "QUERY"
               brief: 'QUERY method.'
-              stability: development
+              stability: stable
             - id: other
               value: "_OTHER"
               brief: 'Any HTTP method that the instrumentation has no prior knowledge of.'
@@ -90,7 +90,7 @@ groups:
           HTTP request method value SHOULD be "known" to the instrumentation.
           By default, this convention defines "known" methods as the ones listed in [RFC9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-methods),
           the PATCH method defined in [RFC5789](https://www.rfc-editor.org/rfc/rfc5789.html)
-          and the QUERY method defined in [httpbis-safe-method-w-body](https://datatracker.ietf.org/doc/draft-ietf-httpbis-safe-method-w-body/?include_text=1).
+          and the QUERY method defined in [RFC10008](https://www.rfc-editor.org/rfc/rfc10008.html).
 
           If the HTTP request method is not known to instrumentation, it MUST set the `http.request.method` attribute to `_OTHER`.
 
@@ -123,13 +123,13 @@ groups:
           The resend count SHOULD be updated each time an HTTP request gets resent by the client, regardless of what
           was the cause of the resending (e.g. redirection, authorization failure, 503 Server Unavailable, network issues,
           or any other).
-        examples: 3
+        examples: [3]
       - id: http.request.size
         type: int
         brief: >
           The total size of the request in bytes. This should be the total number of bytes sent over the wire, including the request line (HTTP/1.1),
           framing (HTTP/2 and HTTP/3), headers, and request body if any.
-        examples: 1437
+        examples: [1437]
         stability: development
       - id: http.response.body.size
         type: int
@@ -137,7 +137,7 @@ groups:
           The size of the response payload body in bytes. This is the number of bytes transferred excluding headers and
           is often, but not always, present as the [Content-Length](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-length)
           header. For requests using transport encoding, this should be the compressed size.
-        examples: 3495
+        examples: [3495]
         stability: development  # this should not be marked stable with other HTTP attributes
       - id: http.response.header
         stability: stable
@@ -166,7 +166,7 @@ groups:
         brief: >
           The total size of the response in bytes. This should be the total number of bytes sent over the wire, including the status line (HTTP/1.1),
           framing (HTTP/2 and HTTP/3), headers, and response body and trailers if any.
-        examples: 1437
+        examples: [1437]
         stability: development
       - id: http.response.status_code
         stability: stable

@@ -22,7 +22,7 @@ groups:
         stability: development
         brief: >
           The [version of the CloudEvents specification](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#specversion) which the event uses.
-        examples: '1.0'
+        examples: ['1.0']
       - id: cloudevents.event_type
         type: string
         stability: development
@@ -34,4 +34,4 @@ groups:
         stability: development
         brief: >
           The [subject](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#subject) of the event in the context of the event producer (identified by source).
-        examples: 'mynewfile.jpg'
+        examples: ['mynewfile.jpg']
