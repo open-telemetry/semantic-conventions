@@ -29,9 +29,7 @@ spans:
         - "{http.request.method} {url.template}"
         - "{http.request.method}"
         - "HTTP"
-      note: >
-        When `http.request.method` is set to `_OTHER`, use `HTTP` in place of `{http.request.method}`.
-        Refer to the [Span Name](/docs/http/http-spans.md#name) section.
+      note: Refer to the [Span Name](/docs/http/http-spans.md#name) section.
     attributes:
       - ref_group: attributes.http.client
       - ref: http.request.method
@@ -100,9 +98,7 @@ spans:
         - "{http.request.method} {http.route}"
         - "{http.request.method}"
         - "HTTP"
-      note: >
-        When `http.request.method` is set to `_OTHER`, use `HTTP` in place of `{http.request.method}`.
-        Refer to the [Span Name](/docs/http/http-spans.md#name) section.
+      note: Refer to the [Span Name](/docs/http/http-spans.md#name) section.
     attributes:
       - ref_group: attributes.http.server
       - ref: http.request.method
