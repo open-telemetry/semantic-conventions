@@ -1,7 +1,9 @@
-groups:
-  - id: span.cicd.server.pipeline.run
-    type: span
-    span_kind: server
+# yaml-language-server: $schema=https://raw.githubusercontent.com/open-telemetry/weaver/v0.30.0/schemas/semconv.schema.v2.json
+file_format: definition/2
+
+spans:
+  - type: cicd.server.pipeline.run
+    kind: server
     brief: This span describes a CI/CD pipeline run.
     note: |
       For all pipeline runs, a span with kind `SERVER` SHOULD be created corresponding to the execution of the pipeline run.
@@ -14,6 +16,14 @@ groups:
       The `{action}` SHOULD be the [`cicd.pipeline.action.name`](/docs/registry/cicd/README.md#cicd.pipeline.action.name).
 
       The `{pipeline}` SHOULD be the [`cicd.pipeline.name`](/docs/registry/cicd/README.md#cicd.pipeline.name).
+    name:
+      note: |
+        The span name SHOULD be `{action} {pipeline}` if there is a (low-cardinality) pipeline name available.
+        If the pipeline name is not available or is likely to have high cardinality, then the span name SHOULD be `{action}`.
+
+        The `{action}` SHOULD be the [`cicd.pipeline.action.name`](/docs/registry/cicd/README.md#cicd.pipeline.action.name).
+
+        The `{pipeline}` SHOULD be the [`cicd.pipeline.name`](/docs/registry/cicd/README.md#cicd.pipeline.name).
     stability: release_candidate
     attributes:
       - ref: cicd.pipeline.result
@@ -23,11 +33,12 @@ groups:
           conditionally_required: if the pipeline result is `failure` or `error`
       - ref: cicd.pipeline.action.name
         requirement_level: opt_in
-  - id: span.cicd.pipeline.task
-    type: span
-    span_kind: internal
+  - type: cicd.pipeline.task
+    kind: internal
     brief: This span describes task execution in a pipeline run.
     stability: release_candidate
+    name:
+      note: ""
     attributes:
       - ref: cicd.pipeline.task.name
         requirement_level: required

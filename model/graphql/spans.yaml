@@ -1,8 +1,10 @@
-groups:
-  - id: span.graphql.server.operation
-    type: span
+# yaml-language-server: $schema=https://raw.githubusercontent.com/open-telemetry/weaver/v0.30.0/schemas/semconv.schema.v2.json
+file_format: definition/2
+
+spans:
+  - type: graphql.server.operation
     stability: development
-    span_kind: server
+    kind: server
     brief: >
       This span represents an incoming operation on a GraphQL server implementation.
     note: |
@@ -18,6 +20,19 @@ groups:
       > Instrumentation MAY provide a configuration option to enable a more descriptive
       > span name following `{graphql.operation.type} {graphql.operation.name}` format
       > when `graphql.operation.name` is available.
+    name:
+      templates:
+        - "{graphql.operation.type}"
+        - "GraphQL Operation"
+      note: |
+        > [!WARNING]
+        > The `graphql.operation.name` value is provided by the client and can have high
+        > cardinality. Using it in the GraphQL server span name (by default) is
+        > NOT RECOMMENDED.
+        >
+        > Instrumentation MAY provide a configuration option to enable a more descriptive
+        > span name following `{graphql.operation.type} {graphql.operation.name}` format
+        > when `graphql.operation.name` is available.
     attributes:
       - ref: graphql.operation.name
         requirement_level: recommended

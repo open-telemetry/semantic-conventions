@@ -1,8 +1,9 @@
-groups:
+# yaml-language-server: $schema=https://raw.githubusercontent.com/open-telemetry/weaver/v0.30.0/schemas/semconv.schema.v2.json
+file_format: definition/2
+
+attribute_groups:
   - id: attributes.cli.common
-    type: attribute_group
-    brief: >
-      Common CLI attributes.
+    visibility: internal
     attributes:
       - ref: process.executable.name
         requirement_level: required
@@ -18,9 +19,9 @@ groups:
         requirement_level:
           conditionally_required: if and only if process.exit.code is not 0
 
-  - id: span.cli.execute
-    type: span
-    span_kind: internal
+spans:
+  - type: cli.execute
+    kind: internal
     stability: development
     brief: >
       This span describes CLI (Command Line Interfaces) program execution from a callee perspective.
@@ -31,11 +32,17 @@ groups:
 
       **Span status** SHOULD follow the [Recording Errors](/docs/general/recording-errors.md) document.
       An Error is defined as when the `{process.exit.code}` attribute is not 0.
-    extends: attributes.cli.common
+    name:
+      templates:
+        - "{process.executable.name}"
+      note: |
+        Instrumentations that have additional context about executed commands MAY use
+        a different low-cardinality span name format and SHOULD document it.
+    attributes:
+      - ref_group: attributes.cli.common
 
-  - id: span.cli.client.execute
-    type: span
-    span_kind: client
+  - type: cli.client.execute
+    kind: client
     stability: development
     brief: >
       This span describes CLI (Command Line Interfaces) program execution from a caller perspective.
@@ -46,4 +53,11 @@ groups:
 
       **Span status** SHOULD follow the [Recording Errors](/docs/general/recording-errors.md) document.
       An Error is defined as when the `{process.exit.code}` attribute is not 0.
-    extends: attributes.cli.common
+    name:
+      templates:
+        - "{process.executable.name}"
+      note: |
+        Instrumentations that have additional context about executed commands MAY use
+        a different low-cardinality span name format and SHOULD document it.
+    attributes:
+      - ref_group: attributes.cli.common
