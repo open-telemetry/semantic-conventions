@@ -16,7 +16,7 @@ spans:
       The `{action}` SHOULD be the [`cicd.pipeline.action.name`](/docs/registry/cicd/README.md#cicd.pipeline.action.name).
 
       The `{pipeline}` SHOULD be the [`cicd.pipeline.name`](/docs/registry/cicd/README.md#cicd.pipeline.name).
-    # TODO(#4527): use name.templates once `cicd.pipeline.name` is on the span or resolved.
+    # TODO(#4527): use name.templates once the pipeline name attribute is on the span or resolved.
     name:
       note: |
         The span name SHOULD be `{action} {pipeline}` if there is a (low-cardinality) pipeline name available.
