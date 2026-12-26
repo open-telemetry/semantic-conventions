@@ -25,7 +25,12 @@ spans:
       **Span status:** refer to the [Span Status](/docs/http/http-spans.md#status) section.
     kind: client
     name:
-      note: Refer to the [Span Name](/docs/http/http-spans.md#name) section.
+      templates:
+        - "{http.request.method} {url.template}"
+        - "{http.request.method}"
+      note: >
+        When `http.request.method` is set to `_OTHER`, use `HTTP` in place of `{http.request.method}`.
+        Refer to the [Span Name](/docs/http/http-spans.md#name) section.
     attributes:
       - ref_group: attributes.http.client
       - ref: http.request.method
@@ -90,7 +95,12 @@ spans:
       **Span status:** refer to the [Span Status](/docs/http/http-spans.md#status) section.
     kind: server
     name:
-      note: Refer to the [Span Name](/docs/http/http-spans.md#name) section.
+      templates:
+        - "{http.request.method} {http.route}"
+        - "{http.request.method}"
+      note: >
+        When `http.request.method` is set to `_OTHER`, use `HTTP` in place of `{http.request.method}`.
+        Refer to the [Span Name](/docs/http/http-spans.md#name) section.
     attributes:
       - ref_group: attributes.http.server
       - ref: http.request.method
