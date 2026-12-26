@@ -21,6 +21,7 @@ spans:
       Added in .NET 9.
 
       **Span name** SHOULD be `HTTP wait_for_connection {server.address}:{server.port}`.
+    # TODO(#4528): use name.templates once server.address and server.port are on the span or span name is updated.
     name:
       note: SHOULD be `HTTP wait_for_connection {server.address}:{server.port}`.
     attributes:
