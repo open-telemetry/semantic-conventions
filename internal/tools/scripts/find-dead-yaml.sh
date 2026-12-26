@@ -19,13 +19,17 @@ if [[ ! -d "$docs_folder" ]]; then
 fi
 
 declare -A semconv_snippets
-# Extract only lines of the form <!-- semconv ... --> from .md files
+# Extract snippet IDs from both legacy `<!-- semconv <id> -->` and v2 `<!-- weaver <helper>("<id>") -->` markers
 echo "Indexing semconv lines in .md files under: $docs_folder ..."
 while IFS= read -r LINE; do
   semconv_snippets["$LINE"]=1
 done < <(
-  find "$docs_folder" -type f -name "*.md" -exec grep -hoE '<!--[[:space:]]*semconv[[:space:]]+[a-z0-9._]+[[:space:]]*-->' {} + \
-    | sed -E 's/<!--[[:space:]]*semconv[[:space:]]+([a-z0-9._]+)[[:space:]]*-->/\1/'
+  find "$docs_folder" -type f -name "*.md" -exec grep -hoE \
+    '<!--[[:space:]]*(semconv[[:space:]]+[a-z0-9._]+|weaver[[:space:]]+(span|metric|event)(_refinement)?\([[:space:]]*"[a-z0-9._]+"[[:space:]]*\))[[:space:]]*-->' {} + \
+    | sed -E \
+      -e 's/<!--[[:space:]]*semconv[[:space:]]+([a-z0-9._]+)[[:space:]]*-->/\1/' \
+      -e 's/<!--[[:space:]]*weaver[[:space:]]+span_refinement\([[:space:]]*"([a-z0-9._]+)"[[:space:]]*\)[[:space:]]*-->/\1/' \
+      -e 's/<!--[[:space:]]*weaver[[:space:]]+(span|metric|event)(_refinement)?\([[:space:]]*"([a-z0-9._]+)"[[:space:]]*\)[[:space:]]*-->/\1.\3/'
 )
 
 not_found_groups=()
