@@ -20,11 +20,8 @@ spans:
     name:
       templates:
         - "{rpc.service}.{rpc.method}"
-      note: |
-        MUST be of the format `Service.Operation` as per the
-        AWS HTTP API, e.g., `DynamoDB.GetItem`, `S3.ListBuckets`. This is
-        equivalent to concatenating `rpc.service` and `rpc.method` with `.` and
-        consistent with the naming guidelines for RPC client spans.
+      note: >
+        For example, `DynamoDB.GetItem`, `S3.ListBuckets` (as per the AWS HTTP API).
     attributes:
       - ref: rpc.system
         brief: "The value `aws-api`."

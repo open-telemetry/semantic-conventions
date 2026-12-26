@@ -197,9 +197,9 @@ spans:
 
       **Span kind** SHOULD be `INTERNAL` in both cases.
     name:
-      note: |
-        SHOULD be `TLS client handshake {server.address}` when authenticating on the client
-        side and `TLS server handshake` when authenticating the server.
+      templates:
+        - "TLS client handshake {server.address}"
+        - "TLS server handshake"
     attributes:
       - ref: tls.protocol.name
         requirement_level:
