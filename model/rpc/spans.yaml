@@ -62,7 +62,12 @@ spans:
       document for details on how to record span status.
     kind: client
     name:
-      note: Refer to the [Span Name](/docs/rpc/rpc-spans.md#name) section.
+      templates:
+        - "{rpc.method}"
+        - "{rpc.system.name}"
+      note: >
+        When `rpc.method` is set to `_OTHER`, use `{rpc.system.name}` instead.
+        Refer to the [Span Name](/docs/rpc/rpc-spans.md#name) section.
     attributes:
       - ref_group: rpc
       - ref: server.address
@@ -100,7 +105,12 @@ spans:
       document for details on how to record span status.
     kind: server
     name:
-      note: Refer to the [Span Name](/docs/rpc/rpc-spans.md#name) section.
+      templates:
+        - "{rpc.method}"
+        - "{rpc.system.name}"
+      note: >
+        When `rpc.method` is set to `_OTHER`, use `{rpc.system.name}` instead.
+        Refer to the [Span Name](/docs/rpc/rpc-spans.md#name) section.
     attributes:
       - ref_group: attributes.rpc.server.server
       - ref: server.address
