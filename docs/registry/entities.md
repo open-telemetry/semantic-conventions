@@ -47,6 +47,7 @@ Currently, the following namespaces exist:
 | Deployment | | |
 | | [deployment](/docs/registry/deployment/entities.md#deployment) | ![Development](https://img.shields.io/badge/-development-blue) |
 | FaaS | | |
+| | [faas](/docs/registry/faas/entities.md#faas) | ![Development](https://img.shields.io/badge/-development-blue) |
 | | [faas.instance](/docs/registry/faas/entities.md#faasinstance) | ![Development](https://img.shields.io/badge/-development-blue) |
 | GCP | | |
 | | [gcp.apphub.application](/docs/registry/gcp/entities.md#gcpapphubapplication) | ![Development](https://img.shields.io/badge/-development-blue) |
