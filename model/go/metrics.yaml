@@ -109,9 +109,19 @@ groups:
         metric_value_type: int
     brief: "Count of live goroutines."
     note: >
-      Computed from `/sched/goroutines:goroutines`.
+      When an instrumentation populates `go.goroutine.state`, computed from the per-state
+      `/sched/goroutines/...` metrics introduced in Go 1.26.
+      The per-state counts are approximate and are not guaranteed to sum to `/sched/goroutines:goroutines`.
+      For `go.goroutine.state=running`, the count is always less than or equal to
+      `/sched/gomaxprocs:threads` (`go.processor.limit`).
+      Instrumentations MUST NOT report both per-state series and an unattributed total series on the same metric.
+      When an instrumentation does not populate `go.goroutine.state` (for example, on Go versions prior to 1.26
+      or when disabled by instrumentation configuration), computed from `/sched/goroutines:goroutines`.
     instrument: updowncounter
     unit: "{goroutine}"
+    attributes:
+      - ref: go.goroutine.state
+        requirement_level: recommended
     stability: development
 
   - id: metric.go.processor.limit
