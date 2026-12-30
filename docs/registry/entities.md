@@ -25,6 +25,8 @@ Currently, the following namespaces exist:
 | | [aws.ecs.cluster](/docs/registry/aws/entities.md#awsecscluster) | ![Development](https://img.shields.io/badge/-development-blue) |
 | | [aws.ecs.container](/docs/registry/aws/entities.md#awsecscontainer) | ![Development](https://img.shields.io/badge/-development-blue) |
 | | [aws.ecs.task](/docs/registry/aws/entities.md#awsecstask) | ![Development](https://img.shields.io/badge/-development-blue) |
+| Azure | | |
+| | [azure.app_service.instance](/docs/registry/azure/entities.md#azureapp_serviceinstance) | ![Development](https://img.shields.io/badge/-development-blue) |
 | Browser | | |
 | | [browser.document](/docs/registry/browser/entities.md#browserdocument) | ![Deprecated](https://img.shields.io/badge/-deprecated-red)<br>Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side). |
 | CI/CD | | |
