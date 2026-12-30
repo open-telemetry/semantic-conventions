@@ -3,9 +3,17 @@
 
 # HTTP
 
+- [Events](#events)
 - [Attributes](#attributes)
 - [Deprecated](#deprecated)
   - [Attributes](#attributes-1)
+
+## Events
+
+| Name | Stability | Description |
+| --- | --- | --- |
+| [`http.client.request.exception`](/docs/registry/http/events.md#httpclientrequestexception) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents an exception that occurred during an HTTP client request, such as network failures, timeouts, or other errors that prevent the request from completing successfully. |
+| [`http.server.request.exception`](/docs/registry/http/events.md#httpserverrequestexception) | ![Development](https://img.shields.io/badge/-development-blue) | This event represents an exception that occurred during HTTP server request processing, such as application errors, internal failures, or other exceptions that prevent the server from successfully handling the request. |
 
 ## Attributes
 

@@ -4,9 +4,23 @@
 # Gen AI
 
 - [Deprecated](#deprecated)
+  - [Events](#events)
   - [Attributes](#attributes)
 
 ## Deprecated
+
+### Events
+
+| Name | Stability | Description |
+| --- | --- | --- |
+| [`gen_ai.assistant.message`](/docs/registry/gen-ai/events.md#gen_aiassistantmessage) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Chat history is reported on `gen_ai.input.messages` attribute on spans or `gen_ai.client.inference.operation.details` event. | This event describes the assistant message passed to GenAI system. |
+| [`gen_ai.choice`](/docs/registry/gen-ai/events.md#gen_aichoice) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Chat history is reported on `gen_ai.output.messages` attribute on spans or `gen_ai.client.inference.operation.details` event. | This event describes the Gen AI response message. |
+| [`gen_ai.client.inference.operation.details`](/docs/registry/gen-ai/events.md#gen_aiclientinferenceoperationdetails) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai). | Describes the details of a GenAI completion request including chat history and parameters. |
+| [`gen_ai.client.operation.exception`](/docs/registry/gen-ai/events.md#gen_aiclientoperationexception) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai). | This event represents an exception that occurred during a Generative AI client operation, such as API errors, rate limiting, model errors, timeouts, or other errors that prevent the operation from completing successfully. |
+| [`gen_ai.evaluation.result`](/docs/registry/gen-ai/events.md#gen_aievaluationresult) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai). | This event captures the result of evaluating GenAI output for quality, accuracy, or other characteristics. This event SHOULD be parented to GenAI operation span being evaluated when possible or set `gen_ai.response.id` when span ID is not available. |
+| [`gen_ai.system.message`](/docs/registry/gen-ai/events.md#gen_aisystemmessage) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Chat history is reported on `gen_ai.system_instructions` attribute on spans or `gen_ai.client.inference.operation.details` event. | This event describes the system instructions passed to the GenAI model. |
+| [`gen_ai.tool.message`](/docs/registry/gen-ai/events.md#gen_aitoolmessage) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Chat history is reported on `gen_ai.input.messages` attribute on spans or `gen_ai.client.inference.operation.details` event. | This event describes the response from a tool or function call passed to the GenAI model. |
+| [`gen_ai.user.message`](/docs/registry/gen-ai/events.md#gen_aiusermessage) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Chat history is reported on `gen_ai.input.messages` attribute on spans or `gen_ai.client.inference.operation.details` event. | This event describes the user message passed to the GenAI model. |
 
 ### Attributes
 
