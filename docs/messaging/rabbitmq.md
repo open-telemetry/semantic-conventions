@@ -89,7 +89,7 @@ injected into the message(s) as the creation context. See
 | [`network.peer.port`](/docs/registry/network/README.md#network.peer.port) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` if and only if `network.peer.address` is set. | int | Peer port of the messaging intermediary node where the operation was performed. | `65123` |
 | [`rabbitmq.cluster.name`](/docs/registry/rabbitmq/README.md#rabbitmq.cluster.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The RabbitMQ cluster name, obtained from the broker metadata exposed through the RabbitMQ client API. [12] | `my-rabbitmq-cluster` |
 | [`rabbitmq.vhost.name`](/docs/registry/rabbitmq/README.md#rabbitmq.vhost.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The name of the RabbitMQ virtual host that the messaging operation is scoped to. [13] | `/`; `my-vhost` |
-| [`server.address`](/docs/registry/server/README.md#server.address) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Server domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name. [14] | `example.com`; `10.1.2.80`; `/tmp/my.sock` |
+| [`server.address`](/docs/registry/server/README.md#server.address) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | The messaging server address specified in the client configuration. [14] | `example.com`; `10.1.2.80`; `/tmp/my.sock`; `kafka-a.example.com:9092,kafka-b.example.com:9092`; `zookeeper://registry.example.com:2181/messaging` |
 | [`server.port`](/docs/registry/server/README.md#server.port) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Server port number. [15] | `80`; `8080`; `443` |
 | [`messaging.message.body.size`](/docs/registry/messaging/README.md#messaging.message.body.size) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body in bytes. Only applicable for spans describing single message operations. [16] | `1439` |
 | [`messaging.message.envelope.size`](/docs/registry/messaging/README.md#messaging.message.envelope.size) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body and metadata in bytes. [17] | `2738` |
@@ -150,9 +150,21 @@ If a messaging operation involved multiple network calls (for example retries), 
 
 **[13] `rabbitmq.vhost.name`:** RabbitMQ [virtual hosts](https://www.rabbitmq.com/docs/vhosts) provide logical grouping and separation of resources (exchanges, queues, bindings) within a single broker or cluster.
 
-**[14] `server.address`:** Server domain name of the broker if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name.
+**[14] `server.address`:** Instrumentation SHOULD set `server.address` to the messaging server address specified in the client configuration.
+It SHOULD NOT derive the value from the server selected for an operation.
 
-**[15] `server.port`:** When observed from the client side, and when communicating through an intermediary, `server.port` SHOULD represent the server port behind any intermediaries, for example proxies, if it's available.
+> [!WARNING]
+>
+> `server.address` MUST NOT contain credentials or other sensitive information.
+
+See [Messaging server address](/docs/messaging/messaging-spans.md#messaging-server-address) for guidance and
+examples.
+
+**[15] `server.port`:** `server.port` SHOULD reflect the messaging server port specified in the client configuration.
+It SHOULD NOT be derived from the server selected for an operation.
+
+When `server.address` represents a service-discovery target, multiple endpoints, or a UNIX
+domain socket, `server.port` SHOULD NOT be set.
 
 **[16] `messaging.message.body.size`:** This can refer to both the compressed or uncompressed body size. If both sizes are known, the uncompressed
 body size should be used.
@@ -218,7 +230,7 @@ call methods of messaging SDKs to receive messages. See
 | [`network.peer.port`](/docs/registry/network/README.md#network.peer.port) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` if and only if `network.peer.address` is set. | int | Peer port of the messaging intermediary node where the operation was performed. | `65123` |
 | [`rabbitmq.cluster.name`](/docs/registry/rabbitmq/README.md#rabbitmq.cluster.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The RabbitMQ cluster name, obtained from the broker metadata exposed through the RabbitMQ client API. [12] | `my-rabbitmq-cluster` |
 | [`rabbitmq.vhost.name`](/docs/registry/rabbitmq/README.md#rabbitmq.vhost.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The name of the RabbitMQ virtual host that the messaging operation is scoped to. [13] | `/`; `my-vhost` |
-| [`server.address`](/docs/registry/server/README.md#server.address) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Server domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name. [14] | `example.com`; `10.1.2.80`; `/tmp/my.sock` |
+| [`server.address`](/docs/registry/server/README.md#server.address) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | The messaging server address specified in the client configuration. [14] | `example.com`; `10.1.2.80`; `/tmp/my.sock`; `kafka-a.example.com:9092,kafka-b.example.com:9092`; `zookeeper://registry.example.com:2181/messaging` |
 | [`server.port`](/docs/registry/server/README.md#server.port) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Server port number. [15] | `80`; `8080`; `443` |
 | [`messaging.message.body.size`](/docs/registry/messaging/README.md#messaging.message.body.size) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body in bytes. Only applicable for spans describing single message operations. [16] | `1439` |
 | [`messaging.message.envelope.size`](/docs/registry/messaging/README.md#messaging.message.envelope.size) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body and metadata in bytes. [17] | `2738` |
@@ -280,9 +292,21 @@ If a messaging operation involved multiple network calls (for example retries), 
 
 **[13] `rabbitmq.vhost.name`:** RabbitMQ [virtual hosts](https://www.rabbitmq.com/docs/vhosts) provide logical grouping and separation of resources (exchanges, queues, bindings) within a single broker or cluster.
 
-**[14] `server.address`:** Server domain name of the broker if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name.
+**[14] `server.address`:** Instrumentation SHOULD set `server.address` to the messaging server address specified in the client configuration.
+It SHOULD NOT derive the value from the server selected for an operation.
 
-**[15] `server.port`:** When observed from the client side, and when communicating through an intermediary, `server.port` SHOULD represent the server port behind any intermediaries, for example proxies, if it's available.
+> [!WARNING]
+>
+> `server.address` MUST NOT contain credentials or other sensitive information.
+
+See [Messaging server address](/docs/messaging/messaging-spans.md#messaging-server-address) for guidance and
+examples.
+
+**[15] `server.port`:** `server.port` SHOULD reflect the messaging server port specified in the client configuration.
+It SHOULD NOT be derived from the server selected for an operation.
+
+When `server.address` represents a service-discovery target, multiple endpoints, or a UNIX
+domain socket, `server.port` SHOULD NOT be set.
 
 **[16] `messaging.message.body.size`:** This can refer to both the compressed or uncompressed body size. If both sizes are known, the uncompressed
 body size should be used.
@@ -350,7 +374,7 @@ message creation context is used as the parent, see
 | [`messaging.message.id`](/docs/registry/messaging/README.md#messaging.message.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` If span describes operation on a single message. | string | A value used by the messaging system as an identifier for the message, represented as a string. | `452a7c7c7c7048c2f887f61572b18fc2` |
 | [`rabbitmq.cluster.name`](/docs/registry/rabbitmq/README.md#rabbitmq.cluster.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The RabbitMQ cluster name, obtained from the broker metadata exposed through the RabbitMQ client API. [11] | `my-rabbitmq-cluster` |
 | [`rabbitmq.vhost.name`](/docs/registry/rabbitmq/README.md#rabbitmq.vhost.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The name of the RabbitMQ virtual host that the messaging operation is scoped to. [12] | `/`; `my-vhost` |
-| [`server.address`](/docs/registry/server/README.md#server.address) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Server domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name. [13] | `example.com`; `10.1.2.80`; `/tmp/my.sock` |
+| [`server.address`](/docs/registry/server/README.md#server.address) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | The messaging server address specified in the client configuration. [13] | `example.com`; `10.1.2.80`; `/tmp/my.sock`; `kafka-a.example.com:9092,kafka-b.example.com:9092`; `zookeeper://registry.example.com:2181/messaging` |
 | [`server.port`](/docs/registry/server/README.md#server.port) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Server port number. [14] | `80`; `8080`; `443` |
 | [`messaging.message.body.size`](/docs/registry/messaging/README.md#messaging.message.body.size) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body in bytes. Only applicable for spans describing single message operations. [15] | `1439` |
 | [`messaging.message.envelope.size`](/docs/registry/messaging/README.md#messaging.message.envelope.size) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | int | The size of the message body and metadata in bytes. [16] | `2738` |
@@ -408,9 +432,21 @@ it's RECOMMENDED to:
 
 **[12] `rabbitmq.vhost.name`:** RabbitMQ [virtual hosts](https://www.rabbitmq.com/docs/vhosts) provide logical grouping and separation of resources (exchanges, queues, bindings) within a single broker or cluster.
 
-**[13] `server.address`:** Server domain name of the broker if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name.
+**[13] `server.address`:** Instrumentation SHOULD set `server.address` to the messaging server address specified in the client configuration.
+It SHOULD NOT derive the value from the server selected for an operation.
 
-**[14] `server.port`:** When observed from the client side, and when communicating through an intermediary, `server.port` SHOULD represent the server port behind any intermediaries, for example proxies, if it's available.
+> [!WARNING]
+>
+> `server.address` MUST NOT contain credentials or other sensitive information.
+
+See [Messaging server address](/docs/messaging/messaging-spans.md#messaging-server-address) for guidance and
+examples.
+
+**[14] `server.port`:** `server.port` SHOULD reflect the messaging server port specified in the client configuration.
+It SHOULD NOT be derived from the server selected for an operation.
+
+When `server.address` represents a service-discovery target, multiple endpoints, or a UNIX
+domain socket, `server.port` SHOULD NOT be set.
 
 **[15] `messaging.message.body.size`:** This can refer to both the compressed or uncompressed body size. If both sizes are known, the uncompressed
 body size should be used.
@@ -472,7 +508,7 @@ operation. See [Consumer spans](/docs/messaging/messaging-spans.md#consumer-span
 | [`network.peer.port`](/docs/registry/network/README.md#network.peer.port) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` if and only if `network.peer.address` is set. | int | Peer port of the messaging intermediary node where the operation was performed. | `65123` |
 | [`rabbitmq.cluster.name`](/docs/registry/rabbitmq/README.md#rabbitmq.cluster.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The RabbitMQ cluster name, obtained from the broker metadata exposed through the RabbitMQ client API. [10] | `my-rabbitmq-cluster` |
 | [`rabbitmq.vhost.name`](/docs/registry/rabbitmq/README.md#rabbitmq.vhost.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The name of the RabbitMQ virtual host that the messaging operation is scoped to. [11] | `/`; `my-vhost` |
-| [`server.address`](/docs/registry/server/README.md#server.address) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Server domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name. [12] | `example.com`; `10.1.2.80`; `/tmp/my.sock` |
+| [`server.address`](/docs/registry/server/README.md#server.address) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | The messaging server address specified in the client configuration. [12] | `example.com`; `10.1.2.80`; `/tmp/my.sock`; `kafka-a.example.com:9092,kafka-b.example.com:9092`; `zookeeper://registry.example.com:2181/messaging` |
 | [`server.port`](/docs/registry/server/README.md#server.port) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Server port number. [13] | `80`; `8080`; `443` |
 
 **[1] `messaging.destination.name`:** The RabbitMQ destination is defined by an *exchange*, a *routing key*, and a *queue*.
@@ -528,9 +564,21 @@ If a messaging operation involved multiple network calls (for example retries), 
 
 **[11] `rabbitmq.vhost.name`:** RabbitMQ [virtual hosts](https://www.rabbitmq.com/docs/vhosts) provide logical grouping and separation of resources (exchanges, queues, bindings) within a single broker or cluster.
 
-**[12] `server.address`:** Server domain name of the broker if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name.
+**[12] `server.address`:** Instrumentation SHOULD set `server.address` to the messaging server address specified in the client configuration.
+It SHOULD NOT derive the value from the server selected for an operation.
 
-**[13] `server.port`:** When observed from the client side, and when communicating through an intermediary, `server.port` SHOULD represent the server port behind any intermediaries, for example proxies, if it's available.
+> [!WARNING]
+>
+> `server.address` MUST NOT contain credentials or other sensitive information.
+
+See [Messaging server address](/docs/messaging/messaging-spans.md#messaging-server-address) for guidance and
+examples.
+
+**[13] `server.port`:** `server.port` SHOULD reflect the messaging server port specified in the client configuration.
+It SHOULD NOT be derived from the server selected for an operation.
+
+When `server.address` represents a service-discovery target, multiple endpoints, or a UNIX
+domain socket, `server.port` SHOULD NOT be set.
 
 The following attributes can be important for making sampling decisions
 and SHOULD be provided **at span creation time** (if provided at all):
