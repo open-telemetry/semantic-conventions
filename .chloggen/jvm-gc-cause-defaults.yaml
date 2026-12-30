@@ -1,0 +1,6 @@
+change_type: enhancement
+component: jvm
+note: >
+  Stabilize `jvm.gc.cause` and allow it by default in unstable JVM instrumentation
+  and in new major versions of stable JVM instrumentation.
+issues: [2065]
