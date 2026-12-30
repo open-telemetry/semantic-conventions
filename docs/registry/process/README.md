@@ -33,12 +33,12 @@ Attributes defined in the `process` namespace. Application developers are encour
 | <a id="process.executable.build_id.go">`process.executable.build_id.go`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The Go build ID as retrieved by `go tool buildid <go executable>`. | `foh3mEXu7BLZjsN9pOwG/kATcXlYVCDEFouRMQed_/WwRFB1hPo9LBkekthSPG/x8hMC8emW2cCjXD0_1aY` |
 | <a id="process.executable.build_id.htlhash">`process.executable.build_id.htlhash`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | Deterministic build ID for executables. [[3]](#note-3) | `600DCAFE4A110000F2BF38C493F5FB92` |
 | <a id="process.executable.name">`process.executable.name`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The name of the process executable. On Linux based systems, this SHOULD be set to the base name of the target of `/proc/[pid]/exe`. On Windows, this SHOULD be set to the base name of `GetProcessImageFileNameW`. | `otelcol` |
-| <a id="process.executable.path">`process.executable.path`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The full path to the process executable. On Linux based systems, can be set to the target of `proc/[pid]/exe`. On Windows, can be set to the result of `GetProcessImageFileNameW`. | `/usr/bin/cmd/otelcol` |
 | <a id="process.exit.code">`process.exit.code`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | int | The exit code of the process. | `127` |
 | <a id="process.exit.time">`process.exit.time`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The date and time the process exited, in ISO 8601 format. | `2023-11-21T09:26:12.315Z` |
 | <a id="process.group_leader.pid">`process.group_leader.pid`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | int | The PID of the process's group leader. This is also the process group ID (PGID) of the process. | `23` |
 | <a id="process.interactive">`process.interactive`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | boolean | Whether the process is connected to an interactive shell. | |
-| <a id="process.linux.cgroup">`process.linux.cgroup`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The control group associated with the process. [[4]](#note-4) | `1:name=systemd:/user.slice/user-1000.slice/session-3.scope`; `0::/user.slice/user-1000.slice/user@1000.service/tmux-spawn-0267755b-4639-4a27-90ed-f19f88e53748.scope` |
+| <a id="process.launch_path">`process.launch_path`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The full path to the file being executed in this process as can be seen by, external observers/monitors. [[4]](#note-4) | `/usr/bin/cmd/otelcol`; `/usr/local/bin/python3` |
+| <a id="process.linux.cgroup">`process.linux.cgroup`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The control group associated with the process. [[5]](#note-5) | `1:name=systemd:/user.slice/user-1000.slice/session-3.scope`; `0::/user.slice/user-1000.slice/user@1000.service/tmux-spawn-0267755b-4639-4a27-90ed-f19f88e53748.scope` |
 | <a id="process.owner">`process.owner`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The username of the user that owns the process. | `root` |
 | <a id="process.parent_pid">`process.parent_pid`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | int | Parent Process identifier (PPID). | `111` |
 | <a id="process.pid">`process.pid`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | int | Process identifier (PID). | `1234` |
@@ -51,10 +51,10 @@ Attributes defined in the `process` namespace. Application developers are encour
 | <a id="process.saved_user.name">`process.saved_user.name`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The username of the saved user. | `operator` |
 | <a id="process.session_leader.pid">`process.session_leader.pid`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | int | The PID of the process's session leader. This is also the session ID (SID) of the process. | `14` |
 | <a id="process.state">`process.state`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The process state, e.g., [Linux Process State Codes](https://man7.org/linux/man-pages/man1/ps.1.html#PROCESS_STATE_CODES) | `running` [(see more)](#process.state-values) |
-| <a id="process.title">`process.title`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | Process title (proctitle) [[5]](#note-5) | `cat /etc/hostname`; `xfce4-session`; `bash` |
+| <a id="process.title">`process.title`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | Process title (proctitle) [[6]](#note-6) | `cat /etc/hostname`; `xfce4-session`; `bash` |
 | <a id="process.user.id">`process.user.id`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | int | The effective user ID (EUID) of the process. | `1001` |
 | <a id="process.user.name">`process.user.name`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The username of the effective user of the process. | `root` |
-| <a id="process.vpid">`process.vpid`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | int | Virtual process identifier. [[6]](#note-6) | `12` |
+| <a id="process.vpid">`process.vpid`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | int | Virtual process identifier. [[7]](#note-7) | `12` |
 | <a id="process.working_directory">`process.working_directory`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The working directory of the process. | `/root` |
 
 <a id="note-1"></a>**[1] `process.args_count`:** This field can be useful for querying or performing bucket analysis on how many arguments were provided to start a process. More arguments may be an indication of suspicious activity.
@@ -82,11 +82,15 @@ BuildID ← Digest[:16]
 The result is the first 16 bytes (128 bits) of the SHA256 digest,
 represented as a hex string.
 
-<a id="note-4"></a>**[4] `process.linux.cgroup`:** Control groups (cgroups) are a kernel feature used to organize and manage process resources. This attribute provides the path(s) to the cgroup(s) associated with the process, which should match the contents of the [/proc/\[PID\]/cgroup](https://man7.org/linux/man-pages/man7/cgroups.7.html) file.
+<a id="note-4"></a>**[4] `process.launch_path`:** This should be the path to the file which was initially launched. For example, the `python myscript.py` command would have a launch_path of `/usr/local/bin/python3` as Python is what is launched to execute in the process.
 
-<a id="note-5"></a>**[5] `process.title`:** In many Unix-like systems, process title (proctitle), is the string that represents the name or command line of a running process, displayed by system monitoring tools like ps, top, and htop.
+On Linux based systems, the value would match `/proc/[pid]/exe` and on Windows, the value would match `GetProcessImageFileNameW`.
 
-<a id="note-6"></a>**[6] `process.vpid`:** The process ID within a PID namespace. This is not necessarily unique across all processes on the host but it is unique within the process namespace that the process exists within.
+<a id="note-5"></a>**[5] `process.linux.cgroup`:** Control groups (cgroups) are a kernel feature used to organize and manage process resources. This attribute provides the path(s) to the cgroup(s) associated with the process, which should match the contents of the [/proc/\[PID\]/cgroup](https://man7.org/linux/man-pages/man7/cgroups.7.html) file.
+
+<a id="note-6"></a>**[6] `process.title`:** In many Unix-like systems, process title (proctitle), is the string that represents the name or command line of a running process, displayed by system monitoring tools like ps, top, and htop.
+
+<a id="note-7"></a>**[7] `process.vpid`:** The process ID within a PID namespace. This is not necessarily unique across all processes on the host but it is unique within the process namespace that the process exists within.
 
 <a id="process.context_switch.type-values"></a>
 
@@ -117,6 +121,7 @@ represented as a hex string.
 | <a id="process.context_switch_type">`process.context_switch_type`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `process.context_switch.type`. | string | "Deprecated, use `process.context_switch.type` instead." | `voluntary`; `involuntary` [(see more)](#process.context_switch_type-values) |
 | <a id="process.cpu.state">`process.cpu.state`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `cpu.mode`. | string | Deprecated, use `cpu.mode` instead. | `system`; `user`; `wait` [(see more)](#process.cpu.state-values) |
 | <a id="process.executable.build_id.profiling">`process.executable.build_id.profiling`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `process.executable.build_id.htlhash`. | string | "Deprecated, use `process.executable.build_id.htlhash` instead." | `600DCAFE4A110000F2BF38C493F5FB92` |
+| <a id="process.executable.path">`process.executable.path`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid)<br>`process.launch_path` should be used instead to capture the path used to launch the process. | string | The full path to the process executable. On Linux based systems, can be set to the target of `/proc/[pid]/exe`. On Windows, can be set to the result of `GetProcessImageFileNameW`. | `/usr/bin/cmd/otelcol` |
 | <a id="process.paging.fault_type">`process.paging.fault_type`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `system.paging.fault.type`. | string | Deprecated, use `system.paging.fault.type` instead. | `major`; `minor` [(see more)](#process.paging.fault_type-values) |
 
 <a id="process.context_switch_type-values"></a>
