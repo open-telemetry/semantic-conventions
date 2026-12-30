@@ -1,8 +1,9 @@
-groups:
-  # metric.nfs.client.* metrics
-  - id: metric.nfs.client.net.count
-    type: metric
-    metric_name: nfs.client.net.count
+# yaml-language-server: $schema=https://raw.githubusercontent.com/open-telemetry/weaver/v0.30.0/schemas/semconv.schema.v2.json
+file_format: definition/2
+
+metrics:
+  # nfs.client.* metrics
+  - name: nfs.client.net.count
     stability: development
     brief: "Reports the count of kernel NFS client TCP segments and UDP datagrams handled."
     note: |
@@ -15,9 +16,7 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.nfs.client.net.tcp.connection.accepted
-    type: metric
-    metric_name: nfs.client.net.tcp.connection.accepted
+  - name: nfs.client.net.tcp.connection.accepted
     stability: development
     brief: "Reports the count of kernel NFS client TCP connections accepted."
     note: |
@@ -27,9 +26,7 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.nfs.client.rpc.count
-    type: metric
-    metric_name: nfs.client.rpc.count
+  - name: nfs.client.rpc.count
     stability: development
     brief: "Reports the count of kernel NFS client RPCs sent, regardless of whether they're accepted/rejected by the server."
     note: |
@@ -39,9 +36,7 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.nfs.client.rpc.retransmit.count
-    type: metric
-    metric_name: nfs.client.rpc.retransmit.count
+  - name: nfs.client.rpc.retransmit.count
     stability: development
     brief: "Reports the count of kernel NFS client RPC retransmits."
     note: |
@@ -51,9 +46,7 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.nfs.client.rpc.authrefresh.count
-    type: metric
-    metric_name: nfs.client.rpc.authrefresh.count
+  - name: nfs.client.rpc.authrefresh.count
     stability: development
     brief: "Reports the count of kernel NFS client RPC authentication refreshes."
     note: |
@@ -63,9 +56,7 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.nfs.client.operation.count
-    type: metric
-    metric_name: nfs.client.operation.count
+  - name: nfs.client.operation.count
     stability: development
     brief: "Reports the count of kernel NFSv4+ client operations."
     instrument: counter
@@ -76,9 +67,7 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.nfs.client.procedure.count
-    type: metric
-    metric_name: nfs.client.procedure.count
+  - name: nfs.client.procedure.count
     stability: development
     brief: "Reports the count of kernel NFS client procedures."
     instrument: counter
@@ -89,10 +78,8 @@ groups:
     entity_associations:
       - host
 
-  # metric.nfs.server.* metrics
-  - id: metric.nfs.server.repcache.requests
-    type: metric
-    metric_name: nfs.server.repcache.requests
+  # nfs.server.* metrics
+  - name: nfs.server.repcache.requests
     stability: development
     brief: "Reports the kernel NFS server reply cache request count by cache hit status."
     instrument: counter
@@ -102,9 +89,7 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.nfs.server.fh.stale.count
-    type: metric
-    metric_name: nfs.server.fh.stale.count
+  - name: nfs.server.fh.stale.count
     stability: development
     brief: "Reports the count of kernel NFS server stale file handles."
     note: |
@@ -114,9 +99,7 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.nfs.server.io
-    type: metric
-    metric_name: nfs.server.io
+  - name: nfs.server.io
     stability: development
     brief: "Reports the count of kernel NFS server bytes returned to receive and transmit (read and write) requests."
     note: |
@@ -128,9 +111,7 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.nfs.server.thread.count
-    type: metric
-    metric_name: nfs.server.thread.count
+  - name: nfs.server.thread.count
     stability: development
     brief: "Reports the count of kernel NFS server available threads."
     note: |
@@ -140,9 +121,7 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.nfs.server.net.count
-    type: metric
-    metric_name: nfs.server.net.count
+  - name: nfs.server.net.count
     stability: development
     brief: "Reports the count of kernel NFS server TCP segments and UDP datagrams handled."
     note: |
@@ -155,9 +134,7 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.nfs.server.net.tcp.connection.accepted
-    type: metric
-    metric_name: nfs.server.net.tcp.connection.accepted
+  - name: nfs.server.net.tcp.connection.accepted
     stability: development
     brief: "Reports the count of kernel NFS server TCP connections accepted."
     note: |
@@ -167,9 +144,7 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.nfs.server.rpc.count
-    type: metric
-    metric_name: nfs.server.rpc.count
+  - name: nfs.server.rpc.count
     stability: development
     brief: "Reports the count of kernel NFS server RPCs handled."
     note: |
@@ -182,9 +157,7 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.nfs.server.operation.count
-    type: metric
-    metric_name: nfs.server.operation.count
+  - name: nfs.server.operation.count
     stability: development
     brief: "Reports the count of kernel NFSv4+ server operations."
     instrument: counter
@@ -195,9 +168,7 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.nfs.server.procedure.count
-    type: metric
-    metric_name: nfs.server.procedure.count
+  - name: nfs.server.procedure.count
     stability: development
     brief: "Reports the count of kernel NFS server procedures."
     instrument: counter
