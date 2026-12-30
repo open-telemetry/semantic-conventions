@@ -1,8 +1,10 @@
-groups:
-  - id: span.dotnet.http.request.wait_for_connection
-    type: span
+# yaml-language-server: $schema=https://raw.githubusercontent.com/open-telemetry/weaver/v0.30.0/schemas/semconv.schema.v2.json
+file_format: definition/2
+
+spans:
+  - type: dotnet.http.request.wait_for_connection
     stability: development
-    span_kind: internal
+    kind: internal
     brief: The span describes the time it takes for the HTTP request to obtain a connection from the connection pool.
     note: |
       The span is reported only if there was no connection readily available when request has started.
@@ -19,6 +21,9 @@ groups:
       Added in .NET 9.
 
       **Span name** SHOULD be `HTTP wait_for_connection {server.address}:{server.port}`.
+    # TODO(#4528): use name.templates once server.address and server.port are on the span or span name is updated.
+    name:
+      note: SHOULD be `HTTP wait_for_connection {server.address}:{server.port}`.
     attributes:
       - ref: error.type
         requirement_level:
@@ -28,10 +33,9 @@ groups:
         note: ""
         examples: ["version_negotiation_error", "System.OperationCanceledException"]
 
-  - id: span.dotnet.http.connection_setup
-    type: span
+  - type: dotnet.http.connection_setup
     stability: development
-    span_kind: internal
+    kind: internal
     brief: >
       The span describes the establishment of the HTTP connection. It includes the time it takes
       to resolve the DNS, establish the socket connection, and perform the TLS handshake.
@@ -49,6 +53,9 @@ groups:
       Added in .NET 9.
 
       **Span name** SHOULD be `HTTP connection_setup {server.address}:{server.port}`.
+    name:
+      templates:
+        - "HTTP connection_setup {server.address}:{server.port}"
     attributes:
       - ref: network.peer.address
         brief: Peer IP address of the socket connection.
@@ -65,10 +72,9 @@ groups:
         examples: ["name_resolution_error", "System.OperationCanceledException"]
       - ref: url.scheme
 
-  - id: span.dotnet.socket.connect
-    type: span
+  - type: dotnet.socket.connect
     stability: development
-    span_kind: internal
+    kind: internal
     brief: >
       The span describes the establishment of the socket connection.
     note: |
@@ -82,6 +88,10 @@ groups:
       **Span name** SHOULD be `socket connect {network.peer.address}:{network.peer.port}` when socket address family has a
       notion of port and `socket connect {network.peer.address}`
       otherwise.
+    name:
+      templates:
+        - "socket connect {network.peer.address}:{network.peer.port}"
+        - "socket connect {network.peer.address}"
     attributes:
       - ref: network.peer.port
         requirement_level:
@@ -123,10 +133,9 @@ groups:
           [Linux](https://man7.org/linux/man-pages/man2/connect.2.html) for more details.
         examples: ["connection_refused", "address_not_available"]
 
-  - id: span.dotnet.dns.lookup
-    type: span
+  - type: dotnet.dns.lookup
     stability: development
-    span_kind: internal
+    kind: internal
     brief: >
       The span describes DNS lookup or reverse lookup performed with one of the methods
       on [System.Net.Dns](https://learn.microsoft.com/dotnet/api/system.net.dns) class.
@@ -145,6 +154,10 @@ groups:
 
       **Span name** SHOULD be `DNS lookup {dns.question.name}` for DNS lookup (IP addresses from hostname)
       and `DNS reverse lookup {dns.question.name}` for reverse lookup (hostnames from IP address).
+    name:
+      note: |
+        SHOULD be `DNS lookup {dns.question.name}` for DNS lookup (IP addresses from hostname)
+        and `DNS reverse lookup {dns.question.name}` for reverse lookup (hostnames from IP address).
     attributes:
       - ref: dns.question.name
         brief: The domain name or an IP address being queried.
@@ -169,9 +182,8 @@ groups:
           See [SocketError](https://learn.microsoft.com/dotnet/api/system.net.sockets.socketerror) for more details.
         examples: ["host_not_found", "try_again" ]
 
-  - id: span.dotnet.tls.handshake
-    type: span
-    span_kind: internal
+  - type: dotnet.tls.handshake
+    kind: internal
     stability: development
     brief: >
       The span describes TLS client or server handshake performed with [System.Net.Security.SslStream](https://learn.microsoft.com/dotnet/api/system.net.security.sslstream).
@@ -185,6 +197,10 @@ groups:
       side and `TLS server handshake` when authenticating the server.
 
       **Span kind** SHOULD be `INTERNAL` in both cases.
+    name:
+      templates:
+        - "TLS client handshake {server.address}"
+        - "TLS server handshake"
     attributes:
       - ref: tls.protocol.name
         requirement_level:
