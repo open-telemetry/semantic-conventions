@@ -89,4 +89,4 @@ span_refinements:
         note: >
           HTTP response codes in the 4xx and 5xx range SHOULD be considered errors.
         requirement_level:
-          conditionally_required: If response was received.
+          conditionally_required: If available.

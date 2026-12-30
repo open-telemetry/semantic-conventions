@@ -250,6 +250,7 @@ system specific term if more applicable.
 **[8] `db.response.status_code`:** The status code returned by the database. Usually it represents an error code, but may also represent partial success, warning, or differentiate between various types of successful outcomes.
 The value MAY use a standardized string representation of a numeric status code, if one exists, instead of the numeric code. The value MAY be a synthetic status provided by the client library rather than returned by the remote service.
 Semantic conventions for individual database systems SHOULD document what `db.response.status_code` means in the context of that system.
+If a status code is available on success but the signal does not require it, unstable instrumentations MAY record it by default instead of requiring [opt-in](/docs/general/attribute-requirement-level.md#opt-in). Stable instrumentations MAY switch to this default only in a new major version, subject to their own compatibility rules.
 
 **[9] `error.type`:** The `error.type` SHOULD match the `db.response.status_code` returned by the database or the client library, or the canonical name of exception that occurred.
 When using canonical exception type name, instrumentation SHOULD do the best effort to report the most relevant type. For example, if the original exception is wrapped into a generic one, the original exception SHOULD be preferred.

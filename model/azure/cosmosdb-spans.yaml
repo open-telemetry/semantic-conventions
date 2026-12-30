@@ -49,7 +49,7 @@ span_refinements:
         note: >
           Response codes in the 4xx and 5xx range SHOULD be considered errors.
         requirement_level:
-          conditionally_required: if response was received
+          conditionally_required: If available.
       - ref: db.response.returned_rows
         brief: >
           Cosmos DB row count in result set.

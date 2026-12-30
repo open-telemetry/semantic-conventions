@@ -1,0 +1,9 @@
+change_type: enhancement
+component: db
+note: >
+  Allow unstable instrumentations and new major versions of stable instrumentations
+  to record `db.response.status_code` by default on successful database operations.
+subtext: >
+  Azure Cosmos DB, CouchDB, Elasticsearch, and HBase spans require the status
+  code whenever available.
+issues: [4311]
