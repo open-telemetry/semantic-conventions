@@ -28,13 +28,13 @@ Attributes defined in the `faas` namespace. Application developers are encourage
 | <a id="faas.instance.id">`faas.instance.id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The execution environment ID as a string, that will be potentially reused for other invocations to the same function/function version. - **AWS Lambda:** Use the (full) log stream name. | `2021/06/28/[$LATEST]2f399eb14537447da05ab2a2e39309de` |
 | <a id="faas.invocation.cold_start">`faas.invocation.cold_start`</a> | ![Development](https://img.shields.io/badge/-development-blue) | boolean | Whether this invocation is the first execution of the function in a fresh/new instance (aka cold start). | |
 | <a id="faas.invocation.id">`faas.invocation.id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The invocation ID of the current function invocation. | `af9d5aa4-a685-4c5f-a22b-444f80b3cc28` |
+| <a id="faas.invocation.initiator">`faas.invocation.initiator`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | What initiated this function invocation. | `datasource`; `http`; `messaging` [(see more)](#faas.invocation.initiator-values) |
 | <a id="faas.invocation.start_time">`faas.invocation.start_time`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | A string containing the function invocation time in the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format expressed in [UTC](https://www.w3.org/TR/NOTE-datetime). | `2020-01-23T13:47:06Z` |
 | <a id="faas.invoked_name">`faas.invoked_name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the invoked function. [[1]](#note-1) | `my-function` |
 | <a id="faas.invoked_provider">`faas.invoked_provider`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The cloud provider of the invoked function. [[2]](#note-2) | `alibaba_cloud`; `aws`; `azure` [(see more)](#faas.invoked_provider-values) |
 | <a id="faas.invoked_region">`faas.invoked_region`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The cloud region of the invoked function. [[3]](#note-3) | `eu-central-1` |
 | <a id="faas.max_memory">`faas.max_memory`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The amount of memory available to the serverless function converted to Bytes. [[4]](#note-4) | `134217728` |
 | <a id="faas.name">`faas.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the single function that this runtime instance executes. [[5]](#note-5) | `my-function`; `myazurefunctionapp/some-function-name` |
-| <a id="faas.trigger">`faas.trigger`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Type of the trigger which caused this function invocation. | `datasource`; `http`; `pubsub` [(see more)](#faas.trigger-values) |
 | <a id="faas.version">`faas.version`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The immutable version of the function being executed. [[6]](#note-6) | `26`; `pinkfroid-00002` |
 
 <a id="note-1"></a>**[1] `faas.invoked_name`:** SHOULD be equal to the `faas.name` resource attribute of the invoked function.
@@ -82,6 +82,19 @@ definition of function name MUST be used for this attribute
 | `edit` | When an object is modified. | ![Development](https://img.shields.io/badge/-development-blue) |
 | `insert` | When a new object is created. | ![Development](https://img.shields.io/badge/-development-blue) |
 
+<a id="faas.invocation.initiator-values"></a>
+
+`faas.invocation.initiator` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
+
+| Value | Description | Stability |
+| --- | --- | --- |
+| `datasource` | A response to some data source operation such as a database or filesystem read/write | ![Development](https://img.shields.io/badge/-development-blue) |
+| `http` | To provide an answer to an inbound HTTP request | ![Development](https://img.shields.io/badge/-development-blue) |
+| `messaging` | A function is set to be executed when messages are sent to a messaging system | ![Development](https://img.shields.io/badge/-development-blue) |
+| `other` | If none of the others apply | ![Development](https://img.shields.io/badge/-development-blue) |
+| `pubsub` | A function is set to be executed when messages are sent to a messaging system | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `messaging`. |
+| `timer` | A function is scheduled to be executed regularly | ![Development](https://img.shields.io/badge/-development-blue) |
+
 <a id="faas.invoked_provider-values"></a>
 
 `faas.invoked_provider` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
@@ -94,6 +107,18 @@ definition of function name MUST be used for this attribute
 | `gcp` | Google Cloud Platform | ![Development](https://img.shields.io/badge/-development-blue) |
 | `tencent_cloud` | Tencent Cloud | ![Development](https://img.shields.io/badge/-development-blue) |
 
+## Deprecated
+
+### Attributes
+
+| Key | Stability | Value Type | Description | Example Values |
+| --- | --- | --- | --- | --- |
+| <a id="faas.coldstart">`faas.coldstart`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `faas.invocation.cold_start`. | boolean | Whether this invocation is the first execution of the function in a fresh/new instance (aka cold start). | |
+| <a id="faas.instance">`faas.instance`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `faas.instance.id`. | string | The execution environment ID as a string, that will be potentially reused for other invocations to the same function/function version. - **AWS Lambda:** Use the (full) log stream name. | `2021/06/28/[$LATEST]2f399eb14537447da05ab2a2e39309de` |
+| <a id="faas.invocation_id">`faas.invocation_id`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `faas.invocation.id`. | string | The invocation ID of the current function invocation. | `af9d5aa4-a685-4c5f-a22b-444f80b3cc28` |
+| <a id="faas.time">`faas.time`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `faas.invocation.start_time`. | string | A string containing the function invocation time in the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format expressed in [UTC](https://www.w3.org/TR/NOTE-datetime). | `2020-01-23T13:47:06Z` |
+| <a id="faas.trigger">`faas.trigger`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `faas.invocation.initiator`. | string | Type of the trigger which caused this function invocation. | `datasource`; `http`; `pubsub` [(see more)](#faas.trigger-values) |
+
 <a id="faas.trigger-values"></a>
 
 `faas.trigger` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
@@ -105,14 +130,3 @@ definition of function name MUST be used for this attribute
 | `other` | If none of the others apply | ![Development](https://img.shields.io/badge/-development-blue) |
 | `pubsub` | A function is set to be executed when messages are sent to a messaging system | ![Development](https://img.shields.io/badge/-development-blue) |
 | `timer` | A function is scheduled to be executed regularly | ![Development](https://img.shields.io/badge/-development-blue) |
-
-## Deprecated
-
-### Attributes
-
-| Key | Stability | Value Type | Description | Example Values |
-| --- | --- | --- | --- | --- |
-| <a id="faas.coldstart">`faas.coldstart`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `faas.invocation.cold_start`. | boolean | Whether this invocation is the first execution of the function in a fresh/new instance (aka cold start). | |
-| <a id="faas.instance">`faas.instance`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `faas.instance.id`. | string | The execution environment ID as a string, that will be potentially reused for other invocations to the same function/function version. - **AWS Lambda:** Use the (full) log stream name. | `2021/06/28/[$LATEST]2f399eb14537447da05ab2a2e39309de` |
-| <a id="faas.invocation_id">`faas.invocation_id`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `faas.invocation.id`. | string | The invocation ID of the current function invocation. | `af9d5aa4-a685-4c5f-a22b-444f80b3cc28` |
-| <a id="faas.time">`faas.time`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `faas.invocation.start_time`. | string | A string containing the function invocation time in the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format expressed in [UTC](https://www.w3.org/TR/NOTE-datetime). | `2020-01-23T13:47:06Z` |
