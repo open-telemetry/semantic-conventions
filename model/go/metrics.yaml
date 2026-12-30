@@ -152,6 +152,8 @@ groups:
       The value is the percentage as configured, not a fraction, and can exceed 100.
       For example, `GOGC=200` is recorded as `200`.
       Computed from `/gc/gogc:percent`.
+      This metric is excluded if the value obtained from the Go runtime is `math.MaxUint64`
+      (when garbage collection is disabled, for example via `GOGC=off` or `runtime/debug.SetGCPercent(-1)`).
     instrument: updowncounter
     unit: "%"
     stability: development
