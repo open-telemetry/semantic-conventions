@@ -18,7 +18,7 @@ Attributes defined in the `system` namespace. Application developers are encoura
 | <a id="system.filesystem.mountpoint">`system.filesystem.mountpoint`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The filesystem mount path | `/mnt/data` |
 | <a id="system.filesystem.state">`system.filesystem.state`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The filesystem state | `used` [(see more)](#system.filesystem.state-values) |
 | <a id="system.filesystem.type">`system.filesystem.type`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The filesystem type | `ext4` [(see more)](#system.filesystem.type-values) |
-| <a id="system.memory.linux.hugepages.state">`system.memory.linux.hugepages.state`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The Linux HugePages memory state | `free`; `used` [(see more)](#system.memory.linux.hugepages.state-values) |
+| <a id="system.memory.linux.hugepage.state">`system.memory.linux.hugepage.state`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The Linux HugePages memory state | `free`; `used` [(see more)](#system.memory.linux.hugepage.state-values) |
 | <a id="system.memory.linux.slab.state">`system.memory.linux.slab.state`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The Linux Slab memory state | `reclaimable`; `unreclaimable` [(see more)](#system.memory.linux.slab.state-values) |
 | <a id="system.memory.state">`system.memory.state`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The memory state | `used`; `available` [(see more)](#system.memory.state-values) |
 | <a id="system.paging.direction">`system.paging.direction`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The paging access direction | `in` [(see more)](#system.paging.direction-values) |
@@ -48,9 +48,9 @@ Attributes defined in the `system` namespace. Application developers are encoura
 | `ntfs` | ntfs | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 | `refs` | refs | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 
-<a id="system.memory.linux.hugepages.state-values"></a>
+<a id="system.memory.linux.hugepage.state-values"></a>
 
-`system.memory.linux.hugepages.state` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
+`system.memory.linux.hugepage.state` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
 
 | Value | Description | Stability |
 | --- | --- | --- |
@@ -119,6 +119,7 @@ Attributes defined in the `system` namespace. Application developers are encoura
 | <a id="system.cpu.logical_number">`system.cpu.logical_number`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `cpu.logical_number`. | int | Deprecated, use `cpu.logical_number` instead. | `1` |
 | <a id="system.cpu.state">`system.cpu.state`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `cpu.mode`. | string | Deprecated, use `cpu.mode` instead. | `idle`; `interrupt` [(see more)](#system.cpu.state-values) |
 | <a id="system.device">`system.device`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `system.device.name`. | string | Deprecated, use `system.device.name` instead. | `(identifier)` |
+| <a id="system.memory.linux.hugepages.state">`system.memory.linux.hugepages.state`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid)<br>Replaced by `system.memory.linux.hugepage.state`. | string | Deprecated, use `system.memory.linux.hugepage.state` instead. | `free` [(see more)](#system.memory.linux.hugepages.state-values) |
 | <a id="system.network.state">`system.network.state`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `network.connection.state`. | string | Deprecated, use `network.connection.state` instead. | `close_wait` [(see more)](#system.network.state-values) |
 | <a id="system.paging.type">`system.paging.type`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `system.paging.fault.type`. | string | Deprecated, use `system.paging.fault.type` instead. | `minor` [(see more)](#system.paging.type-values) |
 | <a id="system.process.status">`system.process.status`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `process.state`. | string | Deprecated, use `process.state` instead. | `running` [(see more)](#system.process.status-values) |
@@ -137,6 +138,15 @@ Attributes defined in the `system` namespace. Application developers are encoura
 | `steal` | steal | ![Development](https://img.shields.io/badge/-development-blue) |
 | `system` | system | ![Development](https://img.shields.io/badge/-development-blue) |
 | `user` | user | ![Development](https://img.shields.io/badge/-development-blue) |
+
+<a id="system.memory.linux.hugepages.state-values"></a>
+
+`system.memory.linux.hugepages.state` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
+
+| Value | Description | Stability |
+| --- | --- | --- |
+| `free` | free | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+| `used` | used | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 
 <a id="system.network.state-values"></a>
 

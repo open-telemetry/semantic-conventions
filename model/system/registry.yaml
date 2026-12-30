@@ -79,7 +79,7 @@ groups:
         stability: release_candidate
         brief: "The Linux Slab memory state"
         examples: ["reclaimable", "unreclaimable"]
-      - id: system.memory.linux.hugepages.state
+      - id: system.memory.linux.hugepage.state
         type:
           members:
             - id: free

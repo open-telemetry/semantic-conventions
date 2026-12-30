@@ -656,9 +656,9 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.system.memory.linux.hugepages.limit
+  - id: metric.system.memory.linux.hugepage.limit
     type: metric
-    metric_name: system.memory.linux.hugepages.limit
+    metric_name: system.memory.linux.hugepage.limit
     annotations:
       code_generation:
         metric_value_type: int
@@ -670,9 +670,9 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.system.memory.linux.hugepages.page_size
+  - id: metric.system.memory.linux.hugepage.page_size
     type: metric
-    metric_name: system.memory.linux.hugepages.page_size
+    metric_name: system.memory.linux.hugepage.page_size
     annotations:
       code_generation:
         metric_value_type: int
@@ -684,9 +684,9 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.system.memory.linux.hugepages.reserved
+  - id: metric.system.memory.linux.hugepage.reserved
     type: metric
-    metric_name: system.memory.linux.hugepages.reserved
+    metric_name: system.memory.linux.hugepage.reserved
     annotations:
       code_generation:
         metric_value_type: int
@@ -702,9 +702,9 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.system.memory.linux.hugepages.surplus
+  - id: metric.system.memory.linux.hugepage.surplus
     type: metric
-    metric_name: system.memory.linux.hugepages.surplus
+    metric_name: system.memory.linux.hugepage.surplus
     annotations:
       code_generation:
         metric_value_type: int
@@ -720,9 +720,9 @@ groups:
     entity_associations:
       - host
 
-  - id: metric.system.memory.linux.hugepages.usage
+  - id: metric.system.memory.linux.hugepage.usage
     type: metric
-    metric_name: system.memory.linux.hugepages.usage
+    metric_name: system.memory.linux.hugepage.usage
     annotations:
       code_generation:
         metric_value_type: int
@@ -731,22 +731,22 @@ groups:
     instrument: updowncounter
     unit: "{page}"
     attributes:
-      - ref: system.memory.linux.hugepages.state
+      - ref: system.memory.linux.hugepage.state
     entity_associations:
       - host
 
-  - id: metric.system.memory.linux.hugepages.utilization
+  - id: metric.system.memory.linux.hugepage.utilization
     type: metric
-    metric_name: system.memory.linux.hugepages.utilization
+    metric_name: system.memory.linux.hugepage.utilization
     annotations:
       code_generation:
         metric_value_type: double
     stability: development
-    brief: "Percentage of hugepages in use by state."
+    brief: "Fraction of hugepages in use by state."
     instrument: gauge
     unit: "1"
     attributes:
-      - ref: system.memory.linux.hugepages.state
+      - ref: system.memory.linux.hugepage.state
     entity_associations:
       - host
 
