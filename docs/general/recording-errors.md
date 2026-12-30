@@ -60,6 +60,8 @@ When the operation ends with an error, instrumentation:
 Refer to the [recording exceptions](#recording-exceptions) on capturing exception
 details.
 
+At the receiver, an unset span status and an absent `error.type` are not, on their own, proof of success.
+
 ## Recording errors on metrics
 
 Semantic conventions for operations usually define an operation duration histogram

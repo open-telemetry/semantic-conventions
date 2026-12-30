@@ -1,0 +1,6 @@
+change_type: enhancement
+component: general
+note: Say that an unset span status and an absent `error.type` are not, on their own, proof of success at the receiver.
+issues: [4500]
+subtext: |
+  Producer guidance is unchanged. No attribute, requirement level or wire format changes.
