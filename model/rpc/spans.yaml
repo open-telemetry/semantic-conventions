@@ -1,14 +1,11 @@
-groups:
+# yaml-language-server: $schema=https://raw.githubusercontent.com/open-telemetry/weaver/v0.30.0/schemas/semconv.schema.v2.json
+file_format: definition/2
 
+attribute_groups:
   - id: rpc
-    type: attribute_group
-    brief: 'This document defines semantic conventions for remote procedure calls.'
-    extends: common.rpc.attributes
+    visibility: internal
     attributes:
-      - ref: server.address
-        sampling_relevant: true
-      - ref: server.port
-        sampling_relevant: true
+      - ref_group: common.rpc.attributes
       - ref: network.peer.address
         requirement_level: recommended
         note: >
@@ -20,17 +17,14 @@ groups:
       - ref: rpc.method
         requirement_level:
           conditionally_required: if available.
-        sampling_relevant: true
       - ref: rpc.method_original
         requirement_level:
           conditionally_required: If and only if it's different than `rpc.method`.
 
   - id: attributes.rpc.server.server
-    type: attribute_group
-    extends: rpc
-    brief: >
-      `server.address` and `server.port` for RPC server spans.
+    visibility: internal
     attributes:
+      - ref_group: rpc
       - ref: server.address
         requirement_level:
           recommended: when available.
@@ -45,8 +39,8 @@ groups:
         requirement_level:
           conditionally_required: if applicable and if `server.address` is set.
 
-  - id: span.rpc.client.call
-    type: span
+spans:
+  - type: rpc.client.call
     stability: stable
     brief: This span represents an outgoing Remote Procedure Call (RPC).
     note: |
@@ -66,9 +60,20 @@ groups:
 
       **Span status**: refer to the [Recording Errors](/docs/general/recording-errors.md)
       document for details on how to record span status.
-    extends: rpc
-    span_kind: client
+    kind: client
+    name:
+      templates:
+        - "{rpc.method}"
+        - "{rpc.system.name}"
+      note: Refer to the [Span Name](/docs/rpc/rpc-spans.md#name) section.
     attributes:
+      - ref_group: rpc
+      - ref: server.address
+        sampling_relevant: true
+      - ref: server.port
+        sampling_relevant: true
+      - ref: rpc.method
+        sampling_relevant: true
       - ref: rpc.system.name
         requirement_level: required
         sampling_relevant: true
@@ -79,11 +84,8 @@ groups:
       - ref: rpc.response.trailer
         requirement_level: opt_in
 
-  - id: span.rpc.server.call
-    type: span
+  - type: rpc.server.call
     stability: stable
-    extends: attributes.rpc.server.server
-    span_kind: server
     brief: This span represents an incoming Remote Procedure Call (RPC).
     note: |
       RPC server spans SHOULD cover the entire server-side lifecycle of an RPC,
@@ -99,7 +101,20 @@ groups:
 
       **Span status**: refer to the [Recording Errors](/docs/general/recording-errors.md)
       document for details on how to record span status.
+    kind: server
+    name:
+      templates:
+        - "{rpc.method}"
+        - "{rpc.system.name}"
+      note: Refer to the [Span Name](/docs/rpc/rpc-spans.md#name) section.
     attributes:
+      - ref_group: attributes.rpc.server.server
+      - ref: server.address
+        sampling_relevant: true
+      - ref: server.port
+        sampling_relevant: true
+      - ref: rpc.method
+        sampling_relevant: true
       - ref: rpc.system.name
         requirement_level: required
         sampling_relevant: true
