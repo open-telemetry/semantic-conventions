@@ -193,6 +193,7 @@ words:
   - roce
   - sctp
   - vrrp
+  - QMID
 ignoreWords:
   - gitea
   - rego

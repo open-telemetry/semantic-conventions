@@ -150,6 +150,7 @@
 # Messaging semantic conventions
 /docs/messaging/                  @open-telemetry/specs-semconv-approvers @open-telemetry/semconv-messaging-approvers
 /model/messaging/                 @open-telemetry/specs-semconv-approvers @open-telemetry/semconv-messaging-approvers
+/model/ibm/                       @open-telemetry/specs-semconv-approvers @open-telemetry/semconv-messaging-approvers
 /model/kafka/                     @open-telemetry/specs-semconv-approvers @open-telemetry/semconv-messaging-approvers
 /model/rabbitmq/                  @open-telemetry/specs-semconv-approvers @open-telemetry/semconv-messaging-approvers
 /model/rocketmq/                  @open-telemetry/specs-semconv-approvers @open-telemetry/semconv-messaging-approvers
