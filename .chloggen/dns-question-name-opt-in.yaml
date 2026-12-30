@@ -1,0 +1,12 @@
+change_type: breaking
+
+component: dns
+
+note: Change `dns.question.name` requirement level from Required to Opt-In on the `dns.lookup.duration` metric.
+
+issues: [3899]
+
+subtext: |
+  The set of queried names is unbounded, so recording `dns.question.name` by default can
+  produce a high number of time series. Instrumentations SHOULD let users enable the
+  attribute independently of the metric.
