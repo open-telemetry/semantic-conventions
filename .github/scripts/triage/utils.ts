@@ -38,6 +38,14 @@ export function getActiveAreasWithCodeOwners(areas: Area[]): Map<string, Set<str
     return areaOwnersMap;
 }
 
+export function getChangedAreasWithoutOwners(changedDirectories: string[], areaOwnersMap: Map<string, Set<string>>): string[] {
+    return changedDirectories.map(directory => directory.split('/')[1]).filter(directoryName => {
+        // The model/exceptions directory belongs to the area:exception label.
+        const areaName = directoryName === 'exceptions' ? 'exception' : directoryName;
+        return !areaOwnersMap.has(areaName);
+    });
+}
+
 export function getAllAreasMetadata(): Area[] {
     const fileContent = readFileSync('./areas.yaml', 'utf8')
     const data = parse(fileContent)

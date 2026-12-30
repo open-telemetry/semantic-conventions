@@ -58,15 +58,7 @@ async function changesInInactiveAreas(): Promise<boolean> {
     const areas = utils.getAllAreasMetadata();
     const areaOwnersMap = utils.getActiveAreasWithCodeOwners(areas);
 
-    // extract only the name after model/ which is the actual area name
-    const changedAreas = changes.map(folder => folder.split('/')[1]);
-
-    let changesWithoutOwners: string[] = [];
-    changedAreas.forEach(ca => {
-        if (!areaOwnersMap.has(ca)) {
-            changesWithoutOwners.push(ca);
-        }
-    });
+    const changesWithoutOwners = utils.getChangedAreasWithoutOwners(changes, areaOwnersMap);
 
     if (changesWithoutOwners.length > 0) {
         await octokit.request("POST /repos/{owner}/{repo}/issues/{issue_number}/labels", {
