@@ -23,19 +23,21 @@ Attributes defined in the `network` namespace. Application developers are encour
 | <a id="network.local.address">`network.local.address`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Local address of the network connection - IP address or UNIX domain socket name. | `10.1.2.80`; `/tmp/my.sock` |
 | <a id="network.local.as.number">`network.local.as.number`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the local IP address. [[2]](#note-2) | `64496`; `15169` |
 | <a id="network.local.as.organization">`network.local.as.organization`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the organization associated with the autonomous system of the local IP address. [[3]](#note-3) | `Example Networks Inc.`; `Google LLC` |
-| <a id="network.local.mac.address">`network.local.mac.address`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Local Media Access Control (MAC) address of the network connection. [[4]](#note-4) | `00-00-5E-00-53-23` |
+| <a id="network.local.host.name">`network.local.host.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The hostname associated with the local endpoint of the network connection. [[4]](#note-4) | `host.example.com`; `host` |
+| <a id="network.local.mac.address">`network.local.mac.address`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Local Media Access Control (MAC) address of the network connection. [[5]](#note-5) | `00-00-5E-00-53-23` |
 | <a id="network.local.port">`network.local.port`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | int | Local port number of the network connection. | `65123` |
-| <a id="network.local.prefix">`network.local.prefix`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The IP prefix associated with the local IP address, in CIDR notation. [[5]](#note-5) | `192.0.2.0/24`; `2001:db8::/32` |
+| <a id="network.local.prefix">`network.local.prefix`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The IP prefix associated with the local IP address, in CIDR notation. [[6]](#note-6) | `192.0.2.0/24`; `2001:db8::/32` |
 | <a id="network.peer.address">`network.peer.address`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Peer address of the network connection - IP address or UNIX domain socket name. | `10.1.2.80`; `/tmp/my.sock` |
-| <a id="network.peer.as.number">`network.peer.as.number`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the peer IP address. [[6]](#note-6) | `64496`; `15169` |
-| <a id="network.peer.as.organization">`network.peer.as.organization`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the organization associated with the autonomous system of the peer IP address. [[7]](#note-7) | `Example Networks Inc.`; `Google LLC` |
-| <a id="network.peer.mac.address">`network.peer.mac.address`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Peer Media Access Control (MAC) address of the network connection. [[8]](#note-8) | `00-00-5E-00-53-23` |
+| <a id="network.peer.as.number">`network.peer.as.number`</a> | ![Development](https://img.shields.io/badge/-development-blue) | int | The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the peer IP address. [[7]](#note-7) | `64496`; `15169` |
+| <a id="network.peer.as.organization">`network.peer.as.organization`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The name of the organization associated with the autonomous system of the peer IP address. [[8]](#note-8) | `Example Networks Inc.`; `Google LLC` |
+| <a id="network.peer.host.name">`network.peer.host.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The hostname associated with the peer endpoint of the network connection. [[9]](#note-9) | `peer.example.com`; `peer` |
+| <a id="network.peer.mac.address">`network.peer.mac.address`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Peer Media Access Control (MAC) address of the network connection. [[10]](#note-10) | `00-00-5E-00-53-23` |
 | <a id="network.peer.port">`network.peer.port`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | int | Peer port number of the network connection. | `65123` |
-| <a id="network.peer.prefix">`network.peer.prefix`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The IP prefix associated with the peer IP address, in CIDR notation. [[9]](#note-9) | `192.0.2.0/24`; `2001:db8::/32` |
+| <a id="network.peer.prefix">`network.peer.prefix`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The IP prefix associated with the peer IP address, in CIDR notation. [[11]](#note-11) | `192.0.2.0/24`; `2001:db8::/32` |
 | <a id="network.protocol.name">`network.protocol.name`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | [OSI application layer](https://wikipedia.org/wiki/Application_layer) or non-OSI equivalent. The value SHOULD be normalized to lowercase. | `amqp`; `http`; `mqtt` |
-| <a id="network.protocol.version">`network.protocol.version`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | The actual version of the protocol used for network communication. [[10]](#note-10) | `1.1`; `2` |
-| <a id="network.transport">`network.transport`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | [OSI transport layer](https://wikipedia.org/wiki/Transport_layer), [IANA protocol number](https://www.iana.org/assignments/protocol-numbers) keyword for IP packets, or [inter-process communication method](https://wikipedia.org/wiki/Inter-process_communication). [[11]](#note-11) | `tcp`; `udp`; `icmp` [(see more)](#network.transport-values) |
-| <a id="network.type">`network.type`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | [EtherType](https://wikipedia.org/wiki/EtherType) of the observed frame, or [OSI network layer](https://wikipedia.org/wiki/Network_layer) / non-OSI equivalent for non-Ethernet networks. [[12]](#note-12) | `ipv4`; `ipv6`; `arp` [(see more)](#network.type-values) |
+| <a id="network.protocol.version">`network.protocol.version`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | The actual version of the protocol used for network communication. [[12]](#note-12) | `1.1`; `2` |
+| <a id="network.transport">`network.transport`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | [OSI transport layer](https://wikipedia.org/wiki/Transport_layer), [IANA protocol number](https://www.iana.org/assignments/protocol-numbers) keyword for IP packets, or [inter-process communication method](https://wikipedia.org/wiki/Inter-process_communication). [[13]](#note-13) | `tcp`; `udp`; `icmp` [(see more)](#network.transport-values) |
+| <a id="network.type">`network.type`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | [EtherType](https://wikipedia.org/wiki/EtherType) of the observed frame, or [OSI network layer](https://wikipedia.org/wiki/Network_layer) / non-OSI equivalent for non-Ethernet networks. [[14]](#note-14) | `ipv4`; `ipv6`; `arp` [(see more)](#network.type-values) |
 
 <a id="note-1"></a>**[1] `network.connection.state`:** Connection states are defined as part of the [rfc9293](https://datatracker.ietf.org/doc/html/rfc9293#section-3.3.2)
 
@@ -43,14 +45,31 @@ Attributes defined in the `network` namespace. Application developers are encour
 
 <a id="note-3"></a>**[3] `network.local.as.organization`:** This attribute SHOULD only be set when `network.local.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
 
-<a id="note-4"></a>**[4] `network.local.mac.address`:** MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
+<a id="note-4"></a>**[4] `network.local.host.name`:** The value MAY be a fully qualified domain name or a short hostname, as described in
+[RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html#section-2).
+It MAY be obtained from reverse DNS, configuration, or other endpoint metadata.
+Populating this attribute does not require an additional DNS lookup.
+
+This attribute MAY be set whether or not `network.local.address` is set. When
+`network.local.address` is set, both attributes MUST describe the same local endpoint.
+This attribute MUST NOT replace `network.local.address` or describe a different
+endpoint behind an intermediary. If the hostname is unknown, this attribute MUST NOT be set.
+Do not use an IP address as a fallback.
+
+A hostname does not, by itself, authenticate the endpoint.
+
+> [!WARNING]
+>
+> This attribute may contain sensitive (PII) information.
+
+<a id="note-5"></a>**[5] `network.local.mac.address`:** MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
 as hyphen-separated octets in uppercase hexadecimal form from most to least significant.
 
 > [!WARNING]
 >
 > This attribute may contain sensitive (PII) information.
 
-<a id="note-5"></a>**[5] `network.local.prefix`:**
+<a id="note-6"></a>**[6] `network.local.prefix`:**
 
 > [!WARNING]
 >
@@ -76,18 +95,35 @@ This attribute MAY be set whether or not `network.local.address` is set. If
 `network.local.address` is also set to an IP address, it MUST use the same IP version
 and be contained in this prefix.
 
-<a id="note-6"></a>**[6] `network.peer.as.number`:** This attribute SHOULD only be set when the peer address is an IP address and the ASN is available from routing, enrichment, or lookup data. The value SHOULD be represented as an integer without the `AS` prefix.
+<a id="note-7"></a>**[7] `network.peer.as.number`:** This attribute SHOULD only be set when the peer address is an IP address and the ASN is available from routing, enrichment, or lookup data. The value SHOULD be represented as an integer without the `AS` prefix.
 
-<a id="note-7"></a>**[7] `network.peer.as.organization`:** This attribute SHOULD only be set when `network.peer.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
+<a id="note-8"></a>**[8] `network.peer.as.organization`:** This attribute SHOULD only be set when `network.peer.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
 
-<a id="note-8"></a>**[8] `network.peer.mac.address`:** MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
+<a id="note-9"></a>**[9] `network.peer.host.name`:** The value MAY be a fully qualified domain name or a short hostname, as described in
+[RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html#section-2).
+It MAY be obtained from reverse DNS, configuration, or other endpoint metadata.
+Populating this attribute does not require an additional DNS lookup.
+
+This attribute MAY be set whether or not `network.peer.address` is set. When
+`network.peer.address` is set, both attributes MUST describe the same peer endpoint.
+This attribute MUST NOT replace `network.peer.address` or describe a different
+endpoint behind an intermediary. If the hostname is unknown, this attribute MUST NOT be set.
+Do not use an IP address as a fallback.
+
+A hostname does not, by itself, authenticate the endpoint.
+
+> [!WARNING]
+>
+> This attribute may contain sensitive (PII) information.
+
+<a id="note-10"></a>**[10] `network.peer.mac.address`:** MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
 as hyphen-separated octets in uppercase hexadecimal form from most to least significant.
 
 > [!WARNING]
 >
 > This attribute may contain sensitive (PII) information.
 
-<a id="note-9"></a>**[9] `network.peer.prefix`:**
+<a id="note-11"></a>**[11] `network.peer.prefix`:**
 
 > [!WARNING]
 >
@@ -113,9 +149,9 @@ This attribute MAY be set whether or not `network.peer.address` is set. If
 `network.peer.address` is also set to an IP address, it MUST use the same IP version
 and be contained in this prefix.
 
-<a id="note-10"></a>**[10] `network.protocol.version`:** If protocol version is subject to negotiation (for example using [ALPN](https://www.rfc-editor.org/rfc/rfc7301.html)), this attribute SHOULD be set to the negotiated version. If the actual protocol version is not known, this attribute SHOULD NOT be set.
+<a id="note-12"></a>**[12] `network.protocol.version`:** If protocol version is subject to negotiation (for example using [ALPN](https://www.rfc-editor.org/rfc/rfc7301.html)), this attribute SHOULD be set to the negotiated version. If the actual protocol version is not known, this attribute SHOULD NOT be set.
 
-<a id="note-11"></a>**[11] `network.transport`:** The value SHOULD be normalized to lowercase.
+<a id="note-13"></a>**[13] `network.transport`:** The value SHOULD be normalized to lowercase.
 
 For IP packets, well-known values are IANA protocol-number
 keywords, lowercased
@@ -132,7 +168,7 @@ If the instrumentation unwraps IP-in-IP, GRE, or ESP, it SHOULD set
 `network.transport` to the inner protocol. Otherwise it MAY emit
 `ipv4`, `ipv6`, `gre`, or `esp`.
 
-<a id="note-12"></a>**[12] `network.type`:** The value SHOULD be normalized to lowercase.
+<a id="note-14"></a>**[14] `network.type`:** The value SHOULD be normalized to lowercase.
 
 Well-known values are IEEE 802 EtherTypes. See
 [IANA IEEE 802 Numbers](https://www.iana.org/assignments/ieee-802-numbers#ieee-802-numbers-1).

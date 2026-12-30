@@ -1,0 +1,4 @@
+change_type: enhancement
+component: source
+note: Add the `source.host.name` attribute for the hostname associated with the observed source endpoint.
+issues: [3741]
