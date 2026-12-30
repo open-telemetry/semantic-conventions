@@ -752,10 +752,16 @@ SHOULD equal the total storage capacity of the filesystem, that is `system.files
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
 | [`system.device.name`](/docs/registry/system/README.md#system.device.name) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | Identifier for the device where the filesystem resides. | `/dev/sda`; `\network-drive` |
-| [`system.filesystem.mode`](/docs/registry/system/README.md#system.filesystem.mode) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The filesystem mode | `rw, ro` |
-| [`system.filesystem.mountpoint`](/docs/registry/system/README.md#system.filesystem.mountpoint) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The filesystem mount path | `/mnt/data` |
-| [`system.filesystem.state`](/docs/registry/system/README.md#system.filesystem.state) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The filesystem state | `used` [(see more)](#system-filesystem-state-values) |
-| [`system.filesystem.type`](/docs/registry/system/README.md#system.filesystem.type) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The filesystem type | `ext4` [(see more)](#system-filesystem-type-values) |
+| [`system.filesystem.mode`](/docs/registry/system/README.md#system.filesystem.mode) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The access mode of the mounted filesystem. [1] | `rw`; `ro` |
+| [`system.filesystem.mountpoint`](/docs/registry/system/README.md#system.filesystem.mountpoint) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The path where the filesystem is mounted. [2] | `/mnt/data`; `C:`; `C:\Data` |
+| [`system.filesystem.state`](/docs/registry/system/README.md#system.filesystem.state) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The filesystem space allocation state. | `used`; `free` [(see more)](#system-filesystem-state-values) |
+| [`system.filesystem.type`](/docs/registry/system/README.md#system.filesystem.type) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The filesystem type. [3] | `ext4`; `ntfs` [(see more)](#system-filesystem-type-values) |
+
+**[1] `system.filesystem.mode`:** Typically `rw`, `ro`, or `unknown` when the access mode cannot be determined. On Windows, read-only volumes are reported as `ro` and writable volumes as `rw`.
+
+**[2] `system.filesystem.mountpoint`:** A directory path on POSIX systems, or a drive letter or mounted folder on Windows.
+
+**[3] `system.filesystem.type`:** Filesystems without a well-known value use the type name reported by the OS (for example, `xfs`, `apfs`, `tmpfs`, or `nfs`).
 
 ---
 
@@ -765,9 +771,11 @@ SHOULD equal the total storage capacity of the filesystem, that is `system.files
 
 | Value | Description | Stability |
 | --- | --- | --- |
-| `free` | free | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
-| `reserved` | reserved | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
-| `used` | used | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+| `free` | Unallocated space available to regular users. | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+| `reserved` | Unallocated space reserved for privileged users or system use. [4] | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+| `used` | Space currently allocated to files and filesystem metadata. | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+
+**[4]:** On POSIX systems, this corresponds to free blocks available only to privileged users. Not reported on Windows.
 
 ---
 
@@ -806,10 +814,16 @@ This metric is [recommended][MetricRecommended].
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
 | [`system.device.name`](/docs/registry/system/README.md#system.device.name) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | Identifier for the device where the filesystem resides. | `/dev/sda`; `\network-drive` |
-| [`system.filesystem.mode`](/docs/registry/system/README.md#system.filesystem.mode) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The filesystem mode | `rw, ro` |
-| [`system.filesystem.mountpoint`](/docs/registry/system/README.md#system.filesystem.mountpoint) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The filesystem mount path | `/mnt/data` |
-| [`system.filesystem.state`](/docs/registry/system/README.md#system.filesystem.state) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The filesystem state | `used` [(see more)](#system-filesystem-state-values) |
-| [`system.filesystem.type`](/docs/registry/system/README.md#system.filesystem.type) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The filesystem type | `ext4` [(see more)](#system-filesystem-type-values) |
+| [`system.filesystem.mode`](/docs/registry/system/README.md#system.filesystem.mode) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The access mode of the mounted filesystem. [1] | `rw`; `ro` |
+| [`system.filesystem.mountpoint`](/docs/registry/system/README.md#system.filesystem.mountpoint) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The path where the filesystem is mounted. [2] | `/mnt/data`; `C:`; `C:\Data` |
+| [`system.filesystem.state`](/docs/registry/system/README.md#system.filesystem.state) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The filesystem space allocation state. | `used`; `free` [(see more)](#system-filesystem-state-values) |
+| [`system.filesystem.type`](/docs/registry/system/README.md#system.filesystem.type) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The filesystem type. [3] | `ext4`; `ntfs` [(see more)](#system-filesystem-type-values) |
+
+**[1] `system.filesystem.mode`:** Typically `rw`, `ro`, or `unknown` when the access mode cannot be determined. On Windows, read-only volumes are reported as `ro` and writable volumes as `rw`.
+
+**[2] `system.filesystem.mountpoint`:** A directory path on POSIX systems, or a drive letter or mounted folder on Windows.
+
+**[3] `system.filesystem.type`:** Filesystems without a well-known value use the type name reported by the OS (for example, `xfs`, `apfs`, `tmpfs`, or `nfs`).
 
 ---
 
@@ -819,9 +833,11 @@ This metric is [recommended][MetricRecommended].
 
 | Value | Description | Stability |
 | --- | --- | --- |
-| `free` | free | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
-| `reserved` | reserved | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
-| `used` | used | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+| `free` | Unallocated space available to regular users. | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+| `reserved` | Unallocated space reserved for privileged users or system use. [4] | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+| `used` | Space currently allocated to files and filesystem metadata. | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+
+**[4]:** On POSIX systems, this corresponds to free blocks available only to privileged users. Not reported on Windows.
 
 ---
 
@@ -860,9 +876,15 @@ This metric is [opt-in](/docs/general/signal-requirement-level.md#opt-in).
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
 | [`system.device.name`](/docs/registry/system/README.md#system.device.name) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | Identifier for the device where the filesystem resides. | `/dev/sda`; `\network-drive` |
-| [`system.filesystem.mode`](/docs/registry/system/README.md#system.filesystem.mode) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The filesystem mode | `rw, ro` |
-| [`system.filesystem.mountpoint`](/docs/registry/system/README.md#system.filesystem.mountpoint) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The filesystem mount path | `/mnt/data` |
-| [`system.filesystem.type`](/docs/registry/system/README.md#system.filesystem.type) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The filesystem type | `ext4` [(see more)](#system-filesystem-type-values) |
+| [`system.filesystem.mode`](/docs/registry/system/README.md#system.filesystem.mode) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The access mode of the mounted filesystem. [1] | `rw`; `ro` |
+| [`system.filesystem.mountpoint`](/docs/registry/system/README.md#system.filesystem.mountpoint) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The path where the filesystem is mounted. [2] | `/mnt/data`; `C:`; `C:\Data` |
+| [`system.filesystem.type`](/docs/registry/system/README.md#system.filesystem.type) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | `Recommended` | string | The filesystem type. [3] | `ext4`; `ntfs` [(see more)](#system-filesystem-type-values) |
+
+**[1] `system.filesystem.mode`:** Typically `rw`, `ro`, or `unknown` when the access mode cannot be determined. On Windows, read-only volumes are reported as `ro` and writable volumes as `rw`.
+
+**[2] `system.filesystem.mountpoint`:** A directory path on POSIX systems, or a drive letter or mounted folder on Windows.
+
+**[3] `system.filesystem.type`:** Filesystems without a well-known value use the type name reported by the OS (for example, `xfs`, `apfs`, `tmpfs`, or `nfs`).
 
 ---
 

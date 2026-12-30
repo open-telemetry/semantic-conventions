@@ -14,10 +14,10 @@ Attributes defined in the `system` namespace. Application developers are encoura
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
 | <a id="system.device.name">`system.device.name`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The OS level identifier for a device, such as disk, partition or network interface. | `/dev/sda`; `eth0`; `\network-drive` |
-| <a id="system.filesystem.mode">`system.filesystem.mode`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The filesystem mode | `rw, ro` |
-| <a id="system.filesystem.mountpoint">`system.filesystem.mountpoint`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The filesystem mount path | `/mnt/data` |
-| <a id="system.filesystem.state">`system.filesystem.state`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The filesystem state | `used` [(see more)](#system.filesystem.state-values) |
-| <a id="system.filesystem.type">`system.filesystem.type`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The filesystem type | `ext4` [(see more)](#system.filesystem.type-values) |
+| <a id="system.filesystem.mode">`system.filesystem.mode`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The access mode of the mounted filesystem. [[1]](#note-1) | `rw`; `ro` |
+| <a id="system.filesystem.mountpoint">`system.filesystem.mountpoint`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The path where the filesystem is mounted. [[2]](#note-2) | `/mnt/data`; `C:`; `C:\Data` |
+| <a id="system.filesystem.state">`system.filesystem.state`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The filesystem space allocation state. | `used`; `free` [(see more)](#system.filesystem.state-values) |
+| <a id="system.filesystem.type">`system.filesystem.type`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The filesystem type. [[3]](#note-3) | `ext4`; `ntfs` [(see more)](#system.filesystem.type-values) |
 | <a id="system.memory.linux.hugepages.state">`system.memory.linux.hugepages.state`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The Linux HugePages memory state | `free`; `used` [(see more)](#system.memory.linux.hugepages.state-values) |
 | <a id="system.memory.linux.slab.state">`system.memory.linux.slab.state`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The Linux Slab memory state | `reclaimable`; `unreclaimable` [(see more)](#system.memory.linux.slab.state-values) |
 | <a id="system.memory.state">`system.memory.state`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The memory state | `used`; `available` [(see more)](#system.memory.state-values) |
@@ -25,15 +25,23 @@ Attributes defined in the `system` namespace. Application developers are encoura
 | <a id="system.paging.fault.type">`system.paging.fault.type`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The paging fault type | `minor` [(see more)](#system.paging.fault.type-values) |
 | <a id="system.paging.state">`system.paging.state`</a> | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) | string | The memory paging state | `free` [(see more)](#system.paging.state-values) |
 
+<a id="note-1"></a>**[1] `system.filesystem.mode`:** Typically `rw`, `ro`, or `unknown` when the access mode cannot be determined. On Windows, read-only volumes are reported as `ro` and writable volumes as `rw`.
+
+<a id="note-2"></a>**[2] `system.filesystem.mountpoint`:** A directory path on POSIX systems, or a drive letter or mounted folder on Windows.
+
+<a id="note-3"></a>**[3] `system.filesystem.type`:** Filesystems without a well-known value use the type name reported by the OS (for example, `xfs`, `apfs`, `tmpfs`, or `nfs`).
+
 <a id="system.filesystem.state-values"></a>
 
 `system.filesystem.state` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
 
 | Value | Description | Stability |
 | --- | --- | --- |
-| `free` | free | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
-| `reserved` | reserved | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
-| `used` | used | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+| `free` | Unallocated space available to regular users. | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+| `reserved` | Unallocated space reserved for privileged users or system use. [[4]](#note-4) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+| `used` | Space currently allocated to files and filesystem metadata. | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+
+<a id="note-4"></a>**[4]:** On POSIX systems, this corresponds to free blocks available only to privileged users. Not reported on Windows.
 
 <a id="system.filesystem.type-values"></a>
 
@@ -72,16 +80,16 @@ Attributes defined in the `system` namespace. Application developers are encoura
 
 | Value | Description | Stability |
 | --- | --- | --- |
-| `available` | An estimate of how much memory is available for starting new applications, without causing swapping. [[1]](#note-1) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+| `available` | An estimate of how much memory is available for starting new applications, without causing swapping. [[5]](#note-5) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 | `buffers` | buffers | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Removed, report memory usage with the `used` and `available` states instead, or the Linux-specific `system.memory.linux.buffers` metric. |
 | `cached` | cached | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Removed, report memory usage with the `used` and `available` states instead, or the Linux-specific `system.memory.linux.cached` metric. |
 | `free` | free | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Removed, report memory usage with the `used` and `available` states instead, or the Linux-specific `system.memory.linux.free` metric. |
 | `shared` | shared | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Removed, report shared memory usage with `metric.system.memory.linux.shared` metric |
-| `used` | Actual used virtual memory in bytes. [[2]](#note-2) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
+| `used` | Actual used virtual memory in bytes. [[6]](#note-6) | ![Release Candidate](https://img.shields.io/badge/-rc-mediumorchid) |
 
-<a id="note-1"></a>**[1]:** Calculation based on the operating system metrics. On Linux, this corresponds to "MemAvailable" from /proc/meminfo.
+<a id="note-5"></a>**[5]:** Calculation based on the operating system metrics. On Linux, this corresponds to "MemAvailable" from /proc/meminfo.
 
-<a id="note-2"></a>**[2]:** Calculation based on the operating system metrics. On Linux, this corresponds to "MemTotal - MemAvailable" from /proc/meminfo, which more accurately reflects memory in active use by applications compared to older formulas based on free, cached, and buffers. If MemAvailable is not available, a fallback to those older formulas may be used.
+<a id="note-6"></a>**[6]:** Calculation based on the operating system metrics. On Linux, this corresponds to "MemTotal - MemAvailable" from /proc/meminfo, which more accurately reflects memory in active use by applications compared to older formulas based on free, cached, and buffers. If MemAvailable is not available, a fallback to those older formulas may be used.
 
 <a id="system.paging.direction-values"></a>
 

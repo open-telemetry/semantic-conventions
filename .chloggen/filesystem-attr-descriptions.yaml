@@ -1,0 +1,4 @@
+change_type: enhancement
+component: system
+note: Clarify descriptions and cross-platform examples for `system.filesystem.*` attributes.
+issues: [3826]
