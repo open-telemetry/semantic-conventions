@@ -1,3 +1,4 @@
+<!-- Use "Fixes #<issue>" only when this PR completely resolves the issue; use "Part of #<issue>" or "Towards #<issue>" for partial changes. -->
 Fixes #
 
 ## Changes
