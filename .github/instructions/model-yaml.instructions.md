@@ -28,7 +28,9 @@ Follow [defining attributes](/docs/how-to-write-conventions/README.md#defining-a
 
 - Prefer reusing an existing attribute; a new one needs a clear end-user benefit
   and a plan to emit it. See [common attributes](/docs/general/attributes.md).
-- Confirm each new attribute is referenced by a signal; flag unused ones.
+- Confirm each new attribute is referenced by a signal, entity, or public
+  attribute group (`visibility: public`), unless the namespace intentionally
+  defines registry-only attributes; flag unused ones.
 - New attributes should start at `development` stability.
 - `brief`/`note` should clearly explain the attribute and link to standards
   (RFCs, specs) when relevant.

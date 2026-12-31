@@ -94,8 +94,13 @@ implementation SHOULD be defined in the corresponding repository.
 Examples of new convention areas that may be considered for this repository,
 given their general applicability:
 
-- database, messaging, or GenAI server conventions
+- database or messaging conventions
 - websockets conventions
+
+Some areas are maintained in dedicated repositories. Check
+[Semantic Convention Areas](AREAS.md) and
+[Namespaces owned by other registries](/docs/general/naming.md#namespaces-owned-by-other-registries)
+before proposing changes.
 
 Examples of conventions that should not be hosted in this repository:
 
@@ -166,7 +171,9 @@ in the issue before opening a pull request.
 
 Refer to the
 [Semantic Convention YAML Language](https://github.com/open-telemetry/weaver/blob/main/schemas/semconv-syntax.md)
-to learn how to make changes to the YAML files.
+(v1) and
+[Schema v2 Syntax](https://github.com/open-telemetry/weaver/blob/main/schemas/semconv-syntax.v2.md)
+(`file_format: definition/2`) to learn how to make changes to the YAML files.
 
 #### Code structure
 
@@ -174,18 +181,21 @@ The YAML (model definition) and Markdown (documentation) files are organized in 
 
 ```
 ├── docs
-│   ├── attribute_registry
+│   ├── registry
+│   │   ├── {root-namespace}
+│   │   │   ├── README.md
+│   │   │   ├── entities.md
 │   ├── {root-namespace}
 │   │   ├── README.md
 │   │   ├── ....md
 ├── model
 │   ├── {root-namespace}
 │   │   ├── deprecated
-│   │   |   ├── registry-deprecated.yaml
+│   │   │   ├── registry-deprecated.yaml
+│   │   ├── entities.yaml
 │   │   ├── events.yaml
 │   │   ├── metrics.yaml
 │   │   ├── registry.yaml
-│   │   ├── resources.yaml
 │   │   ├── spans.yaml
 ```
 
@@ -193,14 +203,18 @@ All attributes must be defined in the folder matching their root namespace under
 `/model/{root-namespace}/registry.yaml` file.
 
 Corresponding Markdown files are auto-generated (see [Update the Markdown files](#2-update-the-markdown-files))
-in `/docs/attribute_registry` folder.
+under `/docs/registry/{root-namespace}/` (`README.md` for attributes and
+`entities.md` for entities).
 
-All semantic conventions definitions for telemetry signals should be placed under
-`/model/{root-namespace}` and should follow `*{signal}.yaml` pattern. For example,
-HTTP spans are defined in `model/http/spans.yaml`.
+Semantic conventions definitions for telemetry signals and entities should be
+placed under `/model/{root-namespace}`. They typically follow the
+`*{signal}.yaml` or `entities.yaml` pattern (for example, HTTP spans are defined
+in `model/http/spans.yaml` and host entities in `model/host/entities.yaml`).
 
-YAML definitions could be broken down into multiple files. For example, AWS spans
-are defined in `/model/aws/lambda-spans.yaml` and `/model/aws/sdk-spans.yaml` files.
+YAML definitions can also be broken down into multiple files. For example, AWS
+spans are defined in `/model/aws/lambda-spans.yaml` and
+`/model/aws/sdk-spans.yaml`, and `definition/2` per-system conventions use
+system-named files such as `/model/db/redis.yaml` and `/model/rpc/dubbo.yaml`.
 
 Deprecated conventions should be placed under `/model/{root-namespace}/deprecated`
 folder.
@@ -215,7 +229,7 @@ If you want to update existing tables, just run the following commands:
 make generate-all
 ```
 
-When defining new telemetry signals (spans, metrics, events, resources) in YAML,
+When defining new telemetry signals (spans, metrics, events) or entities in YAML,
 make sure to add a new Markdown section describing them. Add the following
 code-snippet into the Markdown file:
 
@@ -258,10 +272,11 @@ For title and heading capitalization, follow the
 Semantic conventions are validated for name formatting and backward compatibility with last released versions.
 Check out [policy checks](./policies/README.md) for details.
 
-When phasing out attributes, metrics, or enum members, keep their definitions
-in the YAML model and mark them with the `deprecated` field. This applies to
-stable and unstable conventions and prevents breaking changes in libraries
-generated from the model.
+When phasing out released attributes, metrics, or enum members, keep their
+definitions in the YAML model and mark them with the `deprecated` field. This
+applies to stable and unstable conventions and prevents breaking changes in
+libraries generated from the model. Definitions that have not yet been included
+in a release can be removed directly.
 
 You can run backward compatibility check (along with other policies) in all YAML files with the following command:
 
@@ -326,7 +341,7 @@ During the release process, all `./.chloggen/*.yaml` files are transcribed into
 2. Fill in all the fields in the generated file
 3. The value for the `component` field MUST match a folder name in the
    [model](https://github.com/open-telemetry/semantic-conventions/tree/main/model) directory
-   (e.g. `browser`, `http`)
+   (e.g. `db`, `http`)
 4. Run `make chlog-validate` to ensure the new file is valid
 5. Commit and push the file
 
