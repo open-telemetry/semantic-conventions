@@ -1,0 +1,5 @@
+change_type: enhancement
+component: test
+note: Add `test.suite.run` and `test.case.run` spans that describe the execution of test suites and test cases.
+issues: [4494]
+subtext:

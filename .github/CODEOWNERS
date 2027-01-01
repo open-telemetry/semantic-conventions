@@ -130,6 +130,7 @@
 # CI/CD semantic conventions
 /docs/cicd/                       @open-telemetry/specs-semconv-approvers @open-telemetry/semconv-cicd-approvers
 /docs/resource/deployment-environment.md  @open-telemetry/specs-semconv-approvers @open-telemetry/semconv-cicd-approvers @open-telemetry/semconv-service-and-deployment-approvers
+/docs/test/                       @open-telemetry/specs-semconv-approvers @open-telemetry/semconv-cicd-approvers
 /model/artifact/                  @open-telemetry/specs-semconv-approvers @open-telemetry/semconv-cicd-approvers
 /model/cicd/                      @open-telemetry/specs-semconv-approvers @open-telemetry/semconv-cicd-approvers
 /model/deployment/                @open-telemetry/specs-semconv-approvers @open-telemetry/semconv-cicd-approvers @open-telemetry/semconv-service-and-deployment-approvers
