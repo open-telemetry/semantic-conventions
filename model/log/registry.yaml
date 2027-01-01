@@ -78,9 +78,12 @@ groups:
         brief: >
           The complete original Log Record.
         note: >
-          This value MAY be added when processing a Log Record. Preserve the original transported value's structure and type,
-          including strings and structured objects, rather than serializing it to a string.
-          For example, this can retain a syslog line, a log record read from a file, or an object received from a logging API.
+          This value MAY be added when processing a Log Record if the Body field does not contain the same value.
+          Preserve the original transported value's structure and type, including strings and structured objects,
+          rather than serializing it to a string. For example, this can retain a syslog line, a log record read from a file,
+          or an object received from a logging API.
+          This attribute may contain sensitive information, such as credentials or personal data, even when the Body has been redacted.
+          Instrumentations SHOULD apply the same data protection and redaction policies before recording this attribute.
         examples:
           - "77 <86>1 2015-08-06T21:58:59.694Z 192.168.2.133 inactive - - - Something happened"
           - "[INFO] 8/3/24 12:34:56 Something happened"
