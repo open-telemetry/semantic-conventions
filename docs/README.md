@@ -48,6 +48,7 @@ Semantic Conventions are defined for the following areas:
 * [Object Stores](object-stores/README.md): Semantic Conventions for object stores operations.
 * [RPC](rpc/README.md): Semantic Conventions for RPC client and server operations.
 * [System](system/README.md): System Semantic Conventions.
+* [Test](test/README.md): Semantic Conventions for software tests.
 
 Semantic Conventions by signals:
 

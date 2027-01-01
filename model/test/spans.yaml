@@ -1,0 +1,69 @@
+groups:
+  - id: span.test.suite.run
+    type: span
+    span_kind: internal
+    stability: development
+    brief: >
+      This span describes the execution of a [test suite](https://wikipedia.org/wiki/Test_suite).
+    note: |
+      The span starts when the test suite run starts and ends when the run completes, including
+      any retries of its test cases.
+
+      **Span name** SHOULD be `{test.suite.name}`.
+
+      **Span status** SHOULD follow the [Recording Errors](/docs/general/recording-errors.md) document.
+      A test suite run is considered failed when `test.suite.run.status` is `failure` or `timed_out`.
+      When it is `aborted`, instrumentations MAY use additional context to decide whether the run
+      is an error. A test case that fails and then passes when retried does not by itself make the
+      test suite run an error.
+    attributes:
+      - ref: test.suite.name
+        requirement_level: required
+        sampling_relevant: true
+      - ref: test.suite.run.status
+        requirement_level: required
+        note: >
+          The value describes how the run ended. It SHOULD NOT be `in_progress` when the span ends.
+      - ref: error.type
+        requirement_level:
+          conditionally_required: if the test suite run failed or timed out
+
+  - id: span.test.case.run
+    type: span
+    span_kind: internal
+    stability: development
+    brief: >
+      This span describes one attempt to execute a [test case](https://wikipedia.org/wiki/Test_case).
+    note: |
+      When a test case is retried, each attempt SHOULD be recorded as a separate span.
+
+      When the test case is executed as part of a test suite run that is recorded as a
+      [test suite run](/docs/test/test-spans.md#test-suite-run) span, the test case span SHOULD be
+      a child of that span.
+
+      **Span name** SHOULD be `{test.case.name}`. If the test case name is likely to have high
+      cardinality, for example because it includes generated parameter values, the span name
+      SHOULD be `test case`.
+
+      **Span status** SHOULD follow the [Recording Errors](/docs/general/recording-errors.md) document.
+      An attempt is considered failed when `test.case.result.status` is `fail`.
+    attributes:
+      - ref: test.case.name
+        requirement_level: required
+        sampling_relevant: true
+      - ref: test.case.result.status
+        requirement_level:
+          conditionally_required: if the attempt produced a pass or fail result
+        note: >
+          Instrumentations SHOULD NOT set this attribute when the attempt produced no result, for
+          example because the test case was skipped or interrupted.
+      - ref: error.type
+        requirement_level:
+          conditionally_required: if the attempt failed
+      - ref: test.case.intent.id
+        requirement_level:
+          recommended: when the test case declares one
+        sampling_relevant: true
+      - ref: test.suite.name
+        requirement_level: recommended
+        sampling_relevant: true
