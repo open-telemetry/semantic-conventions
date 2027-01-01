@@ -1,0 +1,7 @@
+change_type: enhancement
+component: log
+note: Allow `log.record.original` to retain structured values and their original types.
+issues: [4537]
+subtext: |
+  Preserve strings and structured log records without converting objects to strings.
+  Record the attribute only when it adds information beyond the log Body, and apply data protection policies to sensitive original content.
