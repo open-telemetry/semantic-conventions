@@ -24,7 +24,15 @@ Attributes defined in the `log` namespace. Application developers are encouraged
 > [!WARNING]
 > This attribute may contain large values. Applications should configure the OpenTelemetry SDK [attribute value limits](https://opentelemetry.io/docs/specs/otel/common/#attribute-limits). Instrumentations SHOULD additionally enforce an implementation-specific size limit before constructing or recording the value to avoid unbounded memory consumption.
 
-This value MAY be added when processing a Log Record if the Body field does not contain the same value. Preserve the original transported value's structure and type, including strings and structured objects, rather than serializing it to a string. For example, this can retain a syslog line, a log record read from a file, or an object received from a logging API. This attribute may contain sensitive information, such as credentials or personal data, even when the Body has been redacted. Instrumentations SHOULD apply the same data protection and redaction policies before recording this attribute.
+This value MAY be added when processing a Log Record if the Body field does not contain the same value.
+Preserve the original transported value's structure and type, including strings and structured objects,
+rather than serializing it to a string. For example, this can retain a syslog line, a log record read from a file,
+or an object received from a logging API.
+
+> [!WARNING]
+>
+> This attribute may contain sensitive information, such as credentials or personal data, even when the Body has been redacted.
+> Instrumentations SHOULD apply the same data protection and redaction policies before recording this attribute.
 
 <a id="note-2"></a>**[2] `log.record.uid`:** If an ID is provided, other log records with the same ID will be considered duplicates and can be removed safely. This means, that two distinguishable log records MUST have different values.
 The ID MAY be an [Universally Unique Lexicographically Sortable Identifier (ULID)](https://github.com/ulid/spec), but other identifiers (e.g. UUID) may be used as needed.
